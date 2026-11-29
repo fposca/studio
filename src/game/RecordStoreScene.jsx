@@ -13,6 +13,7 @@ import { COIN_TABLE_POSITION, JUKEBOX_POSITION } from "./recordStoreJukeboxScene
 import { STORE_LAYOUT, STORE_ALBUM_POSITIONS, STORE_OBSTACLES } from "./recordStoreLayout.js";
 import { createRecordStoreVideoProjection } from "./recordStoreVideoProjection.js";
 import { createRecordStoreNpcActors } from "./recordStoreNpcActors.js";
+import { npcBlocksMovement } from "./recordStoreNpcCollision.js";
 import { STORE_NPCS } from "./recordStoreDialogue.js";
 import { buildRecordingStudio } from "./recordingStudioScenery.js";
 import { createStudioSignalEffects } from "./studioSignalEffects.js";
@@ -54,6 +55,9 @@ import { canClearMatrixPlatform, matrixPlatformHeight } from "./matrixPlatforms.
 import { createNeonOrbAbility } from "./neonOrbAbility.js";
 import { createStoreInvasionScene } from "./storeInvasionScene.js";
 import { INVASION_NPC_PLACEMENTS } from "./recordStoreInvadedLayout.js";
+import { createChapter16Cinematics } from "./chapter16Cinematics.js";
+import { createEpilogueLighting } from "./chapter16EpilogueLighting.js";
+import { createEpiloguePortal } from "./chapter16EpiloguePortal.js";
 import { createFirstPersonMotion } from "./firstPersonMotion.js";
 
 const IDLE_URL = new URL("../assets/neonboy-animaciones/neon-inactivo-hd.store.glb", import.meta.url).href;
@@ -89,8 +93,16 @@ function inPlaceClip(source, name) {
 
 import { createBuenosAiresEscape } from "./buenosAiresEscapeScene.js";
 import { createChapter15Variant } from "./chapter15Variant.js";
+import { CHAPTER16_LAYOUT, canMoveChapter16Ground } from "./chapter16Layout.js";
+import { buildChapter16 } from "./chapter16Scene.js";
 
-export default function RecordStoreScene({ scenario = "store", chapter15 = false, chapter15Progress = null, onChapter15Vision, albums, onSelect, onNearby, onOpenJukebox, onTakeCoins, onNpcInteract, onHugoInteract, onExamine, onViewChange, onJumpChange, onSceneReady, storeAltered = false, storeClueUnlocked = false, storeGhostPending = false, storeEventRef, storeInvaded = false, storeInvasionProgress = null, storeInvasionCrateHeld = false, onStoreInvasionEvent, onStoreInvasionCrateToggle, onUnderworldEvent, underworldProgress, cathedralProgress, cathedralCue, onCathedralEvent, onCathedralFeedback, cathedralPresentationPaused = false, cathedralSequenceSkip = 0, throneProgress, onThroneEvent, cityProgress, onCityEvent, cityFlightApiRef, onCityFlightState, cityDialogueSpeaker = null, cityFeedback = null, playerFallen = false, credits = 0, activeNpc = null, roxyPlaying = false, dancingSkeleton = null, interactionLocked = false, projectionPaused = false, paused = false, firstPerson = false, outsideVideo = null, playbackApiRef, playerSnapshotRef, studioTransformsRef, studioAssetApiRef, studioAnomalyRef, studioChapterSeen = false, clubTransformsRef, clubAssetApiRef, arcadeTransformsRef, arcadeAssetApiRef, arcadeAltered = false, onArcadeEvent, rooftopTransformsRef, rooftopAssetApiRef, lostShipTransformsRef, lostShipAssetApiRef, lostShipProgress = null, lostShipEffectRef, orbApiRef, onOrbHit, onOrbStatus, orbStatus, parthenonProgress, onParthenonEvent, onParthenonOrbHit, onParthenonBossStatus, parthenonBossApiRef, parthenonTransformsRef, onCombatDamage, matrixProgress, onMatrixEvent, onMatrixStatus, onMatrixBossScreen, matrixTransformsRef, matrixAssetApiRef, rooftopPhase = "idle", rooftopPhaseAge = 0, rooftopProgress = null, frequencyPhase = "idle", onConcertStart, concertReady = false, concertActive = false, concertEffectRef, concertTransformsRef, concertMotionRef, concertPoseRef, motionPlaybackOffsetsRef, motionRecordingId = null, concertCameraMode = "auto", concertEditor = null, onPoseGizmoChange }) {
+const EPILOGUE_NPCS = [
+  ...STORE_NPCS.filter(npc => npc.id === "tito" || npc.id === "roxy"),
+  { id: "hugo", name: "Hugo Mendez", role: "Productor", x: 7.6, z: 9.7, yaw: -Math.PI / 2, reach: 2.7, model: new URL("../assets/neonboy-animaciones/estudio-musica/hugo-parado.glb", import.meta.url).href },
+  { id: "desconectada", name: "La Desconectada", role: "Viajera", x: 6.4, z: -10.6, yaw: Math.PI / 2, reach: 2.7, model: new URL("../assets/neonboy-animaciones/desconectada-respira.near.glb", import.meta.url).href },
+];
+
+export default function RecordStoreScene({ scenario = "store", epilogueFinale = false, chapter15 = false, chapter15Progress = null, onChapter15Vision, onChapter15RuloEscaped, onChapter15RuloMoment, chapter15RuloCue = "idle", chapter15Cinematic = false, chapter15DiaryFocus = null, chapter16Progress = null, chapter16Presentation = null, chapter16AudioPaused = true, onChapter16Event, albums, onSelect, onNearby, onOpenJukebox, onTakeCoins, onNpcInteract, onHugoInteract, onExamine, onViewChange, onJumpChange, onSceneReady, storeAltered = false, storeClueUnlocked = false, storeGhostPending = false, storeEventRef, storeInvaded = false, storeInvasionProgress = null, storeInvasionCrateHeld = false, onStoreInvasionEvent, onStoreInvasionCrateToggle, onUnderworldEvent, underworldProgress, cathedralProgress, cathedralCue, onCathedralEvent, onCathedralFeedback, cathedralPresentationPaused = false, cathedralSequenceSkip = 0, throneProgress, onThroneEvent, cityProgress, onCityEvent, cityFlightApiRef, onCityFlightState, cityDialogueSpeaker = null, cityFeedback = null, playerFallen = false, credits = 0, activeNpc = null, roxyPlaying = false, dancingSkeleton = null, interactionLocked = false, projectionPaused = false, paused = false, firstPerson = false, outsideVideo = null, playbackApiRef, playerSnapshotRef, studioTransformsRef, studioAssetApiRef, studioAnomalyRef, studioChapterSeen = false, clubTransformsRef, clubAssetApiRef, arcadeTransformsRef, arcadeAssetApiRef, arcadeAltered = false, onArcadeEvent, rooftopTransformsRef, rooftopAssetApiRef, lostShipTransformsRef, lostShipAssetApiRef, lostShipProgress = null, lostShipEffectRef, orbApiRef, onOrbHit, onOrbStatus, orbStatus, parthenonProgress, onParthenonEvent, onParthenonOrbHit, onParthenonBossStatus, parthenonBossApiRef, parthenonTransformsRef, onCombatDamage, matrixProgress, onMatrixEvent, onMatrixStatus, onMatrixBossScreen, matrixTransformsRef, matrixAssetApiRef, rooftopPhase = "idle", rooftopPhaseAge = 0, rooftopProgress = null, frequencyPhase = "idle", onConcertStart, concertReady = false, concertActive = false, concertEffectRef, concertTransformsRef, concertMotionRef, concertPoseRef, motionPlaybackOffsetsRef, motionRecordingId = null, concertCameraMode = "auto", concertEditor = null, onPoseGizmoChange }) {
   const isStudio = scenario === "studio" || scenario === "chapter15-studio";
   const isClub = scenario === "rock-club";
   const isArcade = scenario === "arcade";
@@ -103,18 +115,21 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
   const isCathedral = scenario === "cathedral";
   const isThrone = scenario === "abyss-throne";
   const isBuenosAires = scenario === "buenos-aires-2049";
+  const isChapter16 = scenario === "chapter16-heart";
+  const isEpilogue = scenario === "epilogue-store";
+  const sceneNpcs = isEpilogue ? EPILOGUE_NPCS : STORE_NPCS;
   const isStoreInvasion = scenario === "store" && storeInvaded;
-  const isOrbScene = isShip || isParthenon || isMatrix || isUnderworld || isCathedral || isThrone || isBuenosAires || isStoreInvasion;
-  const isInterior = isStudio || isClub || isArcade || isRealm || isRooftop || isShip || isParthenon || isMatrix || isUnderworld || isCathedral || isThrone || isBuenosAires;
+  const isOrbScene = isShip || isParthenon || isMatrix || isUnderworld || isCathedral || isThrone || isBuenosAires || isChapter16 || isStoreInvasion;
+  const isInterior = isStudio || isClub || isArcade || isRealm || isRooftop || isShip || isParthenon || isMatrix || isUnderworld || isCathedral || isThrone || isBuenosAires || isChapter16;
   const canvasRef = useRef(null);
   const [sceneReady, setSceneReady] = useState(false);
   const [webglError, setWebglError] = useState(false);
   const [sceneLoadError, setSceneLoadError] = useState(false);
   const [rendererVersion, setRendererVersion] = useState(0);
-  const callbacks = useRef({ onSelect, onNearby, onOpenJukebox, onTakeCoins, onNpcInteract, onHugoInteract, onExamine, onViewChange, onJumpChange, credits, activeNpc, roxyPlaying, dancingSkeleton, interactionLocked, projectionPaused, paused, outsideVideo, arcadeAltered, storeClueUnlocked, onArcadeEvent, frequencyPhase, onConcertStart, concertReady, concertActive, concertEffectRef, concertCameraMode, concertEditor, motionRecordingId, onPoseGizmoChange });
+  const callbacks = useRef({ epilogueFinale, onSelect, onNearby, onOpenJukebox, onTakeCoins, onNpcInteract, onHugoInteract, onExamine, onViewChange, onJumpChange, credits, activeNpc, roxyPlaying, dancingSkeleton, interactionLocked, projectionPaused, paused, outsideVideo, arcadeAltered, storeClueUnlocked, onArcadeEvent, frequencyPhase, onConcertStart, concertReady, concertActive, concertEffectRef, concertCameraMode, concertEditor, motionRecordingId, onPoseGizmoChange });
   const actions = useRef({});
   const keys = useRef(new Set());
-  callbacks.current = { chapter15Progress, onChapter15Vision, storeInvasionProgress, storeInvasionCrateHeld, onStoreInvasionEvent, onStoreInvasionCrateToggle, onUnderworldEvent, underworldProgress, cathedralProgress, cathedralCue, onCathedralEvent, onCathedralFeedback, cathedralPresentationPaused, cathedralSequenceSkip, throneProgress, onThroneEvent, cityProgress, onCityEvent, onCityFlightState, cityDialogueSpeaker, cityFeedback, playerFallen, rooftopPhase, rooftopPhaseAge, rooftopProgress, lostShipProgress, onOrbHit, onOrbStatus, parthenonProgress, onParthenonEvent, onParthenonOrbHit, onParthenonBossStatus, onCombatDamage, matrixProgress, onMatrixEvent, onMatrixStatus, onMatrixBossScreen, studioChapterSeen, onSelect, onNearby, onOpenJukebox, onTakeCoins, onNpcInteract, onHugoInteract, onExamine, onViewChange, onJumpChange, credits, activeNpc, roxyPlaying, dancingSkeleton, interactionLocked, projectionPaused, paused, outsideVideo, arcadeAltered, storeClueUnlocked, onArcadeEvent, frequencyPhase, onConcertStart, concertReady, concertActive, concertEffectRef, concertCameraMode, concertEditor, motionRecordingId, onPoseGizmoChange };
+  callbacks.current = { epilogueFinale, chapter16Presentation, chapter16AudioPaused, chapter16Progress, onChapter16Event, chapter15Progress, onChapter15Vision, onChapter15RuloEscaped, onChapter15RuloMoment, chapter15RuloCue, chapter15Cinematic, chapter15DiaryFocus, storeInvasionProgress, storeInvasionCrateHeld, onStoreInvasionEvent, onStoreInvasionCrateToggle, onUnderworldEvent, underworldProgress, cathedralProgress, cathedralCue, onCathedralEvent, onCathedralFeedback, cathedralPresentationPaused, cathedralSequenceSkip, throneProgress, onThroneEvent, cityProgress, onCityEvent, onCityFlightState, cityDialogueSpeaker, cityFeedback, playerFallen, rooftopPhase, rooftopPhaseAge, rooftopProgress, lostShipProgress, onOrbHit, onOrbStatus, parthenonProgress, onParthenonEvent, onParthenonOrbHit, onParthenonBossStatus, onCombatDamage, matrixProgress, onMatrixEvent, onMatrixStatus, onMatrixBossScreen, studioChapterSeen, onSelect, onNearby, onOpenJukebox, onTakeCoins, onNpcInteract, onHugoInteract, onExamine, onViewChange, onJumpChange, credits, activeNpc, roxyPlaying, dancingSkeleton, interactionLocked, projectionPaused, paused, outsideVideo, arcadeAltered, storeClueUnlocked, onArcadeEvent, frequencyPhase, onConcertStart, concertReady, concertActive, concertEffectRef, concertCameraMode, concertEditor, motionRecordingId, onPoseGizmoChange };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -132,9 +147,9 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
     canvas.addEventListener("webglcontextrestored", onContextRestored);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isUnderworld || isCathedral || isThrone || isBuenosAires ? 1 : 1.25));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isUnderworld || isCathedral || isThrone || isBuenosAires || isChapter16 ? 1 : 1.25));
     renderer.shadowMap.enabled = !(isUnderworld || isCathedral);
-    renderer.shadowMap.type = chapter15 || isParthenon || isMatrix || isThrone || isBuenosAires ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    renderer.shadowMap.type = chapter15 || isParthenon || isMatrix || isThrone || isBuenosAires || isChapter16 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     const scene = new THREE.Scene();
@@ -157,9 +172,15 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     scene.environmentIntensity = isParthenon ? .16 : isRooftop ? 0.2 : isArcade ? 0.18 : alteredLighting ? 0.16 : 0.3;
     room?.dispose(); cityReflection?.dispose(); pmrem.dispose();
     const shop = isInterior ? null : buildRecordStore(scene, albums, STORE_ALBUM_POSITIONS, STORE_OBSTACLES);
+    const epilogueLighting = isEpilogue && shop ? createEpilogueLighting(scene, shop) : null;
     const alteredStore = shop && storeAltered ? createAlteredRecordStore(shop, { invaded: isStoreInvasion }) : null;
     const invasion = isStoreInvasion && shop ? createStoreInvasionScene(shop, { onEvent: (event,value) => callbacks.current.onStoreInvasionEvent?.(event,value), onDamage: (amount) => callbacks.current.onCombatDamage?.(amount) }) : null;
     if (alteredStore) { shop.keyLight.intensity = 0.9; shop.keyLight.color.setHex(0xff5c50); }
+    const epiloguePortal = isEpilogue ? createEpiloguePortal(scene, {
+      mobile: matchMedia("(pointer:coarse)").matches,
+      reducedMotion: matchMedia("(prefers-reduced-motion:reduce)").matches,
+      initialProgress: callbacks.current.chapter16Progress || {},
+    }) : null;
     const studio = isStudio ? buildRecordingStudio(scene) : null;
     const studioSignalEffects = studio && !chapter15 ? createStudioSignalEffects(scene, studio) : null;
     const club = isClub ? buildRockClub(scene) : null;
@@ -171,6 +192,9 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     const matrix = isMatrix ? buildMatrixWorld(scene, { onEvent: (event, value) => callbacks.current.onMatrixEvent?.(event, value), onDamage: (amount) => callbacks.current.onCombatDamage?.(amount), onStatus: (status) => callbacks.current.onMatrixStatus?.(status) }) : null;
     const underworld = isUnderworld ? buildUnderworld(scene, { onEvent: (event, value) => callbacks.current.onUnderworldEvent?.(event, value), onDamage: (amount) => callbacks.current.onCombatDamage?.(amount) }) : null;
     const cathedralGraphics = isCathedral ? createAdaptiveGraphicsQuality(initialCathedralTier()) : null;
+    const chapter16Graphics = isChapter16 ? createAdaptiveGraphicsQuality(initialCathedralTier()) : null;
+    const chapter16Camera = isChapter16 ? createChapter16Cinematics() : null;
+    let chapter16WasShot = false, chapter16Returning = false;
     const chapter15Graphics = chapter15 ? createAdaptiveGraphicsQuality(initialCathedralTier()) : null;
     const cityGraphics = isBuenosAires ? createAdaptiveGraphicsQuality(initialCathedralTier()) : null;
     let cityTier = cityGraphics?.tier;
@@ -209,7 +233,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       scene.add(light);
     }
     const camera = new THREE.PerspectiveCamera(63, 1, 0.05, isUnderworld || isThrone || isBuenosAires ? 230 : isRooftop ? 180 : isParthenon ? 120 : 75);
-    const layout = isStudio ? STUDIO_LAYOUT : isClub ? ROCK_CLUB_LAYOUT : isArcade ? ARCADE_LAYOUT : isRealm ? FREQUENCY09_LAYOUT : isRooftop ? ROOFTOP_LAYOUT : isShip ? LOST_SHIP_LAYOUT : isParthenon ? PARTHENON_LAYOUT : isMatrix ? MATRIX_LAYOUT : isUnderworld ? UNDERWORLD_LAYOUT : isCathedral ? CATHEDRAL_LAYOUT : isThrone ? THRONE_LAYOUT : isBuenosAires ? BUENOS_AIRES_LAYOUT : STORE_LAYOUT;
+    const layout = isStudio ? STUDIO_LAYOUT : isClub ? ROCK_CLUB_LAYOUT : isArcade ? ARCADE_LAYOUT : isRealm ? FREQUENCY09_LAYOUT : isRooftop ? ROOFTOP_LAYOUT : isShip ? LOST_SHIP_LAYOUT : isParthenon ? PARTHENON_LAYOUT : isMatrix ? MATRIX_LAYOUT : isUnderworld ? UNDERWORLD_LAYOUT : isCathedral ? CATHEDRAL_LAYOUT : isThrone ? THRONE_LAYOUT : isBuenosAires ? BUENOS_AIRES_LAYOUT : isChapter16 ? CHAPTER16_LAYOUT : STORE_LAYOUT;
     const snapshot = playerSnapshotRef?.current;
     const player = { x: snapshot?.x ?? 0, y: 0, z: snapshot?.z ?? layout.spawnZ, yaw: snapshot?.yaw ?? Math.PI, health: 100, grounded: true, speed: 0,
       running: false, attack: null, stun: 0, equipped: "unarmed", combat: 0, velocityY: 0, landing: 0, jumpAge: 0, raiseArmsOnJump: false };
@@ -233,10 +257,14 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     const invasionVision = isStoreInvasion ? createStoreInvasionVision(scene, shop.root) : null;
     let character = null, idleAsset = null, walkAsset = null, jumpAsset = null, alive = true, frame = 0, last = 0, elapsed = 0;
     let lastCityFeedback = null;
+    let lastDiaryFocus = null, diaryFocusAge = 3.2;
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const chapter16World = isChapter16 ? buildChapter16(scene, loader, () => callbacks.current.chapter16Progress,
+      event => callbacks.current.onChapter16Event?.(event), amount => callbacks.current.onCombatDamage?.(amount), disposeObjects) : null;
     const orb = isOrbScene ? createNeonOrbAbility(scene, {
-      getTargets: () => ship ? ship.trial.getTargets(callbacks.current.lostShipProgress) : temple ? temple.getTargets(callbacks.current.parthenonProgress) : matrix ? matrix.getTargets(callbacks.current.matrixProgress) : underworld ? underworld.getTargets(callbacks.current.underworldProgress) : cathedral ? cathedral.getTargets() : throne ? throne.getTargets(callbacks.current.throneProgress) : city ? city.getTargets(callbacks.current.cityProgress) : invasion.getTargets(callbacks.current.storeInvasionProgress),
-      getColliders: () => ship ? ship.colliders : temple ? temple.colliders : matrix ? matrix.colliders : underworld ? underworld.colliders : cathedral ? cathedral.colliders : throne ? throne.colliders : city ? city.colliders : invasion.colliders,
-      getMaxRange: () => city ? 27 : invasion ? 33 : temple?.getBossStatus().phase === "active" ? 40 : undefined,
+      getTargets: () => ship ? ship.trial.getTargets(callbacks.current.lostShipProgress) : temple ? temple.getTargets(callbacks.current.parthenonProgress) : matrix ? matrix.getTargets(callbacks.current.matrixProgress) : underworld ? underworld.getTargets(callbacks.current.underworldProgress) : cathedral ? cathedral.getTargets() : throne ? throne.getTargets(callbacks.current.throneProgress) : city ? city.getTargets(callbacks.current.cityProgress) : chapter16World ? chapter16World.getTargets(callbacks.current.chapter16Progress) : invasion.getTargets(callbacks.current.storeInvasionProgress),
+      getColliders: () => ship ? ship.colliders : temple ? temple.colliders : matrix ? matrix.colliders : underworld ? underworld.colliders : cathedral ? cathedral.colliders : throne ? throne.colliders : city ? city.colliders : chapter16World ? chapter16World.colliders : invasion.colliders,
+      getMaxRange: () => chapter16World ? 34 : city ? 27 : invasion ? 33 : temple?.getBossStatus().phase === "active" ? 40 : undefined,
       onHit: (target) => {
         if (ship) { ship.trial.registerImpact(target); callbacks.current.onOrbHit?.(target); }
         else if (temple) { temple.registerImpact(target); callbacks.current.onParthenonOrbHit?.(target); }
@@ -245,6 +273,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         else if (cathedral) cathedral.registerImpact(target);
         else if (throne) throne.registerImpact(target, callbacks.current.throneProgress);
         else if (city) return city.registerImpact(target, callbacks.current.cityProgress);
+        else if (chapter16World) chapter16World.registerImpact(target, callbacks.current.chapter16Progress);
         else return invasion.registerImpact(target);
         return target.reflect ? { reflect: true } : null;
       },
@@ -287,6 +316,15 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
           if (distance < nearest) { nearest = distance; aimedTarget = target.position; }
         }
       }
+      if (chapter16World && !view.firstPerson) {
+        const forwardYaw = heldWalkingYaw() ?? player.yaw;
+        const target = chapter16World.getTargets(callbacks.current.chapter16Progress).find(entry => entry.id === "ch16-rulo");
+        if (target) {
+          const dx = target.position.x - player.x, dz = target.position.z - player.z;
+          const delta = Math.atan2(Math.sin(Math.atan2(dx, dz) - forwardYaw), Math.cos(Math.atan2(dx, dz) - forwardYaw));
+          if (Math.hypot(dx, dz) < 18 && Math.abs(delta) < .95) aimedTarget = target.position;
+        }
+      }
       let launchYaw = view.firstPerson ? Math.PI + view.yaw : heldWalkingYaw() ?? player.yaw;
       let pitch = view.firstPerson ? view.firstPitch : 0;
       if (aimedTarget) {
@@ -310,7 +348,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       recall: () => orb.recall(),
     };
     let dragging = null, nearKey = null, nearInteraction = null;
-    let readyForArrival = false, realmArrivalAge = 0, arrivalCameraFinished = false;
+    let readyForArrival = false, realmArrivalAge = 0, arrivalCameraFinished = false, chapter16IntroAge = 0;
     const arrivalCamera = new THREE.Vector3(), arrivalLook = new THREE.Vector3();
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -321,6 +359,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       const width = Math.max(1, Math.round(rect.width)), height = Math.max(1, Math.round(rect.height));
       if (cathedral) renderer.setPixelRatio(cathedral.quality.pixelRatio(width, height, devicePixelRatio || 1));
       if (cityGraphics) renderer.setPixelRatio(Math.min(1, graphicsPixelRatio(width, height, devicePixelRatio || 1, cityGraphics.tier)));
+      if (chapter16Graphics) renderer.setPixelRatio(Math.min(1, graphicsPixelRatio(width, height, devicePixelRatio || 1, chapter16Graphics.tier)));
       if (chapter15Graphics) renderer.setPixelRatio(Math.min(1.25, graphicsPixelRatio(width, height, devicePixelRatio || 1, chapter15Graphics.tier)));
       renderer.setSize(width, height, false);
       videoProjection?.resize(width, height);
@@ -331,8 +370,8 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     observer.observe(canvas);
     resize();
 
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     const chapter15Variant = chapter15 ? createChapter15Variant(scene, isStudio ? "studio" : "store", studio || shop, loader, () => alive, chapter15Graphics.tier) : null;
+    if (isChapter16) renderer.shadowMap.enabled = chapter16Graphics.tier !== "low";
     if (chapter15) renderer.shadowMap.enabled = chapter15Graphics.tier !== "low";
     if (city) void city.actors.load(loader, () => alive).then(ids => { if (alive) canvas.dataset.cityActors = ids.join(","); });
     if (rooftop) void rooftop.loadDemon(loader, () => alive);
@@ -344,7 +383,8 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     const throneReady = throne ? throne.loadAssets(loader, () => alive) : Promise.resolve(true);
     if (invasion) void invasion.loadAssets(loader, () => alive).then(status => { if (alive) canvas.dataset.invasionModels = JSON.stringify(status); });
     const ghostReady = (alteredStore && storeGhostPending ? alteredStore.loadGhost(loader, () => alive) : null) || realm?.loadGhost(loader, () => alive) || Promise.resolve(false);
-    const npcActors = isInterior ? null : createRecordStoreNpcActors(scene, loader, shop.clickable, disposeObjects, { deferLoad: true, placements: isStoreInvasion ? INVASION_NPC_PLACEMENTS : {} });
+    const npcActors = isInterior ? null : createRecordStoreNpcActors(scene, loader, shop.clickable, disposeObjects, { deferLoad: true, npcs: sceneNpcs, placements: isStoreInvasion ? INVASION_NPC_PLACEMENTS : {},
+      chapter15: chapter15 && !isStudio, onRuloMoment: moment => callbacks.current.onChapter15RuloMoment?.(moment) });
     const clubActors = club ? createRockClubActors(scene, club, loader, () => clubTransformsRef?.current || {}, () => alive, () => concertTransformsRef?.current || {}) : null;
     const arcadeActors = arcade ? createArcadeActors(arcade, loader, () => alive) : null;
     let concertClipsPromise = null, concertProps = null, poseController = null, concertWasActive = false, concertPerforming = false, savedConcertPlayer = null, motionClock = 0;
@@ -403,6 +443,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     }).catch(() => { /* Procedural props and NPC markers remain usable. */ }) : Promise.resolve();
     const playerLoads = [loader.loadAsync(IDLE_URL), loader.loadAsync(WALK_URL), loader.loadAsync(JUMP_URL), loader.loadAsync(RUN_URL).catch(() => null)];
     if (isOrbScene) playerLoads.push(loader.loadAsync(POWER_URL).catch(() => null));
+    const chapter16Ready = chapter16World ? chapter16World.loadBoss() : Promise.resolve();
     const playerReady = Promise.all(playerLoads).then(([idle, walk, jump, run, power]) => {
       idleAsset = idle;
       walkAsset = walk;
@@ -419,6 +460,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       character = createRecordStoreCharacter({ scene: idle.scene, idleClip, walkClip, runClip, jumpClip, powerClip });
       scene.add(character.root);
       invasionVision?.register(character.root, "player");
+      chapter16World?.registerActor(character.root);
       chapter15Variant?.visuals.registerActor(character.root, "player");
       disposeObjects([walk.scene, jump.scene, run?.scene, power?.scene].filter(Boolean));
       walkAsset = null;
@@ -452,7 +494,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         spinner.add(coin);
       }
     }).catch(() => { /* Gold fallback coins remain on the table. */ });
-    Promise.all([playerReady, coinReady, studioReady, clubReady, shop?.ready || Promise.resolve(), ghostReady, shipReady, templeReady, matrixReady, underworldReady, cathedralReady, throneReady]).then((ready) => {
+    Promise.all([playerReady, coinReady, studioReady, clubReady, shop?.ready || Promise.resolve(), ghostReady, shipReady, templeReady, matrixReady, underworldReady, cathedralReady, throneReady, chapter16Ready]).then((ready) => {
       if (!alive) return;
       if (underworld && !ready[9]) { setSceneLoadError(true); return; }
       if (cathedral && !ready[10]) { setSceneLoadError(true); return; }
@@ -463,7 +505,10 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       setSceneReady(true);
       onSceneReady?.({ ghostLoaded: ready[5] === true });
       readyForArrival = true;
-      npcActors?.load();
+      if (npcActors) void npcActors.load().then(() => {
+        if (alive) canvas.dataset.storeNpcModels = [...npcActors.actors]
+          .filter(([, actor]) => Boolean(actor.model)).map(([id]) => id).join(",");
+      });
       if (arcadeActors) void arcadeActors.load().then((loaded) => { if (alive) canvas.dataset.arcadeActors = loaded.join(","); });
     });
 
@@ -471,10 +516,12 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     const interact = (target) => {
       if (!target || underworld?.transporting) return;
       if (target.kind === "hugo") callbacks.current.onHugoInteract?.();
+      if (target.kind === "examine" && target.id === "epilogue-portal") { callbacks.current.onExamine?.(target.id); return; }
       if (target.kind === "examine") {
-        if (city && target.id.startsWith("ba-") && target.id !== "ba-obelisk" && target.id !== "ba-corrientes") city.actors.react(target.id, player);
+        if (chapter16World) callbacks.current.onChapter16Event?.(target.id);
+        else if (city && target.id.startsWith("ba-") && target.id !== "ba-obelisk" && target.id !== "ba-corrientes") city.actors.react(target.id, player);
         if (club && (target.id === "stage" || target.id === "microphone") && callbacks.current.concertReady) callbacks.current.onConcertStart?.();
-        else callbacks.current.onExamine?.(target.id);
+        else if (!chapter16World) callbacks.current.onExamine?.(target.id);
       }
       if (target.kind === "album") callbacks.current.onSelect(target.id);
       if (target.kind === "jukebox") callbacks.current.onOpenJukebox();
@@ -491,7 +538,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
           callbacks.current.onNpcInteract?.(target.id);
       }
       if (target.kind === "npc") {
-        const npc = STORE_NPCS.find((entry) => entry.id === target.id);
+        const npc = sceneNpcs.find((entry) => entry.id === target.id);
         const position = npc && npcActors?.getPosition(npc.id);
         if (npc && position && Math.hypot(player.x - position.x, player.z - position.z) <= npc.reach) callbacks.current.onNpcInteract(npc.id);
       }
@@ -524,6 +571,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       }
       if (ship && !event.repeat) ship.audio.start();
       if (callbacks.current.interactionLocked || isField(event.target)) return;
+      if (isChapter16 && event.code === "KeyC" && !event.repeat) { event.preventDefault(); callbacks.current.onChapter16Event?.("vision-toggle"); return; }
       if (chapter15 && event.code === "KeyC" && !event.repeat) { event.preventDefault(); callbacks.current.onChapter15Vision?.(); return; }
       if (isStoreInvasion && event.code === "KeyC" && !event.repeat) { event.preventDefault(); callbacks.current.onStoreInvasionEvent?.("vision-toggle"); return; }
       if (isStoreInvasion && callbacks.current.storeInvasionCrateHeld && (event.code === "KeyW" || event.code === "KeyS") && !event.repeat) { event.preventDefault(); callbacks.current.onStoreInvasionEvent?.("crate-step", event.code === "KeyW" ? 1 : -1); return; }
@@ -552,6 +600,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       if (document.pointerLockElement === canvas) document.exitPointerLock();
     };
     let pointerLocked = false, skipLockMove = false;
+    let epilogueRetreatStart = null;
     const onPointerLockChange = () => {
       const locked = document.pointerLockElement === canvas;
       if (pointerLocked && !locked) clearInput();
@@ -627,14 +676,19 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
     canvas.addEventListener("wheel", onWheel, { passive: false });
     canvas.addEventListener("contextmenu", (event) => event.preventDefault());
 
-    const obstacles = chapter15Variant?.obstacles || studio?.obstacles || club?.obstacles || arcade?.obstacles || realm?.obstacles || rooftop?.obstacles || ship?.obstacles || temple?.obstacles || matrix?.obstacles || underworld?.obstacles || cathedral?.obstacles || throne?.obstacles || city?.obstacles || invasion?.obstacles || STORE_OBSTACLES;
+    const obstacles = chapter15Variant?.obstacles || studio?.obstacles || club?.obstacles || arcade?.obstacles || realm?.obstacles || rooftop?.obstacles || ship?.obstacles || temple?.obstacles || matrix?.obstacles || underworld?.obstacles || cathedral?.obstacles || throne?.obstacles || city?.obstacles || chapter16World?.obstacles || invasion?.obstacles || (isEpilogue ? [...STORE_OBSTACLES.filter(obstacle => !obstacle.id?.startsWith("npc-") || obstacle.id === "npc-tito"), { id: "npc-hugo", x: 7.6, z: 9.7, hx: .44, hz: .44 }, { id: "npc-desconectada", x: 6.4, z: -10.6, hx: .44, hz: .44 }] : STORE_OBSTACLES);
     if (rooftop && rooftopAssetApiRef) rooftopAssetApiRef.current = { apply: rooftop.applyTransform, teleport: (x,z) => { player.x=x;player.z=z;player.y=0;player.velocityY=0;player.grounded=true; } };
     const canMove = (x, z) => Math.abs(x) < layout.playerLimitX && z > layout.playerBackZ && z < layout.playerFrontZ &&
       (!underworld || underworld.canStand(x, z, callbacks.current.underworldProgress?.visionActive, 1.08, callbacks.current.underworldProgress) && !underworld.transporting) &&
       (!cathedral || cathedral.canStand(x, z, callbacks.current.cathedralProgress)) &&
       (!throne || throne.canStand(x, z, callbacks.current.throneProgress)) &&
       (!city || city.canStand(x, z, player.x, player.z)) &&
+      (!chapter16World || canMoveChapter16Ground(x, z, callbacks.current.chapter16Progress, player)) &&
       !obstacles.some((obstacle) => {
+        if (chapter16World) return chapter16World.blocksMovement(obstacle, x, z, player);
+        if (!isInterior && obstacle.id?.startsWith("npc-") && !npcActors?.hasModel(obstacle.id.slice(4))) return false;
+        if (chapter15 && obstacle.id === "npc-rulo" && callbacks.current.chapter15Progress?.ruloDeparture) return false;
+        if (isEpilogue && obstacle.id === "npc-desconectada" && callbacks.current.chapter16Progress?.farewellSeen) return false;
         if (matrix && canClearMatrixPlatform(obstacle, player.y)) return false;
         if (obstacle.radius) {
           const limit = obstacle.radius + 0.46;
@@ -652,9 +706,11 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         return currentX >= limitX || currentZ >= limitZ ||
           (nextX <= currentX + 0.0001 && nextZ <= currentZ + 0.0001);
       }) &&
-      (isInterior || !["roxy", "freddy", "jason"].some((id) => {
+      (isInterior || !["roxy", "freddy", "jason", ...(isEpilogue ? ["hugo", "desconectada"] : [])].some((id) => {
+        if (isEpilogue && id === "desconectada" && callbacks.current.chapter16Progress?.farewellSeen) return false;
+        if (!npcActors.hasModel(id)) return false;
         const position = npcActors.getPosition(id);
-        return position && Math.hypot(x - position.x, z - position.z) < 0.88;
+        return npcBlocksMovement(player, { x, z }, position);
       }));
     const storeCameraTarget = new THREE.Vector3();
     const storeCameraPosition = new THREE.Vector3();
@@ -750,7 +806,9 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
           savedConcertPlayer = null;
         }
       }
-      const movementLocked = flight?.active || callbacks.current.interactionLocked || callbacks.current.paused || temple?.locksPlayer() || underworld?.transporting;
+      const movementLocked = flight?.active || callbacks.current.interactionLocked || callbacks.current.paused ||
+        chapter15 && callbacks.current.chapter15Progress?.ruloDeparture && !callbacks.current.chapter15Progress?.ruloEscaped ||
+        temple?.locksPlayer() || underworld?.transporting;
       if (movementLocked) firstPersonMotion.reset(view.yaw, view.firstPitch);
       const forward = movementLocked ? 0 : Number(held.has("KeyW") || held.has("ArrowUp")) - Number(held.has("KeyS") || held.has("ArrowDown"));
       const right = movementLocked ? 0 : Number(held.has("KeyD") || held.has("ArrowRight")) - Number(held.has("KeyA") || held.has("ArrowLeft"));
@@ -825,11 +883,25 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       view.bobWeight = THREE.MathUtils.damp(view.bobWeight, bobTarget, 10, dt);
       if (bobTarget > 0) view.bobPhase += moved * 2.75;
       view.eyeY = THREE.MathUtils.damp(view.eyeY, player.y + 1.68, player.grounded ? 22 : 35, dt);
-      const nextFov = flight?.active ? 66 : concertWasActive || frequencyIntake ? camera.fov : view.firstPerson ? 76 : 63;
+      // A short lens push draws attention to NeonBoy's thought, then restores
+      // the original framing. It uses the existing loop and never moves through props.
+      const diaryFocus = chapter15 && callbacks.current.chapter15DiaryFocus;
+      if (diaryFocus && diaryFocus !== lastDiaryFocus) { lastDiaryFocus = diaryFocus; diaryFocusAge = 0; }
+      if (!diaryFocus || reducedMotion || held.size || dragging) diaryFocusAge = 3.2;
+      else if (!callbacks.current.paused) diaryFocusAge = Math.min(3.2, diaryFocusAge + dt);
+      const diaryZoom = diaryFocusAge < 3.2 ? 6 * Math.pow(Math.sin(Math.PI * diaryFocusAge / 3.2), 2) : 0;
+      if (chapter15) canvas.dataset.chapter15DiaryCamera = diaryZoom > .02 ? "focus" : "idle";
+      const resonanceLens = chapter16World && !view.firstPerson && !reducedMotion ? chapter16World.presentationStatus.resonancePulse * 1.5 : 0;
+      const nextFov = flight?.active ? 66 : concertWasActive || frequencyIntake ? camera.fov : (view.firstPerson ? 76 : 63) - diaryZoom + resonanceLens;
       if (camera.fov !== nextFov) {
         camera.fov = Math.abs(camera.fov - nextFov) < .01 ? nextFov : THREE.MathUtils.damp(camera.fov, nextFov, 14, dt);
         camera.updateProjectionMatrix();
       }
+      const chapter16Shot = chapter16Camera?.sample(readyForArrival ? dt : 0, callbacks.current.chapter16Presentation,
+        chapter16World.bossPosition, player, reducedMotion);
+      if (chapter16WasShot && !chapter16Shot) chapter16Returning = true;
+      chapter16WasShot = !!chapter16Shot;
+      if (chapter16Camera && import.meta.env.DEV) canvas.dataset.chapter16Camera = JSON.stringify({ ...chapter16Camera.status, returning: chapter16Returning, firstPerson: view.firstPerson, actorVisible: character?.root.visible });
       if (flight?.active) { /* Flight camera is applied after the city update. */ }
       else if (studio && studioAnomalyRef?.current?.phase === "active" && !reducedMotion) {
         const age = studioAnomalyRef.current.age;
@@ -865,24 +937,63 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         camera.position.lerp(storeCameraPosition, Math.min(1, dt * 1.8));
         lookAt.lerp(storeCameraTarget, Math.min(1, dt * 2.3));
         camera.lookAt(lookAt);
+      } else if (chapter15 && !isStudio && ["talk", "reveal", "speech", "invoke", "walk"].includes(callbacks.current.chapter15RuloCue) && !reducedMotion) {
+        const rulo = npcActors?.getPosition("rulo");
+        if (rulo) {
+          const cue = callbacks.current.chapter15RuloCue;
+          if (cue === "invoke") {
+            storeCameraPosition.set(-6.2, 2.55, 11.0);
+            storeCameraTarget.set(-9.5, 2.65, 8.0);
+          } else {
+            storeCameraPosition.set(Math.min(9.7, rulo.x + 2.7), 2.5, Math.min(13.7, rulo.z + 4.1));
+            storeCameraTarget.set(rulo.x, cue === "walk" ? 1.4 : 1.45, rulo.z);
+          }
+          camera.position.lerp(storeCameraPosition, Math.min(1, dt * 2.2));
+          lookAt.lerp(storeCameraTarget, Math.min(1, dt * 2.8));
+          camera.lookAt(lookAt);
+        }
+      } else if (chapter16Shot) {
+        const blend = callbacks.current.chapter16Presentation?.paused ? 0 : 1 - Math.exp(-dt * 2.4);
+        camera.position.lerp(chapter16Shot.position, blend); lookAt.lerp(chapter16Shot.target, blend); camera.lookAt(lookAt);
+      } else if (isChapter16 && !callbacks.current.chapter16Progress?.introSeen && !reducedMotion) {
+        chapter16IntroAge = Math.min(9, chapter16IntroAge + (readyForArrival ? dt : 0));
+        const distance = chapter16IntroAge * 3.65;
+        storeCameraPosition.set(5.4 * Math.sin(chapter16IntroAge * .4), 4.8 + Math.sin(chapter16IntroAge * .55) * .5, 22 - distance);
+        storeCameraTarget.set(0, 2.1, 10 - distance);
+        camera.position.lerp(storeCameraPosition, Math.min(1, dt * 2));
+        lookAt.lerp(storeCameraTarget, Math.min(1, dt * 2));
+        camera.lookAt(lookAt);
+      } else if (isEpilogue && callbacks.current.epilogueFinale) {
+        const age = elapsed - (epilogueRetreatStart ??= elapsed);
+        const retreat = THREE.MathUtils.smoothstep(age, 1.8, 6.4);
+        storeCameraPosition.set(JUKEBOX_POSITION.x + 3.1 + retreat * 4.5, 2.35 + retreat * 2.9, JUKEBOX_POSITION.z + 1.8 + retreat * 4.5);
+        storeCameraTarget.set(JUKEBOX_POSITION.x + retreat * 3, 1.7, JUKEBOX_POSITION.z - retreat * 1.2);
+        camera.position.lerp(storeCameraPosition, Math.min(1, dt * 1.5));
+        lookAt.lerp(storeCameraTarget, Math.min(1, dt * 1.5)); camera.lookAt(lookAt);
       } else if (view.firstPerson) {
+        if (isEpilogue) epilogueRetreatStart = null;
         const eye = getFirstPersonEye();
-        camera.position.copy(eye);
-        lookAt.set(eye.x - Math.sin(view.yaw) * 10, eye.y - Math.tan(view.firstPitch) * 10,
+        storeCameraTarget.set(eye.x - Math.sin(view.yaw) * 10, eye.y - Math.tan(view.firstPitch) * 10,
           eye.z - Math.cos(view.yaw) * 10);
+        if (chapter16Returning) {
+          const blend = callbacks.current.chapter16Presentation?.paused ? 0 : 1 - Math.exp(-dt * 3);
+          camera.position.lerp(eye, blend); lookAt.lerp(storeCameraTarget, blend);
+          if (camera.position.distanceToSquared(eye)<.01 && lookAt.distanceToSquared(storeCameraTarget)<.01) chapter16Returning=false;
+        } else { camera.position.copy(eye); lookAt.copy(storeCameraTarget); }
         camera.lookAt(lookAt);
       } else {
-        lookAt.set(player.x, player.y + 1.2, player.z);
+        if (chapter16Returning) { storeCameraTarget.set(player.x, player.y + 1.2, player.z); lookAt.lerp(storeCameraTarget, 1 - Math.exp(-dt * 3)); }
+        else lookAt.set(player.x, player.y + 1.2, player.z);
         desiredCamera.set(player.x + Math.sin(view.yaw) * view.distance * Math.cos(view.pitch),
           player.y + 1.2 + Math.sin(view.pitch) * view.distance,
           player.z + Math.cos(view.yaw) * view.distance * Math.cos(view.pitch));
         desiredCamera.x = THREE.MathUtils.clamp(desiredCamera.x, isInterior ? -layout.cameraLimitX : -10.35, isInterior ? layout.cameraLimitX : 10.35);
         desiredCamera.z = THREE.MathUtils.clamp(desiredCamera.z, isInterior ? layout.cameraBackZ : -13.2, isInterior ? layout.cameraFrontZ : 15.1);
-        if (studio || club || arcade || realm || rooftop || ship || temple || matrix || city) {
+        if (studio || club || arcade || realm || rooftop || ship || temple || matrix || city || chapter16World) {
           const rayLength = cameraDirection.copy(desiredCamera).sub(lookAt).length();
           cameraRay.set(lookAt, cameraDirection.normalize());
           cameraRay.far = rayLength;
-          const hit = cameraRay.intersectObjects(matrix ? matrix.colliders.filter(mesh => mesh.visible) : (city || studio || club || arcade || realm || rooftop || ship || temple).colliders, false)[0];
+          const hit = cameraRay.intersectObjects(chapter16World ? chapter16World.colliders.filter(mesh => mesh.visible) : matrix ? matrix.colliders.filter(mesh => mesh.visible) : (city || studio || club || arcade || realm || rooftop || ship || temple).colliders, false)[0];
           if (hit) desiredCamera.copy(lookAt).addScaledVector(cameraDirection, Math.max(0.55, hit.distance - 0.28));
         }
         if (realm && readyForArrival && realmArrivalAge < 2.8 && !arrivalCameraFinished) {
@@ -891,7 +1002,8 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
           arrivalLook.set(0, 1.55, 1).lerp(lookAt, ease);
           camera.position.copy(arrivalCamera); camera.lookAt(arrivalLook);
         } else {
-          camera.position.lerp(desiredCamera, Math.min(1, dt * 10));
+          camera.position.lerp(desiredCamera, Math.min(1, dt * (chapter16Returning ? 3 : 10)));
+          if (chapter16Returning && camera.position.distanceToSquared(desiredCamera)<.01 && lookAt.distanceToSquared(storeCameraTarget)<.01) chapter16Returning=false;
           camera.lookAt(lookAt);
         }
       }
@@ -902,11 +1014,12 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       playerLight.position.set(player.x - 0.8, player.y + 2.65, player.z + 1.45);
       studio?.mixers.forEach((mixer) => mixer.update(dt));
       club?.mixers.forEach((mixer) => mixer.update(dt));
-      const posePaused = callbacks.current.paused || (concertWasActive && callbacks.current.concertEditor?.open && callbacks.current.concertEditor?.frozen);
+      const chapter16Acting = isChapter16 && callbacks.current.chapter16Presentation?.cue && !callbacks.current.chapter16Presentation?.paused && !callbacks.current.playerFallen;
+      const posePaused = (callbacks.current.paused && !chapter16Acting) || (concertWasActive && callbacks.current.concertEditor?.open && callbacks.current.concertEditor?.frozen);
       poseController?.clear();
       character?.update(player, posePaused ? 0 : dt, camera, elapsed);
       if (character) {
-        character.root.visible = !view.firstPerson && !(frequencyIntake &&
+        character.root.visible = (!view.firstPerson || ((chapter16Shot || chapter16Returning) && camera.position.distanceToSquared(character.root.position) > 1.1)) && !(frequencyIntake &&
           Math.hypot(camera.position.x - player.x, camera.position.z - player.z) < 1.05);
         character.root.rotation.x = player.grounded ? 0 : -Math.sin(Math.min(1, player.jumpAge / 0.72) * Math.PI) * 0.16;
       }
@@ -919,9 +1032,13 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         const gap = Math.hypot(player.x - position.x, player.z - position.z);
         if (gap < reach && gap < distance) { distance = gap; closest = { kind }; }
       }
-      for (const npc of (isInterior ? [] : STORE_NPCS)) {
+      if (epiloguePortal?.root.visible && !callbacks.current.chapter16Progress?.farewellSeen) {
+        const gap = Math.hypot(player.x - 8.65, player.z + 10.7);
+        if (gap < 2.7 && gap < distance) { distance = gap; closest = { kind: "examine", id: "epilogue-portal", label: "Portal temporal" }; }
+      }
+      for (const npc of (isInterior ? [] : sceneNpcs)) {
         const position = npcActors.getPosition(npc.id);
-        if (!position) continue;
+        if (!npcActors.hasModel(npc.id) || !position || isEpilogue && npc.id === "desconectada" && callbacks.current.chapter16Progress?.farewellSeen || chapter15 && npc.id === "rulo" && callbacks.current.chapter15Progress?.ruloDeparture) continue;
         const gap = Math.hypot(player.x - position.x, player.z - position.z);
         if (gap < npc.reach && gap < distance) { distance = gap; closest = { kind: "npc", id: npc.id }; }
       }
@@ -931,7 +1048,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         if (gap < actor.reach && gap < distance) { distance = gap; closest = { kind: "club-npc", id: actor.npc.id }; }
       }
       alteredStore?.setClueVisible(callbacks.current.storeClueUnlocked);
-      for (const spot of callbacks.current.storeClueUnlocked ? alteredStore?.interactions || [] : studio?.interactions || club?.interactions || arcade?.interactions || realm?.interactions || rooftop?.interactions || ship?.interactions || temple?.interactions || matrix?.interactions || underworld?.interactions || cathedral?.interactions || throne?.interactions || city?.interactions || []) {
+      for (const spot of callbacks.current.storeClueUnlocked ? alteredStore?.interactions || [] : studio?.interactions || club?.interactions || arcade?.interactions || realm?.interactions || rooftop?.interactions || ship?.interactions || temple?.interactions || matrix?.interactions || underworld?.interactions || cathedral?.interactions || throne?.interactions || city?.interactions || (chapter16World ? chapter16World.getInteractions(callbacks.current.chapter16Progress) : []) || []) {
         const gap = Math.hypot(player.x - spot.x, player.z - spot.z);
         if (gap < spot.reach && (gap < distance || (spot.id === "friendsTable" && closest?.kind === "club-npc") || (arcade && spot.id === "pixel"))) { distance = gap; closest = { kind: spot.id === "friendsTable" ? "club-friends" : "examine", id: spot.id, label: spot.label }; }
       }
@@ -989,11 +1106,18 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       if (npcActors) {
         for (const [id, actor] of npcActors.actors) {
           chapter15Variant?.visuals.registerActor(actor.model, "dynamic", id);
-          if (actor.marker) actor.marker.visible = !(alteredStore && storeEventRef?.current?.type);
         }
         const liveRoxyPlaying = callbacks.current.projectionPaused ? callbacks.current.roxyPlaying :
           callbacks.current.outsideVideo ? (videoProjection.getSnapshot()?.playing ?? callbacks.current.roxyPlaying) : false;
-        npcActors.update(dt, player, callbacks.current.activeNpc, closest?.kind === "npc" ? closest.id : null, liveRoxyPlaying, callbacks.current.dancingSkeleton);
+        npcActors.update(chapter15 && callbacks.current.paused && !callbacks.current.chapter15Cinematic ? 0 : dt, player,
+          callbacks.current.activeNpc, closest?.kind === "npc" ? closest.id : null, liveRoxyPlaying,
+          callbacks.current.dancingSkeleton, callbacks.current.chapter15RuloCue);
+        if (chapter15 && !isStudio) {
+          const rulo = npcActors.actors.get("rulo");
+          canvas.dataset.chapter15RuloClips = Object.keys(rulo?.actions || {}).join(",");
+          canvas.dataset.chapter15RuloAction = rulo?.state || "idle";
+          canvas.dataset.chapter15RuloPlaying = rulo?.currentAction?.getClip().name || "";
+        }
         const roxyActor = npcActors.actors.get("roxy");
         const roxyState = roxyActor?.state || "idle";
         if (canvas.dataset.roxyState !== roxyState) canvas.dataset.roxyState = roxyState;
@@ -1010,7 +1134,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         spinner.position.y = spinner.userData.baseY + Math.sin(elapsed * 3.2 + index * 0.58) * 0.025;
       });
       coinParticles?.update(dt);
-      shop?.atmosphere.update(elapsed, reducedMotion || chapter15, storeAltered, storeEventRef?.current?.type === "ghost");
+      shop?.atmosphere.update(elapsed, reducedMotion || chapter15 || isEpilogue, storeAltered, storeEventRef?.current?.type === "ghost");
       alteredStore?.update(callbacks.current.paused ? 0 : dt, elapsed, storeEventRef?.current?.type, storeEventRef?.current?.age || 0, reducedMotion, camera);
       if (club) {
         const effect = callbacks.current.concertEffectRef?.current;
@@ -1029,7 +1153,8 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         club.atmosphere.update(dt, reducedMotion, callbacks.current.paused, camera);
       }
       studioSignalEffects?.update(elapsed, studioAnomalyRef?.current?.phase === "active" ? studioAnomalyRef.current.age : null, callbacks.current.studioChapterSeen, reducedMotion, callbacks.current.paused, Math.hypot(player.x, player.z + 2.1) < 3.4);
-      chapter15Variant?.update(dt, elapsed, callbacks.current.chapter15Progress, callbacks.current.paused, reducedMotion, Boolean(callbacks.current.outsideVideo), player);
+      if (chapter15Variant?.update(dt, elapsed, callbacks.current.chapter15Progress, callbacks.current.paused, reducedMotion, Boolean(callbacks.current.outsideVideo), player, npcActors, callbacks.current.chapter15Cinematic) === "rulo-escaped")
+        callbacks.current.onChapter15RuloEscaped?.();
       realm?.update(dt, elapsed, callbacks.current.frequencyPhase, reducedMotion, readyForArrival ? realmArrivalAge : 10);
       rooftop?.update(dt, elapsed, callbacks.current.rooftopPhase, callbacks.current.rooftopPhaseAge, callbacks.current.rooftopProgress, reducedMotion, callbacks.current.paused);
       ship?.update(dt, elapsed, callbacks.current.lostShipProgress, callbacks.current.paused, lostShipEffectRef?.current?.until > performance.now() ? lostShipEffectRef.current.type : null, player);
@@ -1051,6 +1176,14 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
         }
       }
       city?.update(dt, elapsed, callbacks.current.cityProgress, player, callbacks.current.paused, camera, reducedMotion, callbacks.current.playerFallen);
+      if (epiloguePortal) {
+        epiloguePortal.update(dt, callbacks.current.chapter16Progress || {}, npcActors?.actors.get("desconectada")?.root,
+          callbacks.current.paused && !callbacks.current.activeNpc);
+        if (import.meta.env.DEV) canvas.dataset.chapter16Portal = JSON.stringify(epiloguePortal.status);
+      }
+      chapter16World?.update(dt, elapsed, callbacks.current.chapter16Progress, player, callbacks.current.paused, callbacks.current.playerFallen, callbacks.current.chapter16AudioPaused, callbacks.current.chapter16Presentation || {});
+      if (chapter16World && import.meta.env.DEV) canvas.dataset.chapter16Visuals = JSON.stringify({ ...chapter16World.visualStatus, player: { x: player.x, z: player.z } });
+      if (chapter16World && import.meta.env.DEV) canvas.dataset.chapter16Boss = JSON.stringify({ health: callbacks.current.chapter16Progress?.bossHealth, clipsReady: Boolean(chapter16World.modelLoaded), clips: chapter16World.loadedClips, animation: chapter16World.animation, shieldWindow: chapter16World.shieldWindow });
       flight?.update(dt, held, callbacks.current.paused);
       if (city && import.meta.env.DEV) {
         canvas.dataset.cityFlight = flight?.active ? JSON.stringify({ time: +flight.state.time.toFixed(2), integrity: flight.state.integrity, lateral: flight.state.lateral, vertical: flight.state.vertical, status: flight.state.status,
@@ -1089,9 +1222,16 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       }
       orb?.update(callbacks.current.paused || flight?.active ? 0 : dt, player, elapsed);
       if (arcade?.update(dt, elapsed, callbacks.current.arcadeAltered, player.z, reducedMotion, callbacks.current.paused, callbacks.current.frequencyPhase === "intake")) callbacks.current.onArcadeEvent?.();
-      if (shop && !chapter15) shop.glow.intensity = 4.4 + Math.sin(elapsed * 2.4) * 0.6;
+      if (epilogueLighting) epilogueLighting.update(dt, callbacks.current.epilogueFinale);
+      if (shop && !chapter15 && !isEpilogue) shop.glow.intensity = 4.4 + Math.sin(elapsed * 2.4) * 0.6;
       videoProjection?.setVideo(callbacks.current.projectionPaused ? null : callbacks.current.outsideVideo);
       videoProjection?.setPaused(callbacks.current.paused);
+      if (chapter16Graphics) {
+        const sample = chapter16Graphics.frame(now, !document.hidden && !callbacks.current.paused && readyForArrival);
+        if (sample && chapter16World.presentationStatus.budget.tier !== (sample.tier === "ultra" ? "high" : sample.tier)) {
+          chapter16World.applyQuality(sample.tier); renderer.shadowMap.enabled=sample.tier!=="low"; resize();
+        }
+      }
       if (cityGraphics) {
         const sample = cityGraphics.frame(now, !document.hidden && !callbacks.current.paused && readyForArrival);
         if (sample && sample.tier !== cityTier) { cityTier = sample.tier; city.applyQuality(cityTier); renderer.shadowMap.enabled = cityTier !== "low"; resize(); }
@@ -1174,6 +1314,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       cathedral?.dispose();
       throne?.dispose();
       city?.dispose();
+      chapter16World?.dispose();
       if (matrixAssetApiRef) matrixAssetApiRef.current = null;
       ship?.audio.dispose();
       disposeObjects([scene]);
@@ -1187,7 +1328,7 @@ export default function RecordStoreScene({ scenario = "store", chapter15 = false
       renderer.dispose();
       renderer.forceContextLoss();
     };
-  }, [albums, isStudio, chapter15, isClub, isArcade, isRealm, isRooftop, isShip, isParthenon, isMatrix, isUnderworld, isCathedral, isThrone, isBuenosAires, isStoreInvasion, storeAltered, rendererVersion]);
+  }, [albums, isStudio, chapter15, isClub, isArcade, isRealm, isRooftop, isShip, isParthenon, isMatrix, isUnderworld, isCathedral, isThrone, isBuenosAires, isChapter16, isEpilogue, isStoreInvasion, storeAltered, rendererVersion]);
 
   const hold = (code, pressed) => { if (pressed) keys.current.add(code); else keys.current.delete(code); };
   return <div className="record-store-3d" data-scenario={scenario} data-view={firstPerson ? "primera" : "tercera"} data-ready={sceneReady} aria-busy={!sceneReady}>

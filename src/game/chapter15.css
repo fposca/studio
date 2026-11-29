@@ -83,3 +83,132 @@
 @media(pointer:coarse) and (max-width:760px) and (min-height:501px){
   .neon-chapter15 .chapter15-dialogue.is-temporal-arrival{top:350px;max-height:calc(100dvh - 510px);overflow:auto}
 }
+
+.chapter15-tape-proof{padding:14px;margin:12px 0;border:1px solid #b29be4;background:linear-gradient(120deg,#221a38,#152b36);border-radius:9px}
+.chapter15-tape-proof strong,.chapter15-comparison strong{display:block;color:#d8bdff;letter-spacing:.06em;font-size:12px}
+.chapter15-comparison{margin:12px 0;border-radius:5px}
+.chapter15-comparison small{line-height:1.7}
+.chapter15-dialogue.is-finale{border-color:#c476d8;background:linear-gradient(140deg,#0b1223f2,#341336f3);box-shadow:0 18px 55px #0a0017bb,0 0 22px #a64ace55}
+.chapter15-dialogue.is-finale strong{color:#f0b4ed}
+.chapter15-ending{text-align:center;width:min(520px,100%);border-color:#c478dd;background:radial-gradient(circle at 50% 0,#35204b,#11162b 68%);box-shadow:0 25px 90px #070311eb,0 0 35px #923f9a77}
+.chapter15-ending h2{font-size:clamp(24px,5vw,38px);line-height:1.08}.chapter15-ending p{color:#d7d4e6}.chapter15-ending strong{color:#e5b7ff}
+.chapter15-ending button{margin-top:16px;padding:12px 24px;border-color:#b07cdc}
+@media(pointer:coarse) and (max-height:500px){.neon-chapter15 .chapter15-dialogue.is-finale{top:90px;bottom:95px;right:10px;max-height:none;overflow:auto;width:min(410px,calc(100vw - 20px))}.neon-chapter15 .chapter15-dialogue.is-finale p{font-size:14px;min-height:0;margin:8px 0}}
+
+/* Chapter 15 exploration HUD. Scoped to the temporal variant. */
+.neon-chapter15 { --ch15-ink:#eef4ff; --ch15-muted:#a5b3c9; --ch15-cyan:#98ede5; --ch15-line:#a8c0e42b; }
+.neon-chapter15 .studio-header { padding:22px 24px 36px; border:0; background:linear-gradient(180deg,#070b15ec 0%,#101421b0 62%,transparent); }
+.neon-chapter15 .studio-header > div:first-child { max-width:44%; }
+.neon-chapter15 .studio-header h2 { font-size:clamp(24px,2.5vw,38px); line-height:1.05; letter-spacing:-.035em; margin:8px 0; }
+.neon-chapter15 .studio-header > div > span { color:#b3a3d4; font-size:9px; letter-spacing:.22em; }
+.neon-chapter15 .studio-header p { color:#acb6c8; font-weight:500; font-size:11px; letter-spacing:.04em; }
+.neon-chapter15 .studio-header .chapter15-actions { display:flex; flex-flow:row nowrap; gap:8px; padding-right:94px; align-items:center; max-width:none; }
+.neon-chapter15 .chapter15-actions button { position:relative; display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:56px; min-width:132px; padding:10px 12px; border:1px solid var(--ch15-line); border-radius:12px; color:#dbe6f8; background:linear-gradient(145deg,#1b2437f2,#101725ef); box-shadow:0 6px 18px #02060e38,inset 0 1px #ffffff0b; text-transform:none; cursor:pointer; transition:background .18s,border-color .18s; }
+.neon-chapter15 .chapter15-actions button > svg { flex-shrink:0; color:#a9bad5; stroke-width:1.7; }
+.neon-chapter15 .chapter15-actions .chapter15-action-copy { display:flex; flex-direction:column; gap:4px; align-items:flex-start; letter-spacing:0; color:inherit; font-size:12px; }
+.chapter15-action-copy strong { display:flex; align-items:center; gap:7px; font-size:12px; letter-spacing:.02em; }
+.chapter15-action-copy small { font-size:9px; color:#99abc5; font-weight:500; white-space:nowrap; }
+.neon-chapter15 .chapter15-actions kbd { margin-left:auto; align-self:flex-start; font:500 9px/16px var(--store-font); min-width:17px; text-align:center; border:1px solid #a8b7d133; border-radius:4px; color:#94a3bd; background:#080e1c55; }
+.neon-chapter15 .chapter15-actions button:hover:not(:disabled) { background:#253550; border-color:#a9c6e77a; }
+.neon-chapter15 .chapter15-actions button:disabled { opacity:.55; cursor:default; }
+.neon-chapter15 .chapter15-actions button.needs-attention { border-color:#9be8ddba; background:linear-gradient(125deg,#204448f7,#132533f5); color:#e1fffa; animation:chapter15-diary-beacon 2.6s ease-in-out infinite; }
+.neon-chapter15 .chapter15-actions .needs-attention svg,.neon-chapter15 .chapter15-actions .needs-attention small { color:#a0ede2; }
+.chapter15-action-copy i { width:6px; height:6px; border-radius:50%; background:#a9fff0; box-shadow:0 0 10px #96f4dc; }
+@keyframes chapter15-diary-beacon { 0%,100%{box-shadow:0 0 0 0 #84e8d300,0 6px 18px #02060e38} 50%{box-shadow:0 0 0 4px #84e8d31c,0 0 24px #61b7b629} }
+.universe-game-root:has(.neon-chapter15) > .universe-pause-trigger { top:22px; right:24px; left:auto; bottom:auto; min-height:56px; padding:10px 13px; border:1px solid #a8c0e42b; border-radius:12px; background:linear-gradient(145deg,#1b2437f2,#101725ef); color:#dbe6f8; box-shadow:0 6px 18px #02060e38; font-size:10px; }
+.neon-chapter15 .studio-control-hint { top:119px; left:24px; padding:0; border:0; background:none; color:#9baabd; font-size:9px; letter-spacing:.03em; }
+.neon-chapter15 .chapter15-mission { top:150px; left:24px; width:290px; padding:16px; border:1px solid var(--ch15-line); border-radius:14px; background:linear-gradient(135deg,#131c2aee,#101623eb); box-shadow:0 12px 32px #03081140; color:var(--ch15-ink); }
+.chapter15-mission-heading { display:flex; align-items:center; gap:10px; }
+.chapter15-mission .chapter15-mission-icon { display:grid; place-items:center; width:35px; height:35px; flex-shrink:0; background:#c6abe50e; border:1px solid #ba9bdc42; border-radius:10px; color:#d9b6f1; }
+.chapter15-mission-heading small { font-size:8px; letter-spacing:.15em; color:#bba5d5; }
+.chapter15-mission-heading strong { font-size:14px; margin:4px 0 0; font-weight:650; }
+.neon-chapter15 .chapter15-mission p { font-size:12px; line-height:1.55; margin:13px 0; color:#e2e9f4; }
+.chapter15-evidence-status { display:flex; justify-content:space-between; gap:8px; border-top:1px solid #b1bed219; padding-top:10px; }
+.chapter15-mission .chapter15-evidence-status span { font-size:8px; letter-spacing:.07em; color:#9eafc6; }
+.chapter15-evidence-track { display:flex; gap:4px; height:3px; margin-top:8px; }
+.chapter15-evidence-track i { flex:1; background:#71819d25; border-radius:3px; }
+.chapter15-evidence-track i.is-done { background:#8bcfc5; }
+.chapter15-mission-action { display:flex; align-items:center; gap:9px; width:100%; margin-top:13px; padding:10px 9px; min-height:38px; border:1px solid #99dfd54d; border-radius:8px; background:#7cdfce0b; color:#d7fbf6; cursor:pointer; }
+.chapter15-mission .chapter15-mission-action span { font-size:11px; color:inherit; letter-spacing:0; text-align:left; flex:1; }
+.neon-chapter15 .chapter15-senses { top:96px; right:24px; }
+.neon-chapter15 .chapter15-vision { border-color:#95cfc648; padding:10px 13px; border-radius:9px; background:#12232ce3; font-size:9px; letter-spacing:.03em; box-shadow:0 5px 18px #0003; }
+.neon-chapter15 .chapter15-vision.is-active { border-color:#a3f7dfb0; background:#143d3cf0; box-shadow:0 0 15px #67e4da30; }
+.chapter15-diary-guide { position:absolute; z-index:6; top:151px; right:122px; width:330px; max-width:calc(100% - 32px); padding:22px; color:var(--ch15-ink); border:1px solid #9bdacc6e; border-radius:16px; background:radial-gradient(ellipse at 10% 0,#224849e8,transparent 85%),#101a2af5; box-shadow:0 20px 60px #01091280,inset 0 1px #c4fff220; animation:chapter15-hud-in .3s ease-out; }
+.chapter15-guide-pointer { position:absolute; bottom:calc(100% + 10px); right:130px; display:flex; align-items:center; gap:7px; font-size:8px; letter-spacing:.12em; color:#baffee; text-shadow:0 1px 8px #000; }
+.chapter15-guide-pointer svg:last-child { transform:translateY(-4px); }
+.chapter15-kicker { display:flex; align-items:center; gap:7px; color:#a2e4da; font-size:9px; font-weight:700; letter-spacing:.16em; }
+.chapter15-kicker > span { width:5px; height:5px; border-radius:50%; background:#9de5d8; }
+.chapter15-diary-guide h3 { font-size:20px; line-height:1.18; font-weight:650; letter-spacing:-.025em; margin:12px 16px 10px 0; }
+.chapter15-thought { font-size:13px; line-height:1.6; margin:0; color:#dfeaf3; }
+.chapter15-guide-detail { font-size:11px; line-height:1.5; margin:13px 0; color:#99b9c5; }
+.chapter15-guide-open { display:flex; align-items:center; gap:10px; width:100%; padding:12px 14px; min-height:44px; background:#ade8db; color:#0c262c; border:1px solid #d3fff0; border-radius:9px; font:700 12px var(--store-font); cursor:pointer; box-shadow:0 4px 15px #74e0c31c; }
+.chapter15-guide-open span { flex:1; text-align:left; }
+.chapter15-guide-open:hover { background:#ccfaef; }
+.neon-chapter15 .chapter15-dismiss { position:absolute; top:9px; right:9px; display:grid; place-items:center; width:32px; height:32px; padding:0; background:#d6e6ff08; border:1px solid #b0cbe01c; border-radius:8px; color:#a8b9ce; cursor:pointer; }
+.chapter15-notice { position:absolute; z-index:5; right:24px; top:36%; width:350px; max-width:calc(100% - 32px); display:flex; gap:12px; padding:19px 40px 19px 17px; border:1px solid #b5bedf38; border-radius:13px; background:linear-gradient(130deg,#182334f5,#161829f5); box-shadow:0 12px 35px #0006; animation:chapter15-hud-in .22s ease-out; }
+.chapter15-notice-icon { color:#b5bbec; flex-shrink:0; padding-top:1px; }
+.chapter15-notice .chapter15-kicker { color:#b5badb; font-size:8px; }
+.chapter15-notice p { color:#e3eaf6; font-size:13px; line-height:1.55; margin:8px 0 0; font-weight:500; }
+@keyframes chapter15-hud-in { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+.neon-chapter15 .chapter15-dialogue { border-color:#c3c9ec3b; border-radius:14px; background:linear-gradient(140deg,#162033f7,#231c32f7); box-shadow:0 14px 40px #0006; }
+.neon-chapter15 .chapter15-dialogue small { color:#aca6c6; font-size:8px; }
+.neon-chapter15 .chapter15-dialogue strong { color:#d5c6ef; }
+.neon-chapter15 .chapter15-dialogue p { font-size:15px; line-height:1.6; font-weight:500; }
+.neon-chapter15 .chapter15-cue { background:linear-gradient(135deg,#1a2939ee,#13222feb); border-color:#8bc2bc69; border-radius:10px; box-shadow:0 8px 22px #0004; }
+.neon-chapter15 :is(.chapter15-actions button,.chapter15-guide-open,.chapter15-dismiss,.chapter15-mission-action):focus-visible { outline:2px solid #c4fff0; outline-offset:4px; }
+.neon-chapter15 .chapter15-diary { background:linear-gradient(150deg,#152334,#121929 75%); border-color:#9bc1d64d; }
+.neon-chapter15 .chapter15-diary li { border-color:#90b5ce2e; border-radius:9px; background:#25344744; padding:14px; }
+.neon-chapter15 .chapter15-diary .chapter15-console-finish { background:#b0e8dc!important; color:#102e34; border-color:#cdf9ed; min-height:44px; }
+@media (max-width:1100px) {
+  .neon-chapter15 .studio-header { padding:14px 14px 30px; }
+  .neon-chapter15 .studio-header h2 { font-size:26px; }
+  .neon-chapter15 .studio-header .chapter15-actions { padding-right:86px; gap:5px; }
+  .neon-chapter15 .chapter15-actions button { min-width:99px; min-height:47px; padding:9px; gap:7px; border-radius:10px; }
+  .chapter15-action-copy strong { font-size:11px; }.chapter15-action-copy small { font-size:8px; }
+  .neon-chapter15 .chapter15-actions kbd { display:none; }
+  .universe-game-root:has(.neon-chapter15) > .universe-pause-trigger { top:14px; right:14px; min-height:47px; padding:9px 10px; border-radius:10px; }
+  .neon-chapter15 .studio-control-hint { display:none; }
+  .neon-chapter15 .chapter15-mission { top:110px; left:14px; width:260px; }
+  .neon-chapter15 .chapter15-senses { top:78px; right:14px; }
+  .chapter15-diary-guide { top:134px; right:85px; }
+}
+@media (max-height:500px) and (min-width:701px) {
+  .neon-chapter15 .studio-header { padding:10px 12px 20px; }
+  .neon-chapter15 .studio-header h2 { font-size:24px; }
+  .neon-chapter15 .studio-header > div > span { font-size:8px; }
+  .neon-chapter15 .studio-header p { display:none; }
+  .neon-chapter15 .studio-header .chapter15-actions { padding-right:86px; }
+  .universe-game-root:has(.neon-chapter15) > .universe-pause-trigger { top:10px; right:12px; }
+  .neon-chapter15 .chapter15-mission { top:82px; left:12px; width:235px; padding:12px; }
+  .chapter15-mission-heading strong { font-size:12px; }.chapter15-mission-heading small { font-size:7px; }
+  .neon-chapter15 .chapter15-mission p { font-size:11px; margin:8px 0; }
+  .chapter15-mission-action { margin-top:9px; padding:8px; min-height:34px; }
+  .neon-chapter15 .chapter15-senses { top:74px; right:12px; }
+  .chapter15-diary-guide { top:85px; right:85px; width:320px; padding:14px 17px; }
+  .chapter15-guide-pointer { bottom:calc(100% + 6px); font-size:7px; }
+  .chapter15-diary-guide h3 { font-size:17px; margin:8px 20px 6px 0; }
+  .chapter15-thought { font-size:12px; line-height:1.45; }
+  .chapter15-guide-detail { font-size:10px; margin:8px 0; }
+  .chapter15-guide-open { padding:9px 12px; min-height:40px; }
+  .neon-chapter15[data-diary-guidance="visible"] .chapter15-senses { visibility:hidden; }
+  .chapter15-notice { top:126px; right:14px; width:320px; padding:14px 44px 14px 14px; max-height:calc(100dvh - 238px); overflow:auto; }
+}
+@media (max-width:700px) {
+  .neon-chapter15 .studio-header { display:block; padding:16px 12px 24px; }
+  .neon-chapter15 .studio-header > div:first-child { max-width:calc(100% - 80px); }
+  .neon-chapter15 .studio-header h2 { font-size:24px; margin:7px 0; }
+  .neon-chapter15 .studio-header > div > span { font-size:8px; letter-spacing:.13em; }
+  .neon-chapter15 .studio-header p { display:none; }
+  .neon-chapter15 .studio-header .chapter15-actions { margin:16px 0 0; padding:0; width:100%; max-width:none; justify-content:space-between; }
+  .neon-chapter15 .chapter15-actions button { width:auto; min-width:0; flex:1; min-height:48px; padding:8px; gap:6px; }
+  .neon-chapter15 .chapter15-actions button > svg { width:17px; }
+  .universe-game-root:has(.neon-chapter15) > .universe-pause-trigger { top:16px; right:12px; min-height:40px; font-size:9px; }
+  .neon-chapter15 .chapter15-mission { top:166px; left:12px; width:calc(100% - 24px); padding:13px; }
+  .neon-chapter15 .chapter15-senses { top:384px; right:12px; }
+  .neon-chapter15[data-diary-guidance="visible"] :is(.chapter15-mission,.chapter15-senses) { visibility:hidden; }
+  .chapter15-diary-guide { top:179px; right:12px; width:calc(100% - 24px); max-width:none; padding:20px; }
+  .chapter15-guide-pointer { right:124px; font-size:7px; bottom:calc(100% + 10px); }
+  .chapter15-notice { top:auto; bottom:180px; right:12px; width:calc(100% - 24px); max-width:none; max-height:175px; overflow:auto; }
+}
+@media (pointer:coarse) { .neon-chapter15 .chapter15-actions kbd { display:none; } }
+@media (prefers-reduced-motion:reduce) { .neon-chapter15 .chapter15-actions button.needs-attention,.chapter15-diary-guide,.chapter15-notice { animation:none; } }

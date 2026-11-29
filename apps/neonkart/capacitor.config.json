@@ -1,0 +1,12 @@
+{
+  "appId": "ar.com.neonboy.neonkart",
+  "appName": "NeonKart",
+  "webDir": "../../dist-neonkart-android",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080e1a",
+    "allowMixedContent": false
+  }
+}

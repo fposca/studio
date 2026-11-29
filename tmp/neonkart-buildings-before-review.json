@@ -1,0 +1,24 @@
+[
+  {
+    "name": "desktop",
+    "views": [
+      {
+        "draws": 503,
+        "triangles": 1536704,
+        "textures": 111
+      },
+      {
+        "draws": 609,
+        "triangles": 1956414,
+        "textures": 113
+      },
+      {
+        "draws": 719,
+        "triangles": 1994786,
+        "textures": 126
+      }
+    ],
+    "architecture": null,
+    "errors": []
+  }
+]

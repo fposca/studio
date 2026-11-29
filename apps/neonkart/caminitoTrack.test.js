@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  ACTIVE_CIRCUIT, CAMINITO_TRACK_WIDTH, TRACK_LENGTH, TRACK_WIDTH,
+  setActiveTrack, sampleTrack, canDrive, crossedStart, advanceCheckpoints,
+} from './track.js';
+
+test('Caminito has a broad non-overlapping circuit with one checkpointed lap', () => {
+  setActiveTrack('caminito');
+  try {
+    assert.equal(ACTIVE_CIRCUIT, 'caminito');
+    assert.equal(TRACK_WIDTH, CAMINITO_TRACK_WIDTH);
+    assert.ok(TRACK_LENGTH > 950);
+    const centers = Array.from({ length: 360 }, (_, i) => sampleTrack(i / 360).position);
+    for (let i = 0; i < centers.length; i++) {
+      for (const lane of [-9, 0, 9]) {
+        const p = sampleTrack(i / 360, lane).position;
+        assert.ok(canDrive(p.x, p.z), `lane ${lane} outside track at ${i}`);
+      }
+      for (let j = i + 12; j < centers.length; j++) {
+        if (j - i > centers.length - 12) continue;
+        assert.ok(centers[i].distanceTo(centers[j]) > TRACK_WIDTH + 2, `road overlaps ${i}-${j}`);
+      }
+    }
+    assert.equal(crossedStart(-145, 4, 6), true);
+    assert.equal(advanceCheckpoints(0, -145, 4, 6).lap, false);
+    let stage = 0, laps = 0, previousZ = sampleTrack(0).position.z + 1;
+    for (let i = 0; i <= 1500; i++) {
+      const p = sampleTrack(i / 1500).position;
+      const result = advanceCheckpoints(stage, p.x, p.z, previousZ);
+      stage = result.stage; laps += Number(result.lap); previousZ = p.z;
+    }
+    assert.equal(laps, 1); assert.equal(stage, 0);
+  } finally { setActiveTrack('city'); }
+});

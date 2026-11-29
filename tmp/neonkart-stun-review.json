@@ -1,0 +1,349 @@
+[
+  {
+    "mobile": false,
+    "cover": {
+      "url": "http://127.0.0.1:5177/@fs/C:/Users/posca/OneDrive/Escritorio/videoimg/src/assets/neonboy-animaciones/neonkart/menuBack.png",
+      "width": 1536,
+      "height": 1024
+    },
+    "collisions": {
+      "soft": {
+        "health": 3,
+        "stun": 0,
+        "speed": 0,
+        "score": 0
+      },
+      "medium": {
+        "health": 3,
+        "stun": 1.402209558901336,
+        "speed": 0,
+        "score": 0
+      },
+      "hard": {
+        "health": 3,
+        "stun": 3.415367967875707,
+        "speed": 0,
+        "score": 0
+      },
+      "turbo": {
+        "health": 3,
+        "stun": 4,
+        "speed": 0,
+        "score": 0
+      },
+      "graze": {
+        "health": 3,
+        "stun": 0,
+        "speed": 30.192744525618348,
+        "score": 0
+      },
+      "locked": {
+        "health": 3,
+        "stun": 2.9153679678757087,
+        "speed": 0,
+        "score": 0,
+        "distance": 0,
+        "height": 0,
+        "accelerating": false
+      },
+      "pausedBefore": 2.9153679678757087,
+      "pausedAfter": 2.9153679678757087,
+      "recovered": {
+        "health": 3,
+        "stun": 0,
+        "speed": 1.2000000000000002,
+        "score": 0
+      },
+      "incoming": {
+        "first": {
+          "health": 2,
+          "stun": 0,
+          "speed": 0,
+          "score": 0
+        },
+        "held": {
+          "health": 2,
+          "stun": 0,
+          "speed": 0,
+          "score": 0
+        }
+      },
+      "ownRearEnd": {
+        "first": {
+          "health": 3,
+          "stun": 0,
+          "speed": 23.25,
+          "score": 0
+        },
+        "held": {
+          "health": 3,
+          "stun": 0,
+          "speed": 23.25,
+          "score": 0
+        }
+      },
+      "softRival": {
+        "first": {
+          "health": 3,
+          "stun": 0,
+          "speed": 20,
+          "score": 0
+        },
+        "held": {
+          "health": 3,
+          "stun": 0,
+          "speed": 20,
+          "score": 0
+        }
+      },
+      "pedestrians": [
+        {
+          "health": 3,
+          "stun": 0,
+          "speed": 2,
+          "score": 100
+        },
+        {
+          "health": 3,
+          "stun": 0,
+          "speed": 31,
+          "score": 100
+        }
+      ]
+    },
+    "visuals": {
+      "mode": "cockpit",
+      "birds": true,
+      "count": 3,
+      "player": false,
+      "insetFrames": 5
+    },
+    "boxes": [
+      {
+        "name": "nk-driver-camera",
+        "x": 24,
+        "y": 104,
+        "right": 244,
+        "bottom": 227.75
+      },
+      {
+        "name": "nk-stun-status",
+        "x": 565,
+        "y": 642,
+        "right": 875,
+        "bottom": 708
+      }
+    ],
+    "reset": {
+      "stun": 0,
+      "birds": false,
+      "voices": 0
+    },
+    "audio": [
+      {
+        "muted": false,
+        "peak": 0.14152054488658905,
+        "rms": 0.014502748705817496,
+        "tail": 0
+      },
+      {
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "cover": {
+      "url": "http://127.0.0.1:5177/@fs/C:/Users/posca/OneDrive/Escritorio/videoimg/src/assets/neonboy-animaciones/neonkart/menuBack.png",
+      "width": 1536,
+      "height": 1024
+    },
+    "collisions": {
+      "soft": {
+        "health": 3,
+        "stun": 0,
+        "speed": 0,
+        "score": 0
+      },
+      "medium": {
+        "health": 3,
+        "stun": 1.402209558901336,
+        "speed": 0,
+        "score": 0
+      },
+      "hard": {
+        "health": 3,
+        "stun": 3.415367967875707,
+        "speed": 0,
+        "score": 0
+      },
+      "turbo": {
+        "health": 3,
+        "stun": 4,
+        "speed": 0,
+        "score": 0
+      },
+      "graze": {
+        "health": 3,
+        "stun": 0,
+        "speed": 30.192744525618348,
+        "score": 0
+      },
+      "locked": {
+        "health": 3,
+        "stun": 2.9153679678757087,
+        "speed": 0,
+        "score": 0,
+        "distance": 0,
+        "height": 0,
+        "accelerating": false
+      },
+      "pausedBefore": 2.9153679678757087,
+      "pausedAfter": 2.9153679678757087,
+      "recovered": {
+        "health": 3,
+        "stun": 0,
+        "speed": 1.2000000000000002,
+        "score": 0
+      },
+      "incoming": {
+        "first": {
+          "health": 2,
+          "stun": 0,
+          "speed": 0,
+          "score": 0
+        },
+        "held": {
+          "health": 2,
+          "stun": 0,
+          "speed": 0,
+          "score": 0
+        }
+      },
+      "ownRearEnd": {
+        "first": {
+          "health": 3,
+          "stun": 0,
+          "speed": 23.25,
+          "score": 0
+        },
+        "held": {
+          "health": 3,
+          "stun": 0,
+          "speed": 23.25,
+          "score": 0
+        }
+      },
+      "softRival": {
+        "first": {
+          "health": 3,
+          "stun": 0,
+          "speed": 20,
+          "score": 0
+        },
+        "held": {
+          "health": 3,
+          "stun": 0,
+          "speed": 20,
+          "score": 0
+        }
+      },
+      "pedestrians": [
+        {
+          "health": 3,
+          "stun": 0,
+          "speed": 2,
+          "score": 100
+        },
+        {
+          "health": 3,
+          "stun": 0,
+          "speed": 31,
+          "score": 100
+        }
+      ]
+    },
+    "visuals": {
+      "mode": "cockpit",
+      "birds": true,
+      "count": 3,
+      "player": false,
+      "insetFrames": 5
+    },
+    "boxes": [
+      {
+        "name": "nk-driver-camera",
+        "x": 10,
+        "y": 64,
+        "right": 158,
+        "bottom": 147.25
+      },
+      {
+        "name": "nk-stun-status",
+        "x": 280,
+        "y": 226,
+        "right": 520,
+        "bottom": 280
+      },
+      {
+        "name": "nk-control ",
+        "x": 20,
+        "y": 294,
+        "right": 88,
+        "bottom": 348
+      },
+      {
+        "name": "nk-control ",
+        "x": 98,
+        "y": 294,
+        "right": 166,
+        "bottom": 348
+      },
+      {
+        "name": "nk-control nk-brake",
+        "x": 534,
+        "y": 294,
+        "right": 602,
+        "bottom": 348
+      },
+      {
+        "name": "nk-control nk-jump",
+        "x": 612,
+        "y": 294,
+        "right": 680,
+        "bottom": 348
+      },
+      {
+        "name": "nk-control nk-gas",
+        "x": 690,
+        "y": 294,
+        "right": 780,
+        "bottom": 348
+      }
+    ],
+    "reset": {
+      "stun": 0,
+      "birds": false,
+      "voices": 0
+    },
+    "audio": [
+      {
+        "muted": false,
+        "peak": 0.14152054488658905,
+        "rms": 0.01450274870729478,
+        "tail": 0
+      },
+      {
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      }
+    ],
+    "errors": []
+  }
+]

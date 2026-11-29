@@ -142,6 +142,9 @@ export function createChapter15StoreEvidence(base, interactions, obstacles) {
     for(const x of [223,545]) {c.fillStyle="#a99c82";c.beginPath();c.arc(x,275,72,0,Math.PI*2);c.fill();c.fillStyle="#272731";c.beginPath();c.arc(x,275,25,0,Math.PI*2);c.fill();}
     c.fillStyle="#365776";c.font="italic 27px Georgia";c.fillText("Prueba de frecuencia / sin catálogo",40,431);
     c.font="18px monospace";c.fillText("1999 · COPIA DE CONSULTA",40,474);
+    c.save(); c.translate(548, 403); c.rotate(-.08);
+    c.fillStyle="#5a456a"; c.font="italic 21px Georgia";
+    c.fillText("RULO / C-04", 0, 0); c.restore();
   });
   for(const x of [-.188,.188])for(const z of [-.112,.112])rod(tape,[x,.064,z],[x,.068,z],.007,steel);
   mark(tape,.48,.33,.07);

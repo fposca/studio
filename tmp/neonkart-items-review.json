@@ -1,0 +1,93 @@
+{
+  "initial": {
+    "boxes": 18,
+    "models": 4
+  },
+  "underside": {
+    "health": 3,
+    "cooldown": 13.93333333333333,
+    "visible": false,
+    "particles": 32,
+    "popups": 1,
+    "flash": "+1 VIDA"
+  },
+  "weapons": {
+    "fire": {
+      "start": 1,
+      "flight": {
+        "shots": 1,
+        "ammo": 0
+      },
+      "hit": {
+        "score": 100,
+        "health": 2,
+        "mode": "fall",
+        "ammo": 0,
+        "shots": 0
+      },
+      "depleted": {
+        "additional": 0,
+        "empty": false
+      }
+    },
+    "water": {
+      "start": 3,
+      "flight": {
+        "shots": 1,
+        "ammo": 2
+      },
+      "hit": {
+        "score": 100,
+        "health": 2,
+        "mode": "fall",
+        "ammo": 2,
+        "shots": 0
+      },
+      "depleted": {
+        "additional": 2,
+        "empty": false
+      }
+    },
+    "shrapnel": {
+      "start": 3,
+      "flight": {
+        "shots": 5,
+        "ammo": 2
+      },
+      "hit": {
+        "score": 100,
+        "health": 2,
+        "mode": "fall",
+        "ammo": 2,
+        "shots": 0
+      },
+      "depleted": {
+        "additional": 2,
+        "empty": false
+      }
+    }
+  },
+  "boost": {
+    "fast": 44,
+    "before": {
+      "remaining": 5.0000000000000036,
+      "boxes": 0
+    },
+    "paused": 5.0000000000000036,
+    "expired": {
+      "remaining": 0,
+      "speed": 43.7
+    },
+    "normal": 31
+  },
+  "lifecycle": {
+    "hidden": true,
+    "respawned": true,
+    "ammo": null,
+    "boost": 0,
+    "shots": 0,
+    "particles": 0
+  },
+  "blocked": 0,
+  "errors": []
+}

@@ -1,0 +1,388 @@
+[
+  {
+    "viewport": "desktop",
+    "launchMs": 4757.899999976158,
+    "launchEvents": [
+      "countdown",
+      "countdown",
+      "countdown",
+      "go"
+    ],
+    "frozenSamples": 4,
+    "pause": {
+      "remaining": 2.35,
+      "held": 2.35,
+      "resumeMode": "countdown",
+      "two": 2,
+      "restarted": {
+        "mode": "countdown",
+        "count": 3,
+        "time": 0,
+        "speed": 0,
+        "touch": {
+          "left": false,
+          "right": false,
+          "gas": false,
+          "brake": false,
+          "jump": false,
+          "fire": false
+        }
+      }
+    },
+    "lights": {
+      "stages": [
+        {
+          "number": 3,
+          "lit": 2,
+          "color": "ff7055"
+        },
+        {
+          "number": 2,
+          "lit": 4,
+          "color": "ff7055"
+        },
+        {
+          "number": 1,
+          "lit": 6,
+          "color": "ff7055"
+        },
+        {
+          "number": null,
+          "lit": 6,
+          "color": "87ffc4"
+        }
+      ],
+      "speedAfterGo": 1.2000000000000002,
+      "mode": "race"
+    },
+    "layouts": [
+      {
+        "mode": "win",
+        "panel": {
+          "x": 415,
+          "y": 190.5,
+          "w": 610,
+          "h": 429,
+          "right": 1025,
+          "bottom": 619.5
+        },
+        "title": {
+          "x": 585,
+          "y": 284,
+          "w": 299.75,
+          "h": 62,
+          "right": 884.75,
+          "bottom": 346
+        },
+        "overflow": false,
+        "bodyOverflow": false,
+        "buttons": [
+          {
+            "x": 451,
+            "y": 515.5,
+            "w": 538,
+            "h": 52,
+            "right": 989,
+            "bottom": 567.5
+          }
+        ]
+      },
+      {
+        "mode": "over",
+        "panel": {
+          "x": 415,
+          "y": 190.5,
+          "w": 610,
+          "h": 429,
+          "right": 1025,
+          "bottom": 619.5
+        },
+        "title": {
+          "x": 585,
+          "y": 282.59375,
+          "w": 392.078125,
+          "h": 62,
+          "right": 977.078125,
+          "bottom": 344.59375
+        },
+        "overflow": false,
+        "bodyOverflow": false,
+        "buttons": [
+          {
+            "x": 451,
+            "y": 515.5,
+            "w": 538,
+            "h": 52,
+            "right": 989,
+            "bottom": 567.5
+          }
+        ]
+      },
+      {
+        "mode": "pause",
+        "panel": {
+          "x": 415,
+          "y": 165.5,
+          "w": 610,
+          "h": 479,
+          "right": 1025,
+          "bottom": 644.5
+        },
+        "title": {
+          "x": 585,
+          "y": 257.59375,
+          "w": 295.890625,
+          "h": 62,
+          "right": 880.890625,
+          "bottom": 319.59375
+        },
+        "overflow": false,
+        "bodyOverflow": false,
+        "buttons": [
+          {
+            "x": 451,
+            "y": 490.5,
+            "w": 538,
+            "h": 52,
+            "right": 989,
+            "bottom": 542.5
+          },
+          {
+            "x": 451,
+            "y": 552.5,
+            "w": 538,
+            "h": 40,
+            "right": 989,
+            "bottom": 592.5
+          }
+        ]
+      }
+    ],
+    "signs": {
+      "panels": 8,
+      "before": 0.6560999999940395,
+      "after": 0.7060999999940402,
+      "textured": true,
+      "rendered": [
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica"
+      ],
+      "programs": 121
+    },
+    "audio": {
+      "samples": [
+        {
+          "muted": false,
+          "peak": 0.03433273732662201,
+          "tail": 0
+        },
+        {
+          "muted": true,
+          "peak": 0,
+          "tail": 0
+        }
+      ],
+      "goPeak": 0.12653842568397522
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "launchMs": 4272,
+    "launchEvents": [
+      "countdown",
+      "countdown",
+      "countdown",
+      "go"
+    ],
+    "frozenSamples": 4,
+    "pause": {
+      "remaining": 2.35,
+      "held": 2.35,
+      "resumeMode": "countdown",
+      "two": 2,
+      "restarted": {
+        "mode": "countdown",
+        "count": 3,
+        "time": 0,
+        "speed": 0,
+        "touch": {
+          "left": false,
+          "right": false,
+          "gas": false,
+          "brake": false,
+          "jump": false,
+          "fire": false
+        }
+      }
+    },
+    "lights": {
+      "stages": [
+        {
+          "number": 3,
+          "lit": 2,
+          "color": "ff7055"
+        },
+        {
+          "number": 2,
+          "lit": 4,
+          "color": "ff7055"
+        },
+        {
+          "number": 1,
+          "lit": 6,
+          "color": "ff7055"
+        },
+        {
+          "number": null,
+          "lit": 6,
+          "color": "87ffc4"
+        }
+      ],
+      "speedAfterGo": 1.2000000000000002,
+      "mode": "race"
+    },
+    "layouts": [
+      {
+        "mode": "win",
+        "panel": {
+          "x": 105,
+          "y": 37,
+          "w": 590,
+          "h": 286,
+          "right": 695,
+          "bottom": 323
+        },
+        "title": {
+          "x": 225,
+          "y": 93,
+          "w": 198.21875,
+          "h": 41,
+          "right": 423.21875,
+          "bottom": 134
+        },
+        "overflow": false,
+        "bodyOverflow": false,
+        "buttons": [
+          {
+            "x": 135,
+            "y": 249,
+            "w": 530,
+            "h": 39,
+            "right": 665,
+            "bottom": 288
+          }
+        ]
+      },
+      {
+        "mode": "over",
+        "panel": {
+          "x": 105,
+          "y": 37,
+          "w": 590,
+          "h": 286,
+          "right": 695,
+          "bottom": 323
+        },
+        "title": {
+          "x": 225,
+          "y": 93,
+          "w": 259.28125,
+          "h": 41,
+          "right": 484.28125,
+          "bottom": 134
+        },
+        "overflow": false,
+        "bodyOverflow": false,
+        "buttons": [
+          {
+            "x": 135,
+            "y": 249,
+            "w": 530,
+            "h": 39,
+            "right": 665,
+            "bottom": 288
+          }
+        ]
+      },
+      {
+        "mode": "pause",
+        "panel": {
+          "x": 105,
+          "y": 18,
+          "w": 590,
+          "h": 324,
+          "right": 695,
+          "bottom": 342
+        },
+        "title": {
+          "x": 225,
+          "y": 74,
+          "w": 195.671875,
+          "h": 41,
+          "right": 420.671875,
+          "bottom": 115
+        },
+        "overflow": false,
+        "bodyOverflow": false,
+        "buttons": [
+          {
+            "x": 135,
+            "y": 230,
+            "w": 530,
+            "h": 39,
+            "right": 665,
+            "bottom": 269
+          },
+          {
+            "x": 135,
+            "y": 275,
+            "w": 530,
+            "h": 32,
+            "right": 665,
+            "bottom": 307
+          }
+        ]
+      }
+    ],
+    "signs": {
+      "panels": 8,
+      "before": 0.633399999976158,
+      "after": 0.6833999999761587,
+      "textured": true,
+      "rendered": [
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica",
+        "Cartel / proyeccion holografica"
+      ],
+      "programs": 121
+    },
+    "audio": {
+      "samples": [
+        {
+          "muted": false,
+          "peak": 0.03433273732662201,
+          "tail": 0
+        },
+        {
+          "muted": true,
+          "peak": 0,
+          "tail": 0
+        }
+      ],
+      "goPeak": 0.12653842568397522
+    },
+    "errors": []
+  }
+]

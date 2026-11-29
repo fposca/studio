@@ -1,0 +1,205 @@
+{
+  "viewport": [
+    915,
+    412
+  ],
+  "tier": "medium",
+  "metrics": [
+    {
+      "front": false,
+      "median": 1.2999999998137355,
+      "p95": 2.400000000372529,
+      "calls": 163,
+      "triangles": 304801
+    },
+    {
+      "front": true,
+      "median": 2.5,
+      "p95": 3.800000000745058,
+      "calls": 208,
+      "triangles": 363045
+    }
+  ],
+  "lights": [
+    {
+      "type": "HemisphereLight",
+      "intensity": 0.18,
+      "visible": true
+    },
+    {
+      "type": "PointLight",
+      "intensity": 74,
+      "visible": true
+    },
+    {
+      "type": "PointLight",
+      "intensity": 140,
+      "visible": true
+    },
+    {
+      "type": "PointLight",
+      "intensity": 70,
+      "visible": true
+    },
+    {
+      "type": "PointLight",
+      "intensity": 93.3763685879288,
+      "visible": true
+    },
+    {
+      "type": "DirectionalLight",
+      "intensity": 1.5,
+      "visible": true
+    },
+    {
+      "type": "HemisphereLight",
+      "intensity": 1.05,
+      "visible": true
+    },
+    {
+      "type": "PointLight",
+      "intensity": 13,
+      "visible": true
+    },
+    {
+      "type": "PointLight",
+      "intensity": 0,
+      "visible": true
+    },
+    {
+      "type": "PointLight",
+      "intensity": 0,
+      "visible": true
+    }
+  ],
+  "meshes": 411,
+  "largest": [
+    {
+      "name": "mesh_0",
+      "triangles": 67616,
+      "skin": false,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 49584,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 49584,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 49584,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 44370,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 44370,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 44370,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 43570,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 40614,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 36652,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 36652,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 36652,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 36652,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 36652,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 36652,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 30376,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 16532,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "name": "output_unwrapped",
+      "triangles": 16532,
+      "skin": true,
+      "culled": true,
+      "material": "MeshStandardMaterial"
+    }
+  ],
+  "pedestrians": 15
+}

@@ -1,0 +1,13 @@
+﻿import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'] });
+const page = await browser.newPage({ viewport: { width: 800, height: 360 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+const errors = [], bad = [];
+page.on('pageerror', error => errors.push(error.message));
+page.on('response', response => { if (response.status() >= 400) bad.push(`${response.status()} ${response.url()}`); });
+await page.goto('http://127.0.0.1:5177/', { waitUntil: 'domcontentloaded' });
+await page.getByRole('button', { name: /iniciar carrera/i }).waitFor();
+const box = await page.getByRole('button', { name: /iniciar carrera/i }).boundingBox();
+await page.getByRole('button', { name: /iniciar carrera/i }).click();
+await page.waitForTimeout(1200);
+console.log(JSON.stringify({ buttonVisible: !!box && box.y >= 0 && box.y + box.height <= 360, touchControls: await page.locator('.nk-control').count(), mode: await page.locator('.nk-stats').count(), errors, bad: bad.slice(0, 10) }, null, 2));
+await browser.close();

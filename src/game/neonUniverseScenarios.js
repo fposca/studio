@@ -79,6 +79,7 @@ export const NEON_UNIVERSE_SCENARIOS = [
     status: "locked", position: null, destination: "buenos-aires-2049" },
   { id: "chapter15-studio", name: "Capítulo 15 · Neon Recording Studio", description: "El estudio de Hugo en 1999. Un cuarto canal altera la grabación original.", status: "locked", position: null, destination: "chapter15-studio" },
   { id: "chapter15-store", name: "Capítulo 15 · Disquería de Tito", description: "Regresá a la tienda de 1999 y reuní las pruebas sobre Tito, Roxy y Rulo.", status: "locked", position: null, destination: "chapter15-store" },
+  { id: "chapter16-heart", name: "Capítulo 16 · La Última Frecuencia", description: "El Corazón de la Anomalía: la última puerta y el enfrentamiento con Rulo.", status: "locked", position: null, destination: "chapter16-heart" },
 ];
 
 export const NEON_UNIVERSE_STATUS = {
@@ -91,6 +92,7 @@ export const NEON_UNIVERSE_STATUS = {
 // Temporary preview access; the permanent unlock status remains "locked".
 // Set VITE_RECORDING_STUDIO_PREVIEW=true for a preview build or false in local dev.
 export function getScenarioStatus(scenario, unlockedScenarios = [], env = import.meta.env ?? {}) {
+  if (scenario.id === "chapter16-heart" && unlockedScenarios.includes("chapter16-heart")) return "available";
   if (scenario.id === "underworld" && unlockedScenarios.includes("underworld")) return "available";
   if (scenario.id === "abyss-throne" && unlockedScenarios.includes("abyss-throne")) return "available";
   if (scenario.destination && unlockedScenarios.includes(scenario.id)) return "available";

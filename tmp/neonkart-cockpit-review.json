@@ -1,0 +1,91 @@
+{
+  "initial": {
+    "mode": "cockpit",
+    "interior": true,
+    "exterior": false,
+    "readout": {
+      "speed": 0,
+      "gear": "N",
+      "revs": 0.16
+    },
+    "models": 4
+  },
+  "acceleration": {
+    "samples": [
+      1,
+      16,
+      30,
+      45,
+      59,
+      73
+    ],
+    "speed": 21.999999999999986,
+    "readout": {
+      "speed": 79,
+      "gear": "2",
+      "revs": 1
+    }
+  },
+  "braking": [
+    77,
+    53,
+    30
+  ],
+  "steering": {
+    "left": {
+      "input": -0.9975212478233336,
+      "angle": 1.689272955362457
+    },
+    "right": {
+      "input": 0.9975212478233336,
+      "angle": -1.689272955362457
+    }
+  },
+  "look": {
+    "mode": "cockpit",
+    "yaw": -0.8400000000000001
+  },
+  "feedback": {
+    "wall": {
+      "shake": 0.5824891320583854,
+      "health": 2,
+      "speed": -5.524590535162055
+    },
+    "pedestrian": {
+      "shake": 0.4386294282265628,
+      "score": 100,
+      "mode": "fall"
+    },
+    "rival": {
+      "shake": 0.6765809586481898,
+      "health": 1
+    },
+    "landing": {
+      "shake": 0.3154926426739929,
+      "y": 0
+    },
+    "before": 0.3154926426739929,
+    "paused": 0.3154926426739929,
+    "settled": 0,
+    "rumbles": [
+      [
+        71,
+        25,
+        25
+      ],
+      40,
+      [
+        77,
+        25,
+        25
+      ],
+      34
+    ]
+  },
+  "front": {
+    "mode": "front",
+    "exterior": true,
+    "interior": false
+  },
+  "errors": []
+}

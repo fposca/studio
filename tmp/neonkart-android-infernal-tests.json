@@ -1,0 +1,45 @@
+[
+  {
+    "circuit": "infernal",
+    "saved": {
+      "mode": "low",
+      "resolution": 100,
+      "shadows": "auto",
+      "frameLimit": 30,
+      "driverCamera": false,
+      "showFps": false
+    },
+    "settings": {
+      "mode": "medium",
+      "resolution": 80,
+      "shadows": "off",
+      "frameLimit": 30,
+      "driverCamera": true,
+      "showFps": true
+    },
+    "jumped": {
+      "jumpY": 0.1450800000002724,
+      "jump": true,
+      "speed": 8.376000000000001
+    },
+    "background": {
+      "mode": "pause",
+      "time": 4.961399999999969
+    },
+    "performance": {
+      "fps": 56,
+      "frameMs": 18,
+      "tier": "medium",
+      "width": 915,
+      "height": 412,
+      "calls": 117
+    },
+    "models": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "errors": []
+  }
+]

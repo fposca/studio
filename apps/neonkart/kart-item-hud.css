@@ -1,0 +1,98 @@
+/* Permanent supply readout: one equipped weapon, with its real remaining charges. */
+.nk-item-card {
+  position:absolute; z-index:3; top:104px; right:max(24px,env(safe-area-inset-right));
+  width:280px; display:flex; flex-direction:column; gap:10px; padding:14px;
+  color:var(--item-color); border:1px solid #7796aa66; border-top:3px solid var(--item-color);
+  border-radius:12px; background:linear-gradient(130deg,#122638f5,#08111ef5);
+  box-shadow:0 10px 28px #0008,inset 0 1px #ffffff15; pointer-events:auto;
+}
+.nk-item-ready { border-color:color-mix(in srgb,var(--item-color) 65%,#263545); box-shadow:0 10px 28px #0008,0 0 24px color-mix(in srgb,var(--item-color) 15%,transparent); }
+.nk-weapon-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; font:800 9px/1.2 Bahnschrift,"Segoe UI",sans-serif; letter-spacing:.12em; }
+.nk-weapon-heading>span { color:#b1cbd9; }
+.nk-weapon-heading>b { font-size:8px; letter-spacing:.05em; }
+.nk-weapon-readout { display:grid; grid-template-columns:48px minmax(0,1fr) 65px; gap:10px; align-items:center; min-height:61px; }
+.nk-item-icon { width:48px; height:48px; display:grid; place-items:center; border:1px solid color-mix(in srgb,var(--item-color) 50%,transparent); border-radius:10px; background:radial-gradient(circle,color-mix(in srgb,var(--item-color) 18%,transparent),#07101c); }
+.nk-item-icon svg { width:32px; height:32px; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--item-color) 35%,transparent)); }
+.nk-item-info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.nk-item-info strong { color:#f4faff; font:800 16px/1.1 Bahnschrift,"Segoe UI",sans-serif; }
+.nk-item-info>span { color:#a8bdcb; font:600 10px/1.3 Bahnschrift,"Segoe UI",sans-serif; }
+.nk-ammo-count { display:flex; flex-direction:column; align-items:center; justify-content:center; border-left:1px solid #91b4cd33; padding-left:7px; }
+.nk-ammo-count strong { font:800 48px/.95 Bahnschrift,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums; color:var(--item-color); text-shadow:0 0 18px color-mix(in srgb,var(--item-color) 40%,transparent); animation:nk-ammo-change .3s ease-out; }
+.nk-ammo-count>span { margin-top:4px; color:#d3e1e9; font:800 8px/1 Bahnschrift,"Segoe UI",sans-serif; letter-spacing:.1em; }
+.nk-ammo { display:flex; gap:5px; }
+.nk-ammo i { flex:1; height:8px; border:1px solid #58718577; border-radius:2px; background:#152231; transform:skewX(-12deg); }
+.nk-ammo i.full { background:var(--item-color); border-color:var(--item-color); box-shadow:0 0 9px color-mix(in srgb,var(--item-color) 30%,transparent); }
+.nk-item-trigger { display:flex; align-items:center; justify-content:space-between; min-height:34px; padding:6px 10px; border:1px solid color-mix(in srgb,var(--item-color) 55%,transparent); border-radius:6px; color:var(--item-color); background:color-mix(in srgb,var(--item-color) 10%,#0a1422); font:800 11px/1 Bahnschrift,"Segoe UI",sans-serif; letter-spacing:.08em; }
+.nk-item-trigger:hover { background:color-mix(in srgb,var(--item-color) 24%,#0a1422); }
+.nk-item-trigger kbd { font:inherit; color:#f1f8ff; border:1px solid #d2e6f766; border-radius:4px; padding:3px 6px; background:#030b15; }
+.nk-weapon-touch-hint { display:none; }
+.nk-weapon-empty-hint,.nk-weapon-touch-hint,.nk-mine-hint { color:#bdd2df; font:600 11px/1.25 Bahnschrift,"Segoe UI",sans-serif; }
+.nk-mine-hint { color:#ffc1c7; font-size:10px; }
+.nk-crate-hint { display:flex; align-items:center; justify-content:space-between; gap:6px; padding-top:6px; border-top:1px solid #8be9ea33; color:#b8e2e4; font:800 9px/1.2 Bahnschrift,"Segoe UI",sans-serif; letter-spacing:.04em; }
+.nk-crate-hint b { font-size:11px; white-space:nowrap; }
+.nk-crate-hint.is-ready { color:#ffe182; border-top-color:#ffdb6377; }
+.nk-item-empty .nk-item-icon { opacity:.65; }
+.nk-item-empty .nk-ammo-count strong { color:#a1b6c5; text-shadow:none; }
+.nk-fire .nk-fire-ammo { position:absolute; right:-5px; top:-8px; display:grid; place-items:center; min-width:29px; height:29px; padding:0 5px; border:2px solid #09111e; border-radius:9px; background:#ffe09c; color:#111724; box-shadow:0 2px 10px #0008; font:900 20px/1 Bahnschrift,"Segoe UI",sans-serif; animation:nk-ammo-change .3s ease-out; }
+@keyframes nk-ammo-change { 0%{transform:scale(1.2);filter:brightness(1.6)} 100%{transform:scale(1);filter:brightness(1)} }
+@media(pointer:coarse) {
+  .nk-item-trigger { display:none; }
+  .nk-weapon-touch-hint { display:block; }
+}
+@media(max-width:1100px) {
+  .nk-item-card { top:70px; right:max(10px,env(safe-area-inset-right)); width:212px; padding:9px; gap:7px; border-radius:9px; }
+  .nk-weapon-heading { font-size:8px; letter-spacing:.06em; gap:4px; }
+  .nk-weapon-heading>b { font-size:7px; }
+  .nk-weapon-readout { grid-template-columns:34px minmax(0,1fr) 51px; gap:7px; min-height:48px; }
+  .nk-item-icon { width:34px; height:38px; border-radius:7px; }
+  .nk-item-icon svg { width:25px; height:25px; }
+  .nk-item-info strong { font-size:13px; }
+  .nk-item-info>span { font-size:9px; }
+  .nk-ammo-count { padding-left:4px; }
+  .nk-ammo-count strong { font-size:38px; }
+  .nk-ammo-count>span { font-size:7px; letter-spacing:.025em; }
+  .nk-ammo i { height:6px; }
+  .nk-item-trigger { min-height:29px; padding:4px 7px; font-size:10px; }
+  .nk-weapon-empty-hint,.nk-weapon-touch-hint,.nk-mine-hint { font-size:9px; }
+  .nk-crate-hint { padding-top:5px; font-size:8px; }
+  .nk-crate-hint b { font-size:10px; }
+}
+@media(max-width:740px) {
+  .nk-item-card { top:70px; width:180px; padding:8px; gap:6px; }
+  .nk-weapon-heading { font-size:7px; }
+  .nk-weapon-heading>b { font-size:6px; }
+  .nk-weapon-readout { grid-template-columns:28px minmax(0,1fr) 46px; gap:5px; }
+  .nk-item-icon { width:28px; height:34px; }
+  .nk-item-icon svg { width:22px; height:22px; }
+  .nk-item-info strong { font-size:12px; }
+  .nk-item-info>span { font-size:8px; }
+  .nk-ammo-count strong { font-size:35px; }
+  .nk-ammo-count>span { font-size:6px; }
+}
+@media(min-width:621px) and (max-width:740px) {
+  .nk-threat-stack { width:230px; }
+  .nk-pursuit-content h2 { font-size:16px; }
+  .nk-pursuit-panel.is-resolved .nk-pursuit-content h2 { font-size:12px; }
+}
+@media(max-width:620px) {
+  .nk-threat-stack { top:250px; }
+  .neonkart.nk-has-threat { --threat-top:250px; }
+  .nk-flash { top:250px; }
+}
+@media(max-height:420px) and (min-width:621px) {
+  .nk-item-card { gap:5px; padding:8px; }
+  .nk-weapon-readout { min-height:43px; }
+  .nk-ammo-count strong { font-size:35px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nk-ammo-count strong,.nk-fire .nk-fire-ammo { animation:none; }
+}
+
+.nk-weapon-selector{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 0;border-top:1px solid #8baac033}
+.nk-weapon-selector button{display:flex;align-items:center;gap:3px;min-width:39px;height:32px;padding:4px;border:1px solid color-mix(in srgb,var(--select-color) 42%,#456);border-radius:6px;background:#071421db;color:var(--select-color);cursor:pointer}
+.nk-weapon-selector button.is-selected{background:color-mix(in srgb,var(--select-color) 20%,#071421);border-color:var(--select-color);box-shadow:0 0 10px color-mix(in srgb,var(--select-color) 28%,transparent)}
+.nk-weapon-selector button svg{width:19px;height:19px}.nk-weapon-selector button b{font:800 11px/1 Bahnschrift,"Segoe UI",sans-serif;color:#f4faff}
+.nk-weapon-selector small{font:800 8px/1 Bahnschrift,"Segoe UI",sans-serif;color:#a8bdcb;letter-spacing:.05em}
+.nk-weapon-selector.is-mobile{position:absolute;right:calc(100% - 60px);bottom:calc(100% + 10px);z-index:4;max-width:220px;padding:5px;border:1px solid #809eb977;border-radius:9px;background:#071321dd;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0009}
+@media(max-width:740px) and (min-width:621px){.nk-weapon-selector.is-mobile{right:calc(100% - 48px)}}
+@media(max-width:620px){.nk-weapon-selector.is-mobile{right:calc(100% - 43px);bottom:calc(100% + 9px);max-width:184px}.nk-weapon-selector.is-mobile button{min-width:32px;height:29px;padding:3px}.nk-weapon-selector.is-mobile button svg{width:16px;height:16px}}

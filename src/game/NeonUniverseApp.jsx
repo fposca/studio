@@ -1,8 +1,9 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Disc3, Expand, HardDrive, MapPinned, Pause, Play, Settings2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Disc3, Expand, HardDrive, MapPinned, Play, Settings2, Sparkles } from "lucide-react";
 const DiscographyStore = lazy(() => import("./DiscographyStore.jsx"));
 import { createNewUniverseGame, latestUniverseSave, readUniverseSavesWithLegacy, writeUniverseSave } from "./neonUniverseSaves.js";
 import logoImage from "../assets/neonboy-logo.png";
+import { CREDITS_CONTENT } from "./creditsContent.js";
 import introVideo from "../assets/neonboy-animaciones/videos/intro.mp4";
 import mapImage from "../assets/neonboy-animaciones/imagenes/Mapa nocturno de ciudad musical neón.png";
 import "./neonUniverseApp.css";
@@ -197,10 +198,7 @@ export default function NeonUniverseApp({ embedded = false }) {
       <button ref={focusRef} className="universe-back" type="button" onClick={returnFromSubpage}><ArrowLeft size={17} /> Volver</button>
       <h2>Créditos</h2>
       <div className="universe-credits">
-        <p><strong>NeonBoy</strong><span>Universo, personaje y música</span></p>
-        <p><strong>Hugo Mendez</strong><span>Música y colaboración artística</span></p>
-        <p><strong>Neon Studio</strong><span>Plataforma creativa</span></p>
-        <p><strong>Próximas colaboraciones</strong><span>Este espacio crecerá con el universo.</span></p>
+        {CREDITS_CONTENT.map(entry => <p key={entry.role}><strong>{entry.role}</strong><span>{entry.name}</span></p>)}
       </div>
     </div>;
   }
@@ -224,7 +222,6 @@ export default function NeonUniverseApp({ embedded = false }) {
       <DiscographyStore key={sessionKey} standalone initialSession={session} gameApiRef={gameApiRef}
         onAutosave={autosave} paused={pauseOpen} onPause={requestPause} onClose={returnToMenu} />
     </Suspense>
-    {!pauseOpen && <button type="button" className="universe-pause-trigger" onClick={() => setPauseOpen(true)} aria-label="Pausar juego"><Pause size={18} /> PAUSA</button>}
     {pauseOpen && <div className="universe-overlay" onKeyDown={(event) => {
       if (event.key !== "Tab") return;
       const buttons = [...event.currentTarget.querySelectorAll("button:not(:disabled)")].filter((button) => button.getClientRects().length);

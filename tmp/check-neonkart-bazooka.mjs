@@ -1,0 +1,20 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl']});
+const page = await browser.newPage({viewport:{width:900,height:600}});
+const errors=[]; page.on('pageerror',error=>errors.push(error.message));
+await page.goto('http://127.0.0.1:5177/',{waitUntil:'domcontentloaded'});
+const result = await page.evaluate(async () => {
+  const [{KartItems},{sampleTrack}] = await Promise.all([import('/KartItems.js'),import('/track.js')]);
+  const hits=[], sounds=[], blasts=[];
+  const items = new KartItems({add(){}},{onReward(){},onTargetHit:(ped,type)=>hits.push([ped.label,type]),onSound:name=>sounds.push(name),onMineDrop(){return true},onBlast:(point,radius)=>blasts.push(radius)});
+  const {position,heading}=sampleTrack(.035);
+  items.inventory.award('bazooka',3);
+  const fired=items.fire(position,heading,0), shot=items.projectiles[0];
+  const near=shot.mesh.position.clone(); near.x+=3; near.y=0;
+  const far=shot.mesh.position.clone(); far.x+=8; far.y=0;
+  shot.travelled=58;
+  items.updateProjectiles(.05,[{label:'near',holder:{position:near},gone:false,mode:'walk'},{label:'far',holder:{position:far},gone:false,mode:'walk'}]);
+  const output={fired,hits,sounds,blasts,remaining:items.projectiles.length};
+  items.dispose(); return output;
+});
+console.log(JSON.stringify({result,errors},null,2)); await browser.close();

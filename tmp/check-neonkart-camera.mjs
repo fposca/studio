@@ -1,0 +1,42 @@
+﻿import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-webgl'] });
+const page=await browser.newPage({viewport:{width:1280,height:720}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`)});
+await page.route('**/camera-review.html',r=>r.fulfill({contentType:'text/html',body:'<style>body{margin:0}#host{width:100vw;height:100vh}</style><div id="host"></div>'}));
+await page.goto('http://127.0.0.1:5177/camera-review.html');
+await page.evaluate(async()=>{const {NeonKartGame}=await import('/NeonKartGame.js');window.g=new NeonKartGame(document.querySelector('#host'),s=>window.s=s);cancelAnimationFrame(g.frame);});
+await page.waitForFunction(()=>window.g?.assetsSettled,{},{timeout:60000});
+const initial=await page.evaluate(()=>{g.start();g.updateCamera(.016);g.city.update(.016,g.player.root.position);g.track.update(0,true);g.renderer.render(g.scene,g.camera);return {aspect:g.camera.aspect,models:g.karts.filter(k=>k.loaded).length,width:g.container.clientWidth,height:g.container.clientHeight};});
+assert.equal(initial.models,4);assert.equal(initial.aspect,1280/720);
+await page.screenshot({path:'tmp/neonkart-camera-rear.png'});
+const steering=await page.evaluate(()=>{const results={};for(const side of ['left','right']){g.reset();g.mode='race';g.speed=12;g.setControl(side,true);g.setControl('gas',true);for(let i=0;i<20;i++)g.updatePlayer(1/60);results[side]={x:g.player.root.position.x,yaw:g.heading};}g.reset();g.mode='race';g.updateCamera(.016);return results;});
+assert.ok(steering.left.x< -22);assert.ok(steering.right.x> -22);
+const keyboard={};
+for(const [side,code] of [['left','KeyA'],['right','KeyD']]) {
+ await page.evaluate(()=>{g.reset();g.mode='race';g.speed=12;});
+ await page.keyboard.down('KeyW'); await page.keyboard.down(code);
+ keyboard[side]=await page.evaluate(()=>{for(let i=0;i<20;i++)g.updatePlayer(1/60);return g.player.root.position.x;});
+ await page.keyboard.up(code); await page.keyboard.up('KeyW');
+}
+assert.ok(keyboard.left < -22); assert.ok(keyboard.right > -22);
+await page.evaluate(()=>{g.reset();g.mode='race';g.updateCamera(.016);});
+
+await page.mouse.move(600,400);await page.mouse.down();await page.mouse.move(865,400,{steps:8});await page.mouse.up();
+const orbit=await page.evaluate(()=>{for(let i=0;i<90;i++)g.updateCamera(1/60);g.renderer.render(g.scene,g.camera);return {mode:g.cameraRig.mode,yaw:g.cameraRig.yaw,position:g.camera.position.toArray(),target:g.player.root.position.toArray()};});
+assert.equal(orbit.mode,'orbit');assert.ok(Math.abs(orbit.yaw)>1);
+await page.screenshot({path:'tmp/neonkart-camera-side.png'});
+await page.keyboard.press('KeyV');
+const front=await page.evaluate(()=>{let minimum=Infinity;for(let i=0;i<120;i++){g.updateCamera(1/60);minimum=Math.min(minimum,g.camera.position.distanceTo(g.cameraRig.target));}g.renderer.render(g.scene,g.camera);return {mode:g.cameraRig.mode,z:g.camera.position.z,playerZ:g.player.root.position.z,minimum};});
+assert.equal(front.mode,'front');assert.ok(front.z<front.playerZ);assert.ok(front.minimum>5);
+await page.screenshot({path:'tmp/neonkart-camera-front.png'});
+await page.keyboard.press('KeyC');await page.mouse.wheel(0,-240);
+const zoom=await page.evaluate(()=>{for(let i=0;i<90;i++)g.updateCamera(1/60);return {mode:g.cameraRig.mode,distance:g.cameraRig.distance,z:g.camera.position.z};});
+assert.equal(zoom.mode,'chase');assert.ok(zoom.distance<10.5);assert.ok(zoom.z>47);
+await page.setViewportSize({width:800,height:360});
+await page.waitForFunction(()=>Math.abs(g.camera.aspect-800/360)<.001);
+const resize=await page.evaluate(()=>({aspect:g.camera.aspect,width:g.renderer.domElement.width,height:g.renderer.domElement.height}));assert.equal(resize.aspect,800/360);
+await page.evaluate(()=>g.dispose());
+const report={initial,steering,keyboard,orbit,front,zoom,resize,errors};console.log(JSON.stringify(report,null,2));await writeFile('tmp/neonkart-camera-review.json',JSON.stringify(report,null,2));assert.deepEqual(errors,[]);
+await browser.close();

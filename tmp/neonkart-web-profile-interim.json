@@ -1,0 +1,241 @@
+{
+  "cityReadyMs": 8904,
+  "infernalReadyMs": 13453,
+  "cityBytes": 16528462,
+  "totalBytes": 21149200,
+  "resources": [
+    {
+      "name": "wheelchair-C9Qd49zb.glb",
+      "bytes": 1893356,
+      "ms": 38
+    },
+    {
+      "name": "Neon%20Kart%20RacerINTRO-CtDVq20Y.mp3",
+      "bytes": 1674112,
+      "ms": 17
+    },
+    {
+      "name": "neonkart-enemy-zombie-EspQCecI.glb",
+      "bytes": 1661024,
+      "ms": 20
+    },
+    {
+      "name": "witch-CKVV2P24.glb",
+      "bytes": 1634752,
+      "ms": 32
+    },
+    {
+      "name": "police-ByUx_xQn.glb",
+      "bytes": 1628448,
+      "ms": 36
+    },
+    {
+      "name": "neonkart-enemy-devil-CwnpAOCx.glb",
+      "bytes": 1404300,
+      "ms": 18
+    },
+    {
+      "name": "citadel-B2syd_XI.glb",
+      "bytes": 1343004,
+      "ms": 7
+    },
+    {
+      "name": "viejo-caminando-C-qri3sQ.glb",
+      "bytes": 1306180,
+      "ms": 18
+    },
+    {
+      "name": "saladino-BVQmjr3M.glb",
+      "bytes": 912376,
+      "ms": 32
+    },
+    {
+      "name": "viejo-cae.anim-Bq3fIgAT.glb",
+      "bytes": 850164,
+      "ms": 24
+    },
+    {
+      "name": "viejo-respirando.anim-DT06PD-d.glb",
+      "bytes": 826236,
+      "ms": 14
+    },
+    {
+      "name": "neonkart-enemy-reptil-KDqDxsfE.glb",
+      "bytes": 776136,
+      "ms": 13
+    },
+    {
+      "name": "saladino-idle.anim-DuiXObo9.glb",
+      "bytes": 759512,
+      "ms": 32
+    },
+    {
+      "name": "neonkart-neonboy-R2L37DbD.glb",
+      "bytes": 723792,
+      "ms": 12
+    },
+    {
+      "name": "sky-infernal.chapter11-B7So5KIr.jpg",
+      "bytes": 628040,
+      "ms": 20
+    },
+    {
+      "name": "infernal-floor.chapter11-COmkQdIa.jpg",
+      "bytes": 490433,
+      "ms": 20
+    },
+    {
+      "name": "index-C2Fo2nRQ.js",
+      "bytes": 358271,
+      "ms": 32
+    },
+    {
+      "name": "witch-fall.anim-BQbTVuVV.glb",
+      "bytes": 298036,
+      "ms": 26
+    },
+    {
+      "name": "witch-cast.anim-0ng3KepI.glb",
+      "bytes": 292916,
+      "ms": 21
+    },
+    {
+      "name": "saladino-fall.anim-BgrWnAtv.glb",
+      "bytes": 292492,
+      "ms": 33
+    },
+    {
+      "name": "logo-neonkart-DlkLc5ql.png",
+      "bytes": 292473,
+      "ms": 4
+    },
+    {
+      "name": "saladino-cast.anim-s-EsCGKG.glb",
+      "bytes": 256580,
+      "ms": 30
+    },
+    {
+      "name": "basalt.chapter11-5IVqcj1G.jpg",
+      "bytes": 247345,
+      "ms": 19
+    },
+    {
+      "name": "menuBack-BPz7nRz2.webp",
+      "bytes": 240864,
+      "ms": 3
+    },
+    {
+      "name": "Efecto%20de%20sonido%20sirena%20policia-BuOvuZ3H.mp3",
+      "bytes": 232404,
+      "ms": 6
+    },
+    {
+      "name": "3%202%201%20Countdown%20with%20Sound-CU5zh_mP.mp3",
+      "bytes": 103255,
+      "ms": 35
+    },
+    {
+      "name": "index-DSyIQGuy.css",
+      "bytes": 16691,
+      "ms": 7
+    },
+    {
+      "name": "favicon-YkQsWqZf.svg",
+      "bytes": 608,
+      "ms": 3
+    },
+    {
+      "name": "neonkart-neonboy-R2L37DbD.glb",
+      "bytes": 300,
+      "ms": 3
+    },
+    {
+      "name": "neonkart-enemy-devil-CwnpAOCx.glb",
+      "bytes": 300,
+      "ms": 4
+    },
+    {
+      "name": "neonkart-enemy-reptil-KDqDxsfE.glb",
+      "bytes": 300,
+      "ms": 4
+    },
+    {
+      "name": "neonkart-enemy-zombie-EspQCecI.glb",
+      "bytes": 300,
+      "ms": 6
+    },
+    {
+      "name": "viejo-caminando-C-qri3sQ.glb",
+      "bytes": 300,
+      "ms": 8
+    },
+    {
+      "name": "viejo-respirando.anim-DT06PD-d.glb",
+      "bytes": 300,
+      "ms": 7
+    },
+    {
+      "name": "viejo-cae.anim-Bq3fIgAT.glb",
+      "bytes": 300,
+      "ms": 7
+    },
+    {
+      "name": "witch-CKVV2P24.glb",
+      "bytes": 300,
+      "ms": 13
+    },
+    {
+      "name": "witch-cast.anim-0ng3KepI.glb",
+      "bytes": 300,
+      "ms": 10
+    },
+    {
+      "name": "witch-fall.anim-BQbTVuVV.glb",
+      "bytes": 300,
+      "ms": 10
+    },
+    {
+      "name": "police-ByUx_xQn.glb",
+      "bytes": 300,
+      "ms": 13
+    },
+    {
+      "name": "saladino-BVQmjr3M.glb",
+      "bytes": 300,
+      "ms": 12
+    },
+    {
+      "name": "saladino-idle.anim-DuiXObo9.glb",
+      "bytes": 300,
+      "ms": 12
+    },
+    {
+      "name": "saladino-cast.anim-s-EsCGKG.glb",
+      "bytes": 300,
+      "ms": 14
+    },
+    {
+      "name": "saladino-fall.anim-BgrWnAtv.glb",
+      "bytes": 300,
+      "ms": 15
+    },
+    {
+      "name": "wheelchair-C9Qd49zb.glb",
+      "bytes": 300,
+      "ms": 16
+    },
+    {
+      "name": "sky-infernal.chapter11-B7So5KIr.jpg",
+      "bytes": 300,
+      "ms": 12
+    },
+    {
+      "name": "favicon-YkQsWqZf.svg",
+      "bytes": 300,
+      "ms": 2
+    }
+  ],
+  "errors": [
+    "http://127.0.0.1:4177/assets/Efecto%20de%20sonido%20sirena%20policia-BuOvuZ3H.mp3: net::ERR_ABORTED"
+  ]
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "name": "desktop",
+    "first": {
+      "circuit": "city",
+      "city": 17,
+      "track": "NeonKart / circuito 9 de Julio",
+      "ready": true
+    },
+    "second": {
+      "circuit": "infernal",
+      "track": "NeonKart / circuito infernal",
+      "peds": 12,
+      "rank": 4,
+      "length": null,
+      "sky": true,
+      "city": 0
+    },
+    "checks": {
+      "lava": {
+        "health": 2,
+        "red": 0.815,
+        "speed": 17.4,
+        "sounds": [
+          "infernalImpact"
+        ],
+        "flash": "¡Lava en la pista!"
+      },
+      "jumpResult": {
+        "health": 3
+      },
+      "flame": {
+        "health": 2,
+        "active": true,
+        "flash": "¡Columna de fuego!"
+      },
+      "fireball": {
+        "health": 2,
+        "visible": true,
+        "flash": "¡Bola de fuego!",
+        "sounds": [
+          "infernalImpact",
+          "infernalJet",
+          "infernalImpact",
+          "infernalFireball",
+          "infernalFireball"
+        ]
+      },
+      "enemy": {
+        "health": 3,
+        "stun": 1.5541154979705925,
+        "phase": "recover"
+      },
+      "paused": true,
+      "trackLength": 1862.6360374176695,
+      "width": 22
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "first": {
+      "circuit": "city",
+      "city": 17,
+      "track": "NeonKart / circuito 9 de Julio",
+      "ready": true
+    },
+    "second": {
+      "circuit": "infernal",
+      "track": "NeonKart / circuito infernal",
+      "peds": 12,
+      "rank": 4,
+      "length": null,
+      "sky": true,
+      "city": 0
+    },
+    "checks": {
+      "lava": {
+        "health": 2,
+        "red": 0.815,
+        "speed": 17.4,
+        "sounds": [
+          "infernalImpact"
+        ],
+        "flash": "¡Lava en la pista!"
+      },
+      "jumpResult": {
+        "health": 3
+      },
+      "flame": {
+        "health": 2,
+        "active": true,
+        "flash": "¡Columna de fuego!"
+      },
+      "fireball": {
+        "health": 2,
+        "visible": true,
+        "flash": "¡Bola de fuego!",
+        "sounds": [
+          "infernalImpact",
+          "infernalJet",
+          "infernalImpact",
+          "infernalFireball",
+          "infernalFireball"
+        ]
+      },
+      "enemy": {
+        "health": 3,
+        "stun": 1.5541154979705925,
+        "phase": "recover"
+      },
+      "paused": true,
+      "trackLength": 1862.6360374176695,
+      "width": 22
+    },
+    "errors": []
+  }
+]

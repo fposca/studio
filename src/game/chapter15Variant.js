@@ -4,6 +4,7 @@ import { disposeObjects } from "./disposeGameObjects.js";
 import { createChapter15StoreEvidence } from "./chapter15StoreEvidence.js";
 import { createChapter15Evidence } from "./chapter15Evidence.js";
 import { createChapter15Visuals } from "./chapter15Visuals.js";
+import { createChapter15FinaleVisuals } from "./chapter15FinaleVisuals.js";
 
 const COMPANION_URL = new URL("../assets/neonboy-animaciones/desconectada-respira.near.glb", import.meta.url).href;
 
@@ -11,6 +12,7 @@ const COMPANION_URL = new URL("../assets/neonboy-animaciones/desconectada-respir
 // are reused without changing their geometry, materials, NPCs or interactions.
 export function createChapter15Variant(scene, mode, base, loader, isAlive, tier = "high") {
   const remaster = createChapter15Visuals(scene, mode, base, tier);
+  const finale = mode === "store" ? createChapter15FinaleVisuals(scene, base.jukebox, base.records) : null;
   const root = new THREE.Group();
   root.name = `chapter-15-${mode}`;
   scene.add(root);
@@ -83,14 +85,30 @@ export function createChapter15Variant(scene, mode, base, loader, isAlive, tier 
   return {
     interactions, obstacles, visuals: remaster,
     onStudioAssetsLoaded() { remaster.onStudioAssetsLoaded(); evidence?.settle(); },
-    update(dt, elapsed, progress, paused, reducedMotion, playingVideo = false, player) {
+    update(dt, elapsed, progress, paused, reducedMotion, playingVideo = false, player, npcActors, cinematic = false) {
       if (!paused) {
         for (const mixer of mixers) mixer.update(dt);
       }
       for (const mesh of vision) mesh.visible = Boolean(progress?.visionActive);
       evidence?.update(progress);
       remaster.update(dt, progress, paused, reducedMotion, playingVideo, player);
+      if (finale && progress?.revelationStarted && !progress?.ruloEscaped) {
+        const rulo = npcActors?.actors?.get("rulo");
+        if (rulo) for (const id of ["tito", "roxy"]) {
+          const actor = npcActors.actors.get(id);
+          if (!actor) continue;
+          const desired = Math.atan2(rulo.root.position.x - actor.root.position.x, rulo.root.position.z - actor.root.position.z);
+          const delta = Math.atan2(Math.sin(desired - actor.root.rotation.y), Math.cos(desired - actor.root.rotation.y));
+          actor.root.rotation.y += delta * Math.min(1, dt * 1.4);
+        }
+      }
+      const result = finale?.update(dt, progress, paused && !cinematic, reducedMotion, npcActors) || null;
+      if (finale) Object.assign(remaster.snapshot, {
+        portalOpening: finale.snapshot.opening, frequencyCracks: finale.snapshot.fractures,
+        ruloVisible: finale.snapshot.ruloVisible
+      });
+      return result;
     },
-    dispose() { remaster.dispose(); evidence?.dispose(); for (const mixer of mixers) mixer.stopAllAction(); },
+    dispose() { finale?.dispose(); remaster.dispose(); evidence?.dispose(); for (const mixer of mixers) mixer.stopAllAction(); },
   };
 }

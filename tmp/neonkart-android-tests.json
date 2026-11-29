@@ -1,0 +1,27 @@
+{
+  "report": [
+    {
+      "circuit": "city",
+      "moving": {
+        "speed": 31,
+        "time": 1.6739999999999997,
+        "gas": true
+      },
+      "performance": {
+        "fps": 34,
+        "frameMs": 29,
+        "tier": "low",
+        "width": 1143,
+        "height": 515,
+        "calls": 403
+      },
+      "modal": {
+        "x": 197.52381896972656,
+        "y": 44.80952453613281,
+        "bottom": 367.38096618652344,
+        "height": 412
+      }
+    }
+  ],
+  "errors": []
+}

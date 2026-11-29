@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import GameToolbar from './GameToolbar.jsx';
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Shield, Pause, RotateCcw } from 'lucide-react';
 import './buenosAiresEscape.css';
 const stages = {startup:'ENCENDIDO / ESTABILIZANDO',departure:'DESPEGUE / SALIR DEL PER\u00cdMETRO',avenue:'9 DE JULIO / ESQUIV\u00c1 LAS BARRERAS',interception:'INTERCEPCI\u00d3N / DEFEND\u00c9 EL FUEGO','signal-break':'RUPTURA DE SE\u00d1AL / RECUPERANDO ORIGEN','time-jump':'SALTO TEMPORAL / 1999'};
@@ -13,7 +14,7 @@ export default function BuenosAiresEscapeHud({ state:s, apiRef, paused, onPause,
     <div className="city-flight-black" style={{opacity:s.fade}} aria-hidden="true" />
     {flying && <>
       <header className="city-flight-header"><div><small>NEONBOY UNIVERSE / CAP&Iacute;TULO 14</small><strong>FUGA DE LA RED</strong><span>{stages[s.stage]}</span></div>
-        <div className="city-flight-toolbar"><button type="button" onClick={()=>onPause?.(!paused)}><Pause size={16}/>{paused?'Continuar':'Pausa'}</button><button type="button" onClick={onExit}>Volver al Fuego</button></div></header>
+        <GameToolbar className="city-flight-toolbar"><button type="button" onClick={()=>onPause?.(!paused)}><Pause size={16}/>{paused?'Continuar':'Pausa'}</button><button type="button" onClick={onExit}>Volver al Fuego</button></GameToolbar></header>
       <aside className={'city-flight-instruments'+(s.hit?' is-hit':'')}>
         <div><span>INTEGRIDAD / FUEGO</span><strong>{s.integrity}%</strong></div>
         <div className="city-flight-integrity" role="progressbar" aria-label="Integridad del Fuego" aria-valuemin={0} aria-valuemax={100} aria-valuenow={s.integrity}><i style={{width:s.integrity+'%'}}/></div>

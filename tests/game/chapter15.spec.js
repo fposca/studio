@@ -295,15 +295,16 @@ test("Roxy and Rulo require physical clues before testimony and diary comparison
   for(let i=0;i<4;i++)await rulo.getByRole("button",{name:/Siguiente|Continuar/}).click();
   await chapter.getByRole("button",{name:"DIARIO"}).click();
   const diary=chapter.getByRole("dialog",{name:/Diario del cap.*15/});
-  await diary.getByRole("button",{name:"Comparar con el registro de 2049"}).click();
+  await diary.getByRole("button",{name:"Comparar las tres evidencias"}).click();
   const comparison=chapter.getByRole("dialog",{name:/Conversaci.*n con compare/});
   for(let i=0;i<3;i++)await comparison.getByRole("button",{name:/Siguiente|Continuar/}).click();
-  await expect(chapter.getByLabel(/Objetivo del cap.*15/)).toContainText(/Confrontaci/);
+  await expect(diary).toContainText("LAS TRES EVIDENCIAS");
+  await expect(chapter.getByLabel(/Objetivo del cap.*15/)).toContainText(/Tito y Roxy/);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("neonboy.universe.saves.v1")).slots.autosave.data);
   expect(saved.chapter15Progress.evidence).toEqual(["tito","roxy","rulo"]);
   expect(saved.chapter15Progress.talked).toEqual(["tito","roxy","rulo"]);
-  expect(saved.chapter15Progress.confrontationUnlocked).toBe(true);
-  expect(saved.chapter15Progress.completed).toBeUndefined();
+  expect(saved.chapter15Progress.confrontationUnlocked).toBe(false);
+  expect(saved.chapter15Progress.completed).toBe(false);
   expect(saved.storyProgress.roxyMet).toBeFalsy();
   expect(saved.storyProgress.metalheadMet).toBeFalsy();
   expect(errors).toEqual([]);
@@ -340,7 +341,7 @@ test("the physical note and Frequency Vision reveal the hidden studio channel", 
   await place(5.95,-2.7); chapter=await load();
   await expect(chapter.locator(".chapter15-cue")).toContainText("nota",{timeout:30000});
   await chapter.locator(".chapter15-cue").click();
-  await expect(chapter.locator(".studio-examine-message")).toContainText("NOTA DE HUGO");
+  await expect(chapter.locator(".chapter15-notice")).toContainText("NOTA DE HUGO");
   await chapter.getByRole("button",{name:"Cerrar aviso"}).click();
   await chapter.getByRole("button",{name:/VISI.*N DE FRECUENCIA/}).click();
   await expect(chapter).toHaveAttribute("data-frequency-vision","active");
@@ -354,4 +355,317 @@ test("the physical note and Frequency Vision reveal the hidden studio channel", 
   expect(saved.chapter15Progress.hiddenChannelSeen).toBe(true);
   expect(saved.chapter15Progress.channelIsolated).toBe(false);
   expect(errors).toEqual([]);
+});
+
+test("chapter 15 finale plays through the store, persists the escape and unlocks playable chapter 16", async ({page}, info) => {
+  test.setTimeout(240000);
+  const errors=[]; page.on("pageerror", error => errors.push(error.message));
+  await openCity(page,repaired,3);
+  await page.evaluate(() => {
+    const storage=JSON.parse(localStorage.getItem("neonboy.universe.saves.v1"));
+    const data=storage.slots.autosave.data;
+    data.scene="chapter15-store";
+    data.chapter15Progress={started:true,arrived:true,hugoConsulted:true,consoleExamined:true,noteRead:true,
+      hiddenChannelSeen:true,mixSequence:["silence","pulse","hidden"],channelIsolated:true,tapeTaken:true,
+      storeEntered:true,storeArrivalSeen:true,evidence:["tito","roxy","rulo"],talked:["tito","roxy","rulo"],compared:false};
+    data.positions["chapter15-store"]={x:-4.6,z:9.0,yaw:Math.PI,viewYaw:0};
+    localStorage.setItem("neonboy.universe.saves.v1",JSON.stringify(storage));
+  });
+  const resume=async(position)=>{
+    if(position) await page.evaluate(pos=>{
+      const storage=JSON.parse(localStorage.getItem("neonboy.universe.saves.v1"));
+      storage.slots.autosave.data.positions["chapter15-store"]={...pos,yaw:Math.PI,viewYaw:0};
+      localStorage.setItem("neonboy.universe.saves.v1",JSON.stringify(storage));
+    },position);
+    await page.reload();
+    await page.getByRole("button",{name:/comenzar/i}).click();
+    await page.getByRole("button",{name:"Continuar",exact:true}).click();
+    const chapter=page.getByRole("region",{name:/Cap.*15, El origen de la se.al/});
+    await expect(chapter.locator(".record-store-3d")).toHaveAttribute("data-ready","true",{timeout:90000});
+    return chapter;
+  };
+  const advance=async(dialogue,count)=>{
+    for(let i=0;i<count;i++) await dialogue.getByRole("button",{name:/Siguiente|Continuar/}).click();
+  };
+  let chapter=await resume();
+  await chapter.getByRole("button",{name:"DIARIO"}).click();
+  let diary=chapter.getByRole("dialog",{name:/Diario del cap.*15/});
+  await diary.getByRole("button",{name:"Comparar las tres evidencias"}).click();
+  await advance(chapter.getByRole("dialog",{name:/Conversaci.*n con compare/}),3);
+  await expect(diary).toContainText(/AUTOR DE LA MANIPULACI.N: NO CONFIRMADO/);
+  await diary.getByRole("button",{name:"Cerrar"}).click();
+  await expect(chapter.locator(".chapter15-cue")).toContainText("TITO",{timeout:20000});
+  await chapter.locator(".chapter15-cue").click();
+  await advance(chapter.getByRole("dialog",{name:/titoClear/}),8);
+  chapter=await resume({x:1.25,z:3.2});
+  await expect(chapter.locator(".chapter15-cue")).toContainText("ROXY",{timeout:20000});
+  await chapter.locator(".chapter15-cue").click();
+  await advance(chapter.getByRole("dialog",{name:/roxyClear/}),8);
+  await chapter.getByRole("button",{name:"DIARIO"}).click();
+  diary=chapter.getByRole("dialog",{name:/Diario del cap.*15/});
+  await diary.getByRole("button",{name:/Examinar la inscripci.n/}).click();
+  await advance(chapter.getByRole("dialog",{name:/tapeProof/}),3);
+  await expect(diary).toContainText("REFERENCIA: RULO");
+  await diary.getByRole("button",{name:"Cerrar"}).click();
+  chapter=await resume({x:6.65,z:0.55});
+  await expect(chapter.locator(".chapter15-cue")).toContainText("RULO",{timeout:20000});
+  await chapter.locator(".chapter15-cue").click();
+  const ruloClips = ["idle", "talk", "reveal", "speech", "invoke", "walk"];
+  await expect.poll(async()=>(await chapter.locator("canvas").getAttribute("data-chapter15-rulo-clips")).split(","),{timeout:30000})
+    .toEqual(expect.arrayContaining(ruloClips));
+  await advance(chapter.getByRole("dialog",{name:/ruloConfront/}),1);
+  await expect.poll(async()=>chapter.locator("canvas").getAttribute("data-chapter15-rulo-playing")).toBe("rulo-ch15-talk");
+  await advance(chapter.getByRole("dialog",{name:/ruloConfront/}),5);
+  await expect(chapter.getByRole("dialog",{name:/ruloReveal/})).toBeVisible();
+  await expect.poll(async()=>chapter.locator("canvas").getAttribute("data-chapter15-rulo-playing")).toBe("rulo-ch15-reveal");
+  await expect.poll(async()=>JSON.parse(await chapter.locator("canvas").getAttribute("data-chapter15-visuals")).finaleTension,{timeout:10000}).toBeGreaterThan(.05);
+  await advance(chapter.getByRole("dialog",{name:/ruloReveal/}),1);
+  await expect.poll(async()=>chapter.locator("canvas").getAttribute("data-chapter15-rulo-playing")).toBe("rulo-ch15-speech");
+  await advance(chapter.getByRole("dialog",{name:/ruloReveal/}),20);
+  await advance(chapter.getByRole("dialog",{name:/ruloReactions/}),7);
+  chapter=await resume({x:-8.5,z:8.0});
+  await expect(chapter.locator(".chapter15-cue")).toContainText(/rockola|Rockola/i,{timeout:20000});
+  await chapter.locator(".chapter15-cue").click();
+  await expect(chapter.getByRole("dialog",{name:/ruloFarewell/})).toBeVisible();
+  await expect.poll(async()=>chapter.locator("canvas").getAttribute("data-chapter15-rulo-playing")).toBe("rulo-ch15-invoke");
+  const beforeGesture=await page.evaluate(()=>JSON.parse(localStorage.getItem("neonboy.universe.saves.v1")).slots.autosave.data.chapter15Progress);
+  expect(beforeGesture.portalInvoking).toBe(true);
+  expect(beforeGesture.portalOpen).toBe(false);
+  await expect.poll(async()=>JSON.parse(await chapter.locator("canvas").getAttribute("data-chapter15-visuals")).portal).toBe(true);
+  await expect.poll(async()=>JSON.parse(await chapter.locator("canvas").getAttribute("data-chapter15-visuals")).portalOpening,{timeout:10000}).toBeGreaterThan(.35);
+  await page.screenshot({path:info.outputPath("chapter15-last-door.png")});
+  await advance(chapter.getByRole("dialog",{name:/ruloFarewell/}),6);
+  await expect.poll(async()=>chapter.locator("canvas").getAttribute("data-chapter15-rulo-playing")).toBe("rulo-ch15-walk");
+  await expect(chapter.getByRole("dialog",{name:/ruloFinal/})).toBeVisible({timeout:30000});
+  await expect.poll(async()=>JSON.parse(await chapter.locator("canvas").getAttribute("data-chapter15-visuals")).ruloVisible).toBe(false);
+  await advance(chapter.getByRole("dialog",{name:/ruloFinal/}),8);
+  await expect(chapter.getByRole("dialog",{name:/Cap.*15 completado/})).toContainText(/CAP.TULO 16/);
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("neonboy.universe.saves.v1")).slots.autosave.data);
+  expect(saved.chapter15Progress.completed).toBe(true);
+  expect(saved.chapter15Progress.ruloEscaped).toBe(true);
+  expect(saved.chapter15Progress.chapter16Unlocked).toBe(true);
+  await chapter.getByRole("button",{name:"Continuar explorando"}).click();
+  await chapter.getByRole("button",{name:"MAPA"}).click();
+  const map=page.getByRole("dialog",{name:"Mapa de NeonBoy Universe"});
+  await map.getByRole("button",{name:/CAP.*16.*LA.*LTIMA FRECUENCIA/}).click();
+  await expect(map).toContainText("DISPONIBLE");
+  await expect(map).toContainText(/El Coraz.n de la Anomal.a/);
+  await page.reload();
+  await page.getByRole("button",{name:/comenzar/i}).click();
+  await page.getByRole("button",{name:"Continuar",exact:true}).click();
+  chapter=page.getByRole("region",{name:/Cap.*15, El origen de la se.al/});
+  await expect(chapter.locator(".record-store-3d")).toHaveAttribute("data-ready","true",{timeout:90000});
+  await expect(chapter.getByLabel(/Objetivo del cap.*15/)).toContainText(/completado/);
+  await expect(chapter.getByRole("dialog",{name:/ruloFinal/})).toHaveCount(0);
+  await expect.poll(async()=>JSON.parse(await chapter.locator("canvas").getAttribute("data-chapter15-visuals")).ruloVisible).toBe(false);
+  await chapter.getByRole("button",{name:"DIARIO"}).click();
+  await expect(chapter.getByRole("dialog",{name:/Diario del cap.*15/})).toContainText("Rulo abri\u00f3 deliberadamente");
+  expect(errors).toEqual([]);
+});
+
+test("chapter 15 finale subtitles stay above Android touch controls after restoring a save", async ({browser}) => {
+  test.setTimeout(180000);
+  const context=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,
+    userAgent:"Mozilla/5.0 (Linux; Android 12; Pixel 4a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"});
+  const page=await context.newPage();
+  const errors=[]; page.on("pageerror",e=>errors.push(e.message));
+  await openCity(page,repaired,3);
+  await page.evaluate(()=>{
+    const storage=JSON.parse(localStorage.getItem("neonboy.universe.saves.v1"));
+    const data=storage.slots.autosave.data;
+    data.scene="chapter15-store";
+    data.chapter15Progress={started:true,arrived:true,hugoConsulted:true,consoleExamined:true,noteRead:true,
+      hiddenChannelSeen:true,mixSequence:["silence","pulse","hidden"],channelIsolated:true,tapeTaken:true,
+      storeEntered:true,storeArrivalSeen:true,evidence:["tito","roxy","rulo"],talked:["tito","roxy","rulo"],
+      compared:true,titoCleared:true,roxyCleared:true,tapeProofSeen:true,ruloConfronted:true,
+      revelationStarted:true,revelationFinished:true,portalOpen:true,ruloDeparture:true,ruloEscaped:true};
+    data.positions["chapter15-store"]={x:-8.5,z:8.0,yaw:Math.PI,viewYaw:0};
+    localStorage.setItem("neonboy.universe.saves.v1",JSON.stringify(storage));
+  });
+  await page.reload();
+  await page.getByRole("button",{name:/comenzar/i}).click();
+  await page.getByRole("button",{name:"Continuar",exact:true}).click();
+  const chapter=page.getByRole("region",{name:/Cap.*15, El origen de la se.al/});
+  await expect(chapter.locator(".record-store-3d")).toHaveAttribute("data-ready","true",{timeout:90000});
+  const subtitle=chapter.getByRole("dialog",{name:/ruloFinal/});
+  await expect(subtitle).toBeVisible();
+  const box=await subtitle.boundingBox();
+  const controls=await chapter.locator(".record-store-mobile-actions").boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.x+box.width).toBeLessThanOrEqual(844);
+  expect(box.y+box.height).toBeLessThan(controls.y);
+  await subtitle.getByRole("button",{name:"Siguiente"}).click();
+  await expect(subtitle).toContainText(/ROXY/);
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
+test("NeonBoy can walk out when a restored save overlaps Roxy", async ({ page }) => {
+  test.setTimeout(120000);
+  await openCity(page, repaired, 3);
+  await page.evaluate(() => {
+    const storage = JSON.parse(localStorage.getItem("neonboy.universe.saves.v1"));
+    const data = storage.slots.autosave.data;
+    data.scene = "chapter15-store";
+    data.chapter15Progress = {
+      started: true, arrived: true, hugoConsulted: true, consoleExamined: true,
+      noteRead: true, hiddenChannelSeen: true,
+      mixSequence: ["silence", "pulse", "hidden"], channelIsolated: true,
+      tapeTaken: true, storeEntered: true, storeArrivalSeen: true,
+      evidence: ["tito"], talked: ["tito"], compared: false
+    };
+    data.positions["chapter15-store"] = { x: 1.25, z: 3.2, yaw: Math.PI, viewYaw: 0 };
+    localStorage.setItem("neonboy.universe.saves.v1", JSON.stringify(storage));
+  });
+  await page.reload();
+  await page.getByRole("button", { name: /comenzar/i }).click();
+  await page.getByRole("button", { name: "Continuar", exact: true }).click();
+  const chapter = page.getByRole("region", { name: /Cap.*15, El origen de la se.al/ });
+  await expect(chapter.locator(".record-store-3d")).toHaveAttribute("data-ready", "true", { timeout: 90000 });
+  await expect(chapter).toContainText(/DISQUER.A DE TITO/);
+  await page.keyboard.down("a");
+  await page.waitForTimeout(650);
+  await page.keyboard.up("a");
+  await expect.poll(async () => {
+    const save = await page.evaluate(() => JSON.parse(localStorage.getItem("neonboy.universe.saves.v1")).slots.autosave.data);
+    return save.positions["chapter15-store"].x;
+  }, { timeout: 18000, intervals: [500, 1000] }).toBeLessThan(0.7);
+});
+
+test("skipping Rulo's portal gesture still saves an open portal and his escape", async ({ page }) => {
+  test.setTimeout(150000);
+  await openCity(page, repaired, 3);
+  await page.evaluate(() => {
+    const storage = JSON.parse(localStorage.getItem("neonboy.universe.saves.v1"));
+    const data = storage.slots.autosave.data;
+    data.scene = "chapter15-store";
+    data.chapter15Progress = {
+      started: true, arrived: true, hugoConsulted: true, consoleExamined: true,
+      noteRead: true, hiddenChannelSeen: true, mixSequence: ["silence", "pulse", "hidden"],
+      channelIsolated: true, tapeTaken: true, storeEntered: true, storeArrivalSeen: true,
+      evidence: ["tito", "roxy", "rulo"], talked: ["tito", "roxy", "rulo"],
+      compared: true, titoCleared: true, roxyCleared: true, tapeProofSeen: true,
+      ruloConfronted: true, revelationStarted: true, revelationFinished: true
+    };
+    data.positions["chapter15-store"] = { x: -8.5, z: 8, yaw: Math.PI, viewYaw: 0 };
+    localStorage.setItem("neonboy.universe.saves.v1", JSON.stringify(storage));
+  });
+  await page.reload();
+  await page.getByRole("button", { name: /comenzar/i }).click();
+  await page.getByRole("button", { name: "Continuar", exact: true }).click();
+  const chapter = page.getByRole("region", { name: /Cap.*15, El origen de la se.al/ });
+  await expect(chapter.locator(".record-store-3d")).toHaveAttribute("data-ready", "true", { timeout: 90000 });
+  await expect(chapter.locator(".chapter15-cue")).toContainText(/rockola/i, { timeout: 20000 });
+  await chapter.locator(".chapter15-cue").click();
+  const farewell = chapter.getByRole("dialog", { name: /ruloFarewell/ });
+  await expect(farewell.getByRole("button", { name: /Omitir animaci/ })).toBeVisible();
+  await farewell.getByRole("button", { name: /Omitir animaci/ }).click();
+  await expect.poll(async () => page.evaluate(() =>
+    JSON.parse(localStorage.getItem("neonboy.universe.saves.v1")).slots.autosave.data.chapter15Progress.portalOpen
+  )).toBe(true);
+  for (let i = 0; i < 6; i++) await farewell.getByRole("button", { name: /Siguiente|Continuar/ }).click();
+  await expect(chapter.getByRole("dialog", { name: /ruloFinal/ })).toBeVisible({ timeout: 30000 });
+  const save = await page.evaluate(() => JSON.parse(localStorage.getItem("neonboy.universe.saves.v1")).slots.autosave.data);
+  expect(save.chapter15Progress.ruloEscaped).toBe(true);
+});
+
+
+async function openDiaryCheckpoint(page, extra = {}) {
+  await openCity(page, repaired, 3);
+  await page.evaluate(extra => {
+    const storage = JSON.parse(localStorage.getItem("neonboy.universe.saves.v1"));
+    const data = storage.slots.autosave.data;
+    data.scene = "chapter15-store";
+    data.chapter15Progress = { started:true, arrived:true, hugoConsulted:true, consoleExamined:true, noteRead:true,
+      hiddenChannelSeen:true, mixSequence:["silence","pulse","hidden"], channelIsolated:true, tapeTaken:true,
+      storeEntered:true, storeArrivalSeen:true, evidence:["tito","roxy","rulo"], talked:["tito","roxy","rulo"], ...extra };
+    data.positions["chapter15-store"] = {x:-8.5,z:8,yaw:Math.PI,viewYaw:0};
+    localStorage.setItem("neonboy.universe.saves.v1", JSON.stringify(storage));
+  }, extra);
+  await page.reload();
+  await page.getByRole("button", {name:/comenzar/i}).click();
+  await page.getByRole("button", {name:"Continuar",exact:true}).click();
+  const chapter = page.locator(".neon-chapter15");
+  await expect(chapter.locator(".record-store-3d")).toHaveAttribute("data-ready","true",{timeout:90000});
+  return chapter;
+}
+
+test("diary guidance highlights the next action, focuses the camera once and survives a saved revisit", async ({page}, info) => {
+  test.setTimeout(180000);
+  const errors=[]; page.on("pageerror", e => errors.push(e.message));
+  const chapter = await openDiaryCheckpoint(page);
+  const guide = chapter.getByRole("complementary", {name:"Ayuda del Diario"});
+  const diary = chapter.getByRole("dialog", {name:/Diario del cap/});
+  await expect(guide).toBeVisible();
+  await expect(chapter.getByRole("button", {name:"DIARIO",exact:true})).toHaveClass(/needs-attention/);
+  await expect(chapter.locator("canvas")).toHaveAttribute("data-chapter15-diary-camera", "focus");
+  await expect(chapter.locator("canvas")).toHaveAttribute("data-chapter15-diary-camera", "idle", {timeout:10000});
+  await page.screenshot({path:info.outputPath("diary-guide-desktop.png")});
+  await guide.getByRole("button", {name:"Abrir diario",exact:true}).click();
+  await expect(diary.getByRole("button", {name:"Comparar las tres evidencias"})).toBeInViewport();
+  await page.keyboard.press("j"); await expect(diary).not.toBeVisible();
+  await expect(guide).toHaveCount(0);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("neonboy.universe.saves.v1")).slots.autosave.data.chapter15Progress);
+  expect(saved.diaryHintsSeen).toEqual(["compare"]); expect(saved.compared).toBe(false);
+  await page.reload();
+  await page.getByRole("button", {name:/comenzar/i}).click();
+  await page.getByRole("button", {name:"Continuar",exact:true}).click();
+  await expect(chapter.locator(".record-store-3d")).toHaveAttribute("data-ready","true",{timeout:90000});
+  await page.waitForTimeout(1400);
+  await expect(guide).toHaveCount(0);
+  await chapter.getByRole("button", {name:"Comparar las evidencias",exact:true}).click();
+  await diary.getByRole("button", {name:"Comparar las tres evidencias"}).click();
+  const comparison = chapter.getByRole("dialog", {name:"Conversaci\u00f3n con compare"});
+  while(await comparison.count()) await comparison.getByRole("button", {name:/Siguiente|Continuar/}).click();
+  await diary.getByRole("button", {name:"Cerrar",exact:true}).click();
+  await expect(chapter.getByRole("button", {name:"DIARIO",exact:true})).not.toHaveClass(/needs-attention/);
+  expect(errors).toEqual([]);
+});
+
+test("diary guidance and notices remain clear of Android controls with reduced motion", async ({browser}, info) => {
+  test.setTimeout(180000);
+  const context = await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+  const page=await context.newPage(); const errors=[]; page.on("pageerror", e => errors.push(e.message));
+  const chapter=await openDiaryCheckpoint(page,{compared:true,titoCleared:true,roxyCleared:true});
+  const guide=chapter.getByRole("complementary",{name:"Ayuda del Diario"});
+  await expect(guide).toBeVisible();
+  await expect(guide).toContainText("inscripci\u00f3n de la cinta");
+  await expect(chapter.locator("canvas")).toHaveAttribute("data-chapter15-diary-camera","idle");
+  const overlap=(a,b)=>a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;
+  for(const viewport of [{width:844,height:390},{width:390,height:844}]) {
+    await page.setViewportSize(viewport);
+    const bounds=await guide.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
+    expect(bounds.y+bounds.height).toBeLessThanOrEqual(viewport.height);
+    for(const selector of [".record-store-mobile-move",".record-store-mobile-actions",".chapter15-actions"]) {
+      const box=await chapter.locator(selector).boundingBox();
+      expect(overlap(bounds,box),selector).toBe(false);
+    }
+    const pause=await page.locator(".universe-pause-trigger").boundingBox();
+    for (const action of await chapter.locator(".chapter15-actions button").all()) {
+      expect(overlap(pause,await action.boundingBox())).toBe(false);
+      const box=await action.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0); expect(box.x+box.width).toBeLessThanOrEqual(viewport.width);
+      await expect(action).toBeVisible();
+    }
+    await page.screenshot({path:info.outputPath(`diary-guide-android-${viewport.width}.png`)});
+  }
+  await guide.getByRole("button",{name:"Cerrar ayuda del Diario"}).click();
+  await expect(chapter.locator(".chapter15-cue")).toContainText(/rockola/i);
+  await chapter.locator(".chapter15-cue").click();
+  const notice=chapter.getByRole("complementary",{name:"Registro de investigaci\u00f3n"});
+  await expect(notice).toBeVisible();
+  for(const viewport of [{width:390,height:844},{width:844,height:390}]) {
+    await page.setViewportSize(viewport);
+    const bounds=await notice.boundingBox();
+    for(const selector of [".record-store-mobile-move",".record-store-mobile-actions",".chapter15-vision"])
+      expect(overlap(bounds,await chapter.locator(selector).boundingBox()),selector).toBe(false);
+    await page.screenshot({path:info.outputPath(`notice-android-${viewport.width}.png`)});
+  }
+  await notice.getByRole("button",{name:"Cerrar aviso"}).click();
+  await chapter.getByRole("button",{name:"DIARIO",exact:true}).click();
+  await expect(chapter.getByRole("button",{name:"Examinar la inscripci\u00f3n de la cinta"})).toBeInViewport();
+  expect(errors).toEqual([]); await context.close();
 });

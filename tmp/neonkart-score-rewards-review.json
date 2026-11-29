@@ -1,0 +1,306 @@
+[
+  {
+    "name": "desktop",
+    "award": {
+      "score": 100,
+      "health": 3,
+      "rewards": [
+        {
+          "id": 1,
+          "slot": 0,
+          "amount": 100,
+          "label": "PEATÓN"
+        }
+      ],
+      "sounds": [
+        "bump",
+        "score"
+      ]
+    },
+    "animation": {
+      "samples": [
+        {
+          "time": 0,
+          "opacity": 0,
+          "scale": 0.55
+        },
+        {
+          "time": 180,
+          "opacity": 1,
+          "scale": 1.18
+        },
+        {
+          "time": 540,
+          "opacity": 1,
+          "scale": 1
+        },
+        {
+          "time": 1370,
+          "opacity": 0.161824,
+          "scale": 0.746749
+        }
+      ],
+      "gradient": "linear-gradient(rgb(255, 248, 162) 5%, rgb(255, 230, 50) 34%, rgb(232, 172, 20) 56%, rgb(85, 64, 22) 79%, rgb(7, 8, 7) 100%)",
+      "duration": 1500
+    },
+    "multiple": {
+      "score": 300,
+      "rewards": [
+        {
+          "id": 1,
+          "slot": 0,
+          "amount": 100,
+          "label": "PEATÓN"
+        },
+        {
+          "id": 2,
+          "slot": 1,
+          "amount": 100,
+          "label": "BLANCO ALCANZADO"
+        },
+        {
+          "id": 3,
+          "slot": 2,
+          "amount": 100,
+          "label": "PEATÓN"
+        }
+      ],
+      "sounds": 3
+    },
+    "bounds": {
+      "rewards": [
+        {
+          "x": 625,
+          "y": 150.890625,
+          "right": 815,
+          "bottom": 253.34375
+        },
+        {
+          "x": 625,
+          "y": 250.890625,
+          "right": 815,
+          "bottom": 353.34375
+        },
+        {
+          "x": 625,
+          "y": 350.890625,
+          "right": 815,
+          "bottom": 453.34375
+        }
+      ],
+      "camera": {
+        "x": 24,
+        "y": 104,
+        "right": 244,
+        "bottom": 227.75
+      },
+      "items": {
+        "x": 1166,
+        "y": 104,
+        "right": 1416,
+        "bottom": 203.59375
+      }
+    },
+    "limit": {
+      "score": 400,
+      "rewards": [
+        {
+          "id": 2,
+          "slot": 1,
+          "amount": 100,
+          "label": "BLANCO ALCANZADO"
+        },
+        {
+          "id": 3,
+          "slot": 2,
+          "amount": 100,
+          "label": "PEATÓN"
+        },
+        {
+          "id": 4,
+          "slot": 0,
+          "amount": 100,
+          "label": "PEATÓN"
+        }
+      ]
+    },
+    "paused": {
+      "before": 0,
+      "after": 0,
+      "state": "paused"
+    },
+    "muted": {
+      "before": 7,
+      "after": 7,
+      "score": 500
+    },
+    "reduced": "nk-score-prize-fade",
+    "audio": [
+      {
+        "muted": false,
+        "voices": 14,
+        "peak": 0.3791361153125763,
+        "tail": 0
+      },
+      {
+        "muted": true,
+        "voices": 14,
+        "peak": 0,
+        "tail": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "award": {
+      "score": 100,
+      "health": 3,
+      "rewards": [
+        {
+          "id": 1,
+          "slot": 0,
+          "amount": 100,
+          "label": "PEATÓN"
+        }
+      ],
+      "sounds": [
+        "bump",
+        "score"
+      ]
+    },
+    "animation": {
+      "samples": [
+        {
+          "time": 0,
+          "opacity": 0,
+          "scale": 0.55
+        },
+        {
+          "time": 180,
+          "opacity": 1,
+          "scale": 1.18
+        },
+        {
+          "time": 540,
+          "opacity": 1,
+          "scale": 1
+        },
+        {
+          "time": 1370,
+          "opacity": 0.161824,
+          "scale": 0.746749
+        }
+      ],
+      "gradient": "linear-gradient(rgb(255, 248, 162) 5%, rgb(255, 230, 50) 34%, rgb(232, 172, 20) 56%, rgb(85, 64, 22) 79%, rgb(7, 8, 7) 100%)",
+      "duration": 1500
+    },
+    "multiple": {
+      "score": 300,
+      "rewards": [
+        {
+          "id": 1,
+          "slot": 0,
+          "amount": 100,
+          "label": "PEATÓN"
+        },
+        {
+          "id": 2,
+          "slot": 1,
+          "amount": 100,
+          "label": "BLANCO ALCANZADO"
+        },
+        {
+          "id": 3,
+          "slot": 2,
+          "amount": 100,
+          "label": "PEATÓN"
+        }
+      ],
+      "sounds": 3
+    },
+    "bounds": {
+      "rewards": [
+        {
+          "x": 330,
+          "y": 109,
+          "right": 470,
+          "bottom": 168.9375
+        },
+        {
+          "x": 330,
+          "y": 168,
+          "right": 470,
+          "bottom": 227.9375
+        },
+        {
+          "x": 330,
+          "y": 227,
+          "right": 470,
+          "bottom": 286.9375
+        }
+      ],
+      "camera": {
+        "x": 10,
+        "y": 64,
+        "right": 158,
+        "bottom": 147.25
+      },
+      "items": {
+        "x": 600,
+        "y": 64,
+        "right": 790,
+        "bottom": 138.78125
+      }
+    },
+    "limit": {
+      "score": 400,
+      "rewards": [
+        {
+          "id": 2,
+          "slot": 1,
+          "amount": 100,
+          "label": "BLANCO ALCANZADO"
+        },
+        {
+          "id": 3,
+          "slot": 2,
+          "amount": 100,
+          "label": "PEATÓN"
+        },
+        {
+          "id": 4,
+          "slot": 0,
+          "amount": 100,
+          "label": "PEATÓN"
+        }
+      ]
+    },
+    "paused": {
+      "before": 0,
+      "after": 0,
+      "state": "paused"
+    },
+    "muted": {
+      "before": 7,
+      "after": 7,
+      "score": 500
+    },
+    "reduced": "nk-score-prize-fade",
+    "audio": [
+      {
+        "muted": false,
+        "voices": 14,
+        "peak": 0.3791361153125763,
+        "tail": 0
+      },
+      {
+        "muted": true,
+        "voices": 14,
+        "peak": 0,
+        "tail": 0
+      }
+    ],
+    "errors": []
+  }
+]

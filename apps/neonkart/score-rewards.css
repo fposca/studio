@@ -1,0 +1,23 @@
+.nk-score-rewards{position:absolute;z-index:4;top:max(320px,40vh);right:max(18px,env(safe-area-inset-right));width:174px;pointer-events:none}
+.nk-score-reward{position:absolute;top:calc(var(--reward-slot)*60px);width:100%}
+.nk-score-reward-pop{position:relative;opacity:0;transform-origin:100% 50%;animation:nk-score-prize 1.5s both;will-change:transform,opacity}
+.nk-score-reward-plate{position:relative;isolation:isolate;display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:7px;min-height:43px;padding:5px 9px;border:1px solid #ffdd6570;border-left:2px solid #ffe884;border-radius:4px 11px 4px 11px;background:linear-gradient(120deg,#16170f94,#080b0c9e);box-shadow:0 3px 12px #0005,inset 0 1px #fff3b422;backdrop-filter:blur(5px)}
+.nk-score-reward-plate::before,.nk-score-reward-plate::after{content:"";position:absolute;width:18px;height:2px;background:linear-gradient(90deg,#fff7a8,#ffd21c);box-shadow:0 0 6px #ffdb4c77;transform:skewX(-24deg)}
+.nk-score-reward-plate::before{top:-2px;left:9px}.nk-score-reward-plate::after{bottom:-2px;right:9px}
+.nk-score-reward-caption{grid-column:2;grid-row:1;align-self:end;color:#ffdf68;font-size:7px;font-weight:800;line-height:1.15;letter-spacing:.15em}
+.nk-score-reward-number{grid-column:1;grid-row:1/3;font:900 39px/.9 "Barlow Condensed",Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.04em;color:#ffdc43;background:linear-gradient(180deg,#fff8a2 5%,#ffe632 34%,#e8ac14 56%,#554016 79%,#070807 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px #ffe689;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 5px #ffbd0030)}
+.nk-score-reward-label{grid-column:2;grid-row:2;align-self:start;margin-top:2px;color:#fff0c4;font-size:8px;font-weight:800;line-height:1.1;letter-spacing:.06em}
+.nk-score-reward-burst{position:absolute;inset:0;pointer-events:none}
+.nk-score-reward-burst i{position:absolute;top:46%;left:50%;width:3px;height:7px;border-radius:1px;background:#ffe56a;box-shadow:0 0 7px #ffc500;animation:nk-score-spark .55s ease-out both;--angle:0deg}
+.nk-score-reward-burst i:nth-child(2){--angle:60deg}.nk-score-reward-burst i:nth-child(3){--angle:120deg}.nk-score-reward-burst i:nth-child(4){--angle:180deg}.nk-score-reward-burst i:nth-child(5){--angle:240deg}.nk-score-reward-burst i:nth-child(6){--angle:300deg}
+.nk-score-rewards.is-paused .nk-score-reward-pop,.nk-score-rewards.is-paused .nk-score-reward-burst i{animation-play-state:paused}
+.nk-score-total-pop{display:inline-block;animation:nk-score-total .4s ease-out}
+@keyframes nk-score-prize{0%{opacity:0;transform:translateX(13px) scale(.68)}12%{opacity:1;transform:translateX(0) scale(1.12)}24%{opacity:1;transform:translateX(0) scale(.98)}36%,64%{opacity:1;transform:translateX(0) scale(1)}82%{opacity:.9;transform:translateX(4px) scale(.96)}100%{opacity:0;transform:translateX(20px) scale(.74)}}
+@keyframes nk-score-spark{0%{opacity:0;transform:rotate(var(--angle)) translateY(-12px) scale(.3)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-41px) scale(.2)}}
+@keyframes nk-score-total{0%{transform:scale(1);color:#fff9b5}35%{transform:scale(1.2);color:#ffe751}100%{transform:scale(1)}}
+@media(max-width:1100px){.nk-score-rewards{top:260px;right:12px;width:155px}.nk-score-reward{top:calc(var(--reward-slot)*54px)}.nk-score-reward-plate{min-height:39px;padding:4px 7px;column-gap:5px}.nk-score-reward-number{font-size:34px}.nk-score-reward-caption{font-size:6px}.nk-score-reward-label{font-size:7px}}
+@media(max-height:450px){.nk-score-rewards{top:160px;right:auto;left:12px;width:145px}.nk-score-reward{top:calc(var(--reward-slot)*47px)}.nk-score-reward-plate{min-height:35px;padding:3px 6px}.nk-score-reward-number{font-size:29px}.nk-score-reward-label{font-size:6px}}
+.nk-mobile-ui .nk-score-rewards{top:67px;left:auto;right:max(9px,env(safe-area-inset-right))}
+@media(max-height:300px){.nk-mobile-ui .nk-score-rewards{top:53px}.nk-mobile-ui .nk-score-reward{top:calc(var(--reward-slot)*40px)}.nk-mobile-ui .nk-score-reward-plate{min-height:30px}.nk-mobile-ui .nk-score-reward-number{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.nk-score-reward-pop{animation-name:nk-score-prize-fade;will-change:opacity}.nk-score-reward-burst{display:none}.nk-score-total-pop{animation:none}}
+@keyframes nk-score-prize-fade{0%,100%{opacity:0;transform:none}12%,78%{opacity:1;transform:none}}

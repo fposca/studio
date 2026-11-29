@@ -1,0 +1,119 @@
+{
+  "report": [
+    {
+      "circuit": "infernal",
+      "loaded": true,
+      "modes": [
+        "elder:idle",
+        "elder:walk",
+        "elder:fall",
+        "saladino:walk",
+        "saladino:cast",
+        "saladino:fall",
+        "witch:walk",
+        "witch:cast",
+        "witch:fall",
+        "wheelchair:walk",
+        "wheelchair:fall"
+      ],
+      "lightCounts": [
+        10
+      ],
+      "siren": 165,
+      "models": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "triangles": 362595,
+      "settings": {
+        "mode": "auto",
+        "resolution": 100,
+        "shadows": "auto",
+        "frameLimit": 30,
+        "driverCamera": true,
+        "showFps": true
+      }
+    },
+    {
+      "circuit": "infernal",
+      "motion": {
+        "speed": 31,
+        "time": 2.036099999999628,
+        "mode": "race"
+      }
+    },
+    {
+      "circuit": "infernal",
+      "performance": {
+        "fps": 30,
+        "frameMs": 33,
+        "tier": "medium",
+        "renderScale": 1,
+        "width": 1143,
+        "height": 515,
+        "calls": 129
+      },
+      "programs": 66
+    },
+    {
+      "circuit": "city",
+      "loaded": true,
+      "modes": [
+        "elder:idle",
+        "elder:walk",
+        "elder:fall",
+        "saladino:walk",
+        "saladino:cast",
+        "saladino:fall",
+        "witch:walk",
+        "witch:cast",
+        "witch:fall",
+        "wheelchair:walk",
+        "wheelchair:fall"
+      ],
+      "lightCounts": [
+        14
+      ],
+      "siren": 165,
+      "models": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "triangles": 1596781,
+      "settings": {
+        "mode": "auto",
+        "resolution": 100,
+        "shadows": "auto",
+        "frameLimit": 30,
+        "driverCamera": true,
+        "showFps": true
+      }
+    },
+    {
+      "circuit": "city",
+      "motion": {
+        "speed": 31,
+        "time": 2.0079000000003733,
+        "mode": "race"
+      }
+    },
+    {
+      "circuit": "city",
+      "performance": {
+        "fps": 30,
+        "frameMs": 33,
+        "tier": "medium",
+        "renderScale": 1,
+        "width": 1143,
+        "height": 515,
+        "calls": 350
+      },
+      "programs": 94
+    }
+  ],
+  "errors": []
+}

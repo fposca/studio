@@ -1,0 +1,101 @@
+/* Race control uses the same cut glass, circuitry and radial instruments as BA. */
+.neonkart .nk-end{padding:20px}
+.neonkart .nk-end .nk-overlay-scrim{background:radial-gradient(ellipse at 50% 45%,#070c1829,#020711a3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.nk-race-panel {
+  --race-accent:#c59aff; --race-award:#e9d4ff; --race-muted:#c6b7df;
+  --race-glass-top:#35204f9e; --race-glass-bottom:#100e20b8;
+  --race-button:#b989f1; --race-button-end:#e6c9ff; --race-button-ink:#20112f;
+  position:relative; isolation:isolate; width:min(610px,100%); padding:28px 36px 22px;
+  color:#f5efff; animation:nk-panel-arrive .4s ease-out;
+}
+.nk-race-panel[data-circuit="infernal"] {
+  --race-accent:#ff7078; --race-award:#ffd0c4; --race-muted:#e1b9bd;
+  --race-glass-top:#5819239e; --race-glass-bottom:#1b0c15b8;
+  --race-button:#ff6673; --race-button-end:#ffb49e; --race-button-ink:#300e16;
+}
+/* A separate clipped glass layer blurs the track, leaving the lettering sharp.
+   Keep the panel itself free of filters so the backdrop can sample the scene. */
+.nk-race-glass {
+  position:absolute; inset:0; z-index:-2; pointer-events:none;
+  clip-path:polygon(.16% 5.83%,4.38% .21%,70.63% .21%,73.44% 2.92%,95.63% 2.92%,99.84% 8.54%,99.84% 93.75%,95.31% 99.79%,28.75% 99.79%,25.94% 97.08%,4.38% 97.08%,.16% 91.46%);
+  background:radial-gradient(ellipse at 12% 0,color-mix(in srgb,var(--race-accent) 16%,transparent),transparent 65%),linear-gradient(135deg,var(--race-glass-top),var(--race-glass-bottom));
+  backdrop-filter:blur(16px) saturate(125%); -webkit-backdrop-filter:blur(16px) saturate(125%);
+  box-shadow:inset 0 1px 35px #ffffff09,inset 0 -25px 55px #00000024;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .nk-race-glass { background:linear-gradient(135deg,color-mix(in srgb,var(--race-glass-top) 90%,#11101e),#11101ee8); }
+}
+.nk-holo-frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;stroke:var(--race-accent);stroke-width:1.4;pointer-events:none}
+.nk-holo-glass{fill:#ffffff03;stroke:var(--race-accent);stroke-opacity:.58;stroke-width:1}
+.nk-holo-wire{opacity:.28;stroke-width:.7}
+.nk-race-panel::before{content:"";position:absolute;inset:20px;z-index:-1;pointer-events:none;opacity:.5;background:radial-gradient(ellipse at 88% 24%,color-mix(in srgb,var(--race-accent) 12%,transparent),transparent 55%),repeating-linear-gradient(0deg,transparent 0 3px,#ffffff05 3px 4px)}
+.nk-race-topline,.nk-race-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:9px;font-weight:800;letter-spacing:.17em;color:var(--race-muted)}
+.nk-race-topline>span,.nk-race-footer>span:last-child{display:flex;align-items:center;gap:8px}
+.nk-race-topline b{color:var(--race-award);font-size:10px;white-space:nowrap}
+.nk-race-topline i,.nk-race-footer i{display:inline-block;width:4px;height:4px;background:var(--race-accent);box-shadow:0 0 9px var(--race-accent);transform:rotate(45deg)}
+.nk-race-hero{display:flex;align-items:center;gap:22px;margin:29px 0 25px}
+.nk-race-emblem{width:112px;flex:none;color:var(--race-award);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--race-accent) 20%,transparent))}
+.nk-race-emblem svg{display:block;width:100%;stroke:currentColor;stroke-width:1}
+.nk-emblem-orbit{transform-origin:60px 60px;animation:nk-emblem-spin 36s linear infinite;opacity:.55}
+.nk-emblem-shield{fill:var(--race-accent);fill-opacity:.06;stroke-opacity:.5}
+.nk-emblem-symbol{fill:currentColor;stroke:none}
+.nk-race-copy{min-width:0}
+.nk-race-panel .nk-eyebrow{color:var(--race-accent);font-size:9px;letter-spacing:.22em}
+.nk-race-panel .nk-race-copy h2{margin:9px 0 7px;font:900 clamp(35px,5vw,62px)/1 "Barlow Condensed",Bahnschrift,sans-serif;letter-spacing:.015em;color:#fff;text-shadow:0 2px 24px color-mix(in srgb,var(--race-accent) 20%,transparent);white-space:nowrap}
+.nk-race-subtitle{font-size:12px;letter-spacing:.06em;font-weight:700;line-height:1.4;color:var(--race-muted);max-width:350px}
+.nk-race-won .nk-race-subtitle{color:var(--race-award);font-size:10px;letter-spacing:.19em}
+.nk-finish-stripe{height:5px;opacity:.6;background:linear-gradient(90deg,var(--race-accent),transparent 50%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--race-accent) 30%,transparent) 0 5px,transparent 5px 11px)}
+.nk-race-results{display:grid;grid-template-columns:1.2fr 1fr .85fr;margin:18px 0 23px;border-bottom:1px solid color-mix(in srgb,var(--race-accent) 23%,transparent);padding-bottom:18px;gap:16px}
+.nk-race-results>div+div{border-left:1px solid color-mix(in srgb,var(--race-accent) 23%,transparent);padding-left:20px}
+.nk-race-results dt{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--race-muted);margin-bottom:7px}
+.nk-race-results dd{font:800 36px/1 "Barlow Condensed",Bahnschrift,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin:0}
+.nk-race-results>div:first-child dd{color:var(--race-accent)}
+.nk-race-results dd span{font-size:17px;color:var(--race-muted);margin-left:4px}
+.nk-race-panel .nk-primary{justify-content:flex-start;gap:12px;height:52px;font-size:18px;border-radius:3px;border:1px solid var(--race-award);box-shadow:0 4px 23px color-mix(in srgb,var(--race-accent) 20%,transparent),inset 0 1px #ffffff80;background:linear-gradient(115deg,var(--race-button),var(--race-button-end));color:var(--race-button-ink)}
+.nk-race-panel .nk-primary svg{width:19px;height:19px;flex:none}
+.nk-race-panel .nk-primary>span{margin-left:auto;font-size:25px}
+.neonkart .nk-race-panel .nk-secondary{height:40px;font-size:13px;border-radius:3px;letter-spacing:.1em;border-color:color-mix(in srgb,var(--race-accent) 55%,transparent);background:color-mix(in srgb,var(--race-accent) 12%,#0b101db8);color:var(--race-award);box-shadow:none}
+.nk-race-footer{margin-top:20px;font-size:8px;letter-spacing:.13em;color:var(--race-muted)}
+.nk-countdown{--start-color:#ffd0a0;position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--start-color);pointer-events:none;filter:drop-shadow(0 4px 18px #000e)}
+.nk-countdown::before{content:"";position:absolute;inset:-18px -65px;z-index:-1;background:radial-gradient(ellipse,#061421d6,transparent 70%)}
+.nk-countdown-go{--start-color:#93ffcf}
+.nk-countdown-caption{font-size:10px;font-weight:800;letter-spacing:.24em;white-space:nowrap;text-shadow:0 2px 5px #000}
+.nk-countdown-hint{font-size:9px;color:#daf6fa;letter-spacing:.16em}
+.nk-start-lights{display:flex;gap:14px;padding:8px 14px;border:1px solid #84c9da55;border-radius:4px;background:#08131ee8}
+.nk-start-lights i{width:14px;height:14px;border:1px solid #7b4f4480;border-radius:50%;background:#291b1f;box-shadow:inset 0 2px 5px #000}
+.nk-start-lights i.on{background:#ff8061;border-color:#ffb198;box-shadow:0 0 14px #ff795b88,inset 0 1px 3px #fff9}
+.nk-countdown-go .nk-start-lights i.on{background:#87ffb7;border-color:#d0ffe4;box-shadow:0 0 14px #63ffc388}
+.nk-countdown-dial{position:relative;display:grid;place-items:center;width:180px;height:180px}
+.nk-countdown-dial svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--start-color);stroke-width:1;opacity:.6}
+.nk-countdown-dial strong{position:relative;z-index:1;font:900 106px/1 "Barlow Condensed",Bahnschrift,sans-serif;color:#fff;text-shadow:0 0 26px #ffd29c66;animation:nk-count-beat .3s ease-out}
+.nk-countdown-go .nk-countdown-dial strong{font-size:72px;color:var(--start-color);text-shadow:0 0 26px #8fffcf66}
+@keyframes nk-count-beat{from{transform:scale(1.2)}to{transform:scale(1)}}
+@keyframes nk-panel-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nk-emblem-spin{to{transform:rotate(360deg)}}
+@media(max-width:620px){.neonkart .nk-end{padding:12px}.nk-race-panel{padding:23px}.nk-race-topline{font-size:7px;letter-spacing:.1em}.nk-race-topline b{font-size:8px}.nk-race-hero{gap:13px;margin:25px 0 20px}.nk-race-emblem{width:73px}.nk-race-panel .nk-race-copy h2{font-size:clamp(30px,8vw,46px)}.nk-race-panel .nk-eyebrow{font-size:7px}.nk-race-won .nk-race-subtitle{font-size:8px;letter-spacing:.09em}.nk-race-results{gap:10px}.nk-race-results>div+div{padding-left:12px}.nk-race-results dd{font-size:31px}.nk-race-results dt{font-size:8px}.nk-race-footer{font-size:6px;gap:5px}.nk-race-panel .nk-primary{font-size:15px}.nk-countdown-dial{width:142px;height:142px}.nk-countdown-dial strong{font-size:84px}}
+@media(max-height:520px) and (min-width:621px){.neonkart .nk-end{padding:10px}.nk-race-panel{width:min(590px,94vw);padding:17px 30px 15px}.nk-race-topline{font-size:8px}.nk-race-hero{margin:12px 0 10px;gap:17px}.nk-race-emblem{width:73px}.nk-race-panel .nk-race-copy h2{font-size:41px;margin:5px 0}.nk-race-panel .nk-eyebrow{font-size:8px}.nk-race-subtitle{font-size:10px}.nk-race-results{margin:12px 0 14px;padding-bottom:12px}.nk-race-results dd{font-size:28px}.nk-race-results dt{font-size:8px;margin-bottom:4px}.nk-race-panel .nk-primary{height:39px;font-size:15px}.neonkart .nk-race-panel .nk-secondary{height:32px;margin-top:6px;font-size:11px}.nk-race-footer{margin-top:12px;font-size:7px}.nk-countdown{top:51%;gap:7px}.nk-countdown-dial{width:116px;height:116px}.nk-countdown-dial strong{font-size:76px}.nk-countdown-go .nk-countdown-dial strong{font-size:51px}.nk-countdown-caption{font-size:8px}.nk-countdown-hint{font-size:7px}.nk-start-lights{padding:5px 11px;gap:12px}.nk-start-lights i{width:11px;height:11px}}
+@media(prefers-reduced-motion:reduce){.nk-race-panel,.nk-emblem-orbit,.nk-countdown-dial strong{animation:none}}
+
+.nk-race-panel[data-circuit="space"]{--race-accent:#c99aff;--race-award:#f1dcff;--race-muted:#d7c5eb;--race-glass-top:#362256ad;--race-glass-bottom:#110d27c5;--race-button:#b88aff;--race-button-end:#89dfff;--race-button-ink:#1c1434}
+/* Coins keep their own compact readout so the count stays visible on phones. */
+.nk-stats .nk-coins strong{color:#ffdd78;text-shadow:0 0 12px #ffc54c80}
+.nk-stats .nk-coins em{color:#f5d89d}
+.nk-coin-pop{animation:nk-coin-pop .38s cubic-bezier(.2,1.7,.4,1)}
+@keyframes nk-coin-pop{0%{transform:scale(.74);filter:brightness(1.8)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
+.nk-race-panel{max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--race-accent) transparent}
+.nk-race-score-detail{margin:-8px 0 18px;border:1px solid color-mix(in srgb,var(--race-accent) 30%,transparent);background:color-mix(in srgb,var(--race-accent) 7%,#050a18b8);padding:10px 12px}
+.nk-race-score-formula{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:9px;letter-spacing:.1em;color:var(--race-muted);font-weight:800}
+.nk-race-score-formula span{display:flex;gap:5px;white-space:nowrap}
+.nk-race-score-formula b{color:var(--race-award)}
+.nk-race-record{display:flex;gap:7px 15px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--race-accent) 25%,transparent);font-size:10px;font-weight:700;color:var(--race-muted)}
+.nk-race-record strong{color:var(--race-award);letter-spacing:.14em;text-shadow:0 0 12px var(--race-accent)}
+@media(max-width:620px){.nk-coins{min-width:54px!important}.nk-coins strong{font-size:19px}.nk-coins em{font-size:11px}.nk-race-score-detail{padding:8px;margin:-8px 0 10px}.nk-race-score-formula,.nk-race-record{font-size:8px;gap:5px 9px}.nk-race-results{margin-bottom:15px}}
+@media(max-height:600px){.nk-race-hero{margin:12px 0 8px}.nk-race-results{margin:10px 0 13px;padding-bottom:10px}.nk-race-footer{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.nk-coin-pop{animation:none}}
+.nk-race-panel[data-circuit="cemetery"]{--race-accent:#d2b880;--race-award:#f1e2bd;--race-muted:#cdc4b2;--race-glass-top:#40392cad;--race-glass-bottom:#171e25d4;--race-button:#d8c19a;--race-button-end:#b6d0c4;--race-button-ink:#25251e}
+
+.nk-race-panel[data-circuit="glacier"]{--race-accent:#a8efff;--race-award:#e3faff;--race-muted:#bdd9e2;--race-glass-top:#194c60b5;--race-glass-bottom:#0b2336d4;--race-button:#99e7f7;--race-button-end:#d3f7ff;--race-button-ink:#102b3a}
+
+.nk-race-panel[data-circuit="iguazu"]{--race-accent:#87ebbf;--race-award:#fff2ba;--race-muted:#c3ddcb;--race-glass-top:#174b39b8;--race-glass-bottom:#0b2530d4;--race-button:#80eac0;--race-button-end:#f0df95;--race-button-ink:#12382e}
+
+.nk-race-panel[data-circuit="caminito"]{--race-accent:#f5c852;--race-award:#fff0ba;--race-muted:#d5ddeb;--race-glass-top:#173d67b8;--race-glass-bottom:#0b1d39d4;--race-button:#ffe078;--race-button-end:#85c8ee;--race-button-ink:#0b2745}

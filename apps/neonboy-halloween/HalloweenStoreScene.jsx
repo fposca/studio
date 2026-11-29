@@ -13,6 +13,7 @@ import { createHalloweenThirdPersonMotion, smoothHalloweenHeading } from "./hall
 import { createHalloweenOrbAbility } from "./halloweenOrbReactions.js";
 import { STORE_NPCS } from "../../src/game/recordStoreDialogue.js";
 import { STORE_LAYOUT, STORE_ALBUM_POSITIONS, STORE_OBSTACLES } from "../../src/game/recordStoreLayout.js";
+import { npcBlocksMovement } from "../../src/game/recordStoreNpcCollision.js";
 import { createHalloweenTextureCache } from "./halloweenTextures.js";
 import { instanceStaticShopBoxes } from "./halloweenShopInstancing.js";
 import { createHalloweenCodeVision } from "./halloweenCodeVision.js";
@@ -250,7 +251,7 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
         pumpModelQueue();
       });
     }
-    const npcActors = createRecordStoreNpcActors(scene, { loadAsync: loadModel }, shop.clickable, disposeObjects, { deferLoad: true, npcs });
+    const npcActors = createRecordStoreNpcActors(scene, { loadAsync: loadModel }, shop.clickable, disposeObjects, { deferLoad: true, npcs, showInteractionPrompts: false });
     const demon = createHalloweenDemonEncounter(scene);
     if (propsRef.current.initialSave) demon.restoreHealth(propsRef.current.initialSave.demonHealth);
     const glassesChest = createHalloweenGlassesChest(scene);
@@ -427,12 +428,13 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canMove = (x, z) => Math.abs(x) < STORE_LAYOUT.playerLimitX && z > STORE_LAYOUT.playerBackZ && z < STORE_LAYOUT.playerFrontZ &&
       !chestBlocksMovement(x, z) &&
-      !STORE_OBSTACLES.some((obstacle) => Math.abs(x - obstacle.x) < obstacle.hx + .46 && Math.abs(z - obstacle.z) < obstacle.hz + .46) &&
+      !STORE_OBSTACLES.some((obstacle) => (!obstacle.id?.startsWith("npc-") || npcActors.hasModel(obstacle.id.slice(4))) && Math.abs(x - obstacle.x) < obstacle.hx + .46 && Math.abs(z - obstacle.z) < obstacle.hz + .46) &&
       (demon.defeated || Math.hypot(x - demon.position.x, z - demon.position.z) > (propsRef.current.vision ? 1 : .7)) &&
       (judge.phase !== "combat" || Math.hypot(x - judge.position.x, z - judge.position.z) > .95) &&
       !["roxy", "freddy", "jason"].some((id) => {
+        if (!npcActors.hasModel(id)) return false;
         const position = npcActors.getPosition(id);
-        return position && Math.hypot(x - position.x, z - position.z) < .73;
+        return npcBlocksMovement(player, { x, z }, position, .73);
       });
     if (!canMove(player.x, player.z)) { player.x = 0; player.z = STORE_LAYOUT.spawnZ; }
     propsRef.current.onPlayerPosition?.({ x: player.x, z: player.z, yaw: player.yaw });
@@ -762,10 +764,33 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
             const width = canvas.clientWidth, height = canvas.clientHeight;
             const behind = guideProjection.z > 1;
             const edge = behind || Math.abs(guideProjection.x) > .86 || Math.abs(guideProjection.y) > .7;
-            const x = behind ? (guideProjection.x > 0 ? 75 : width - 75) : Math.max(75, Math.min(width - 75, (guideProjection.x + 1) * width / 2));
-            const y = edge ? height * .47 : Math.max(height * .32, Math.min(height - (touchDevice ? 158 : 100), (1 - guideProjection.y) * height / 2));
+            let x = behind ? (guideProjection.x > 0 ? 75 : width - 75) : Math.max(75, Math.min(width - 75, (guideProjection.x + 1) * width / 2));
+            let y = edge ? height * .47 : Math.max(height * .32, Math.min(height - (touchDevice ? 158 : 100), (1 - guideProjection.y) * height / 2));
+            const pointsLeft = x < width / 2;
+            // Bounds are cached by ResizeObserver, never measured in the render loop.
+            // Choose the closest free spot for the label without covering a clue or a voice.
+            const top = Number(marker.dataset.safeTop) || 40;
+            const bottom = Math.max(top, height - (touchDevice ? 150 : 100));
+            const obstacles = marker.hudObstacles || [];
+            const candidates = [{ x, y }];
+            for (const box of obstacles) candidates.push(
+              { x, y:box.top - 46 }, { x, y:box.bottom + 46 },
+              { x:box.left - 81, y }, { x:box.right + 81, y },
+            );
+            let nearest = null, nearestDistance = Infinity;
+            for (const candidate of candidates) {
+              candidate.x = Math.max(75, Math.min(width - 75, candidate.x));
+              candidate.y = Math.max(top, Math.min(bottom, candidate.y));
+              if (obstacles.some(box => candidate.x + 75 > box.left - 6 && candidate.x - 75 < box.right + 6 &&
+                candidate.y + 40 > box.top - 6 && candidate.y - 40 < box.bottom + 6)) continue;
+              const distance = (candidate.x - x) ** 2 + (candidate.y - y) ** 2;
+              if (distance < nearestDistance) { nearest = candidate; nearestDistance = distance; }
+            }
+            // On very small screens the objective remains available if no label space is free.
+            if (nearest) { x = nearest.x; y = nearest.y; }
+            else marker.style.display = "none";
             marker.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`;
-            marker.children[0].textContent = edge ? (x < width / 2 ? "\u2190" : "\u2192") : "\u25c7";
+            marker.children[0].textContent = edge ? (pointsLeft ? "\u2190" : "\u2192") : "\u25c7";
             marker.children[1].textContent = target.label;
             marker.children[2].textContent = edge ? "Gir\u00e1 para verlo" : `${Math.round(Math.hypot(player.x - position.x, player.z - position.z))} m`;
           }
@@ -792,7 +817,7 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
       }
       for (const npc of npcs) {
         const position = npcActors.getPosition(npc.id);
-        if (!position) continue;
+        if (!npcActors.hasModel(npc.id) || !position) continue;
         const distance = Math.hypot(player.x - position.x, player.z - position.z);
         if (distance < npc.reach && distance < nearest) { nearest = distance; closest = { kind: "npc", id: npc.id }; }
       }

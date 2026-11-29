@@ -1,0 +1,45 @@
+{
+  "report": {
+    "initial": {
+      "mode": "menu",
+      "full": "true",
+      "native": true,
+      "viewport": [
+        915,
+        412
+      ]
+    },
+    "windowed": {
+      "full": "false",
+      "classed": true,
+      "viewport": [
+        915,
+        364
+      ],
+      "button": [
+        765.047607421875,
+        10,
+        798.047607421875,
+        43
+      ]
+    },
+    "pause": {
+      "panel": [
+        43.78571319580078,
+        368.4047622680664
+      ],
+      "menu": [
+        300.26190185546875,
+        332.26190185546875
+      ],
+      "viewport": 412,
+      "visible": true
+    },
+    "infernal": {
+      "mode": "menu",
+      "circuit": "infernal",
+      "title": "CIRCUITO INFERNAL 02"
+    }
+  },
+  "errors": []
+}

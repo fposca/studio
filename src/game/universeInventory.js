@@ -10,6 +10,7 @@ export const INVENTORY_CATEGORIES = Object.freeze([
 ]);
 
 export const INVENTORY_DEFINITIONS = Object.freeze({
+  "original-tape-16": { id: "original-tape-16", name: "CINTA ORIGINAL", category: "mission", icon: "tape", description: "Fragmento de la grabación original recuperado en el Corazón de la Anomalía.", mission: "La Última Frecuencia", stackable: false },
   "altered-tape-15": {
     id: "altered-tape-15", name: "CINTA ALTERADA", category: "mission", icon: "tape",
     description: "Una grabaci\u00f3n anal\u00f3gica con una frecuencia que no corresponde a su \u00e9poca.",
@@ -118,7 +119,7 @@ function entry(id, status, quantity = 1, note = "") {
   return { ...INVENTORY_DEFINITIONS[id], status, statusLabel: STATUS_LABELS[status], quantity, note };
 }
 
-export function getUniverseInventory({ masterTape, clubQuest, storyProgress, credits, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, cityProgress, chapter15Progress } = {}) {
+export function getUniverseInventory({ masterTape, clubQuest, storyProgress, credits, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, cityProgress, chapter15Progress, chapter16Progress } = {}) {
   const phase = masterTape?.phase || "new";
   const items = [];
   if (["tape", "review", "master", "complete"].includes(phase)) {
@@ -162,6 +163,7 @@ export function getUniverseInventory({ masterTape, clubQuest, storyProgress, cre
   for (const [id, taken, installed, usedNote, availableNote] of fuegoItems)
     if (cityProgress?.[taken]) items.push(entry(id, cityProgress[installed] ? "used" : "available", 1,
       cityProgress[installed] ? usedNote : availableNote));
+  if (chapter16Progress?.tapeTaken) items.push(entry("original-tape-16", chapter16Progress.chamberReached ? "used" : "available", 1, chapter16Progress.chamberReached ? "La cinta activó el dispositivo dimensional." : "Llevala a la Cámara de la Resonancia."));
   if (chapter15Progress?.tapeTaken) items.push(entry("altered-tape-15", "available", 1, "La cinta del cuarto canal sigue en el inventario para la investigaci\u00f3n."));
   if (storyProgress?.archiveUnlocked)
     items.push(entry("forbidden-archive", "unlocked", 1, "Podés abrir el archivo desde la tienda."));

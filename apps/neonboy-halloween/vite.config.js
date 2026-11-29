@@ -6,12 +6,12 @@ const workspaceRoot = fileURLToPath(new URL("../../", import.meta.url));
 // The source modules and their full-resolution GLB files stay untouched.
 const mobileModels = {
   "vendedor.store.glb": "vendedor.mobile.glb",
-  "metalero.store.glb": "rulo-respira.mobile.glb",
+  "rulo-respira.glb": "rulo-respira.mobile.glb",
   "mujer-quieta.store.glb": "mujer-quieta.mobile.glb",
-  "freddy-quieto.store.glb": "reemplazo-freddy-respirar.mobile.glb",
-  "jason-respirado.store.glb": "reemplazo-jason-respirar.mobile.glb",
-  "freddy-caminar.anim.glb": "remplazo-fredy-caminar.anim.mobile.glb",
-  "jason-walk.anim.glb": "reemplazo-jason-caminar.anim.mobile.glb",
+  "reemplazo-freddy-respirar.glb": "reemplazo-freddy-respirar.mobile.glb",
+  "reemplazo-jason-respirar.glb": "reemplazo-jason-respirar.mobile.glb",
+  "remplazo-fredy-caminar.glb": "remplazo-fredy-caminar.anim.mobile.glb",
+  "reemplazo-jason-caminar.glb": "reemplazo-jason-caminar.anim.mobile.glb",
   "esuqeleto-bailando.store.glb": "esuqeleto-bailando.mobile.glb"
 };
 function halloweenMobileModels() {

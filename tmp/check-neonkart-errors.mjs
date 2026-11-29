@@ -1,0 +1,11 @@
+﻿import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'] });
+const page = await browser.newPage({ viewport: { width: 1365, height: 768 } });
+const errors = [], failed = [], logs = [];
+page.on('pageerror', error => errors.push(error.stack));
+page.on('console', msg => { if (msg.type() === 'error') logs.push(msg.text()); });
+page.on('response', response => { if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`); });
+await page.goto('http://127.0.0.1:5177/neonkart/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForTimeout(3000);
+console.log(JSON.stringify({ title: await page.title(), body: (await page.locator('body').innerText()).slice(0, 500), errors, logs, failed: failed.slice(0, 15) }, null, 2));
+await browser.close();

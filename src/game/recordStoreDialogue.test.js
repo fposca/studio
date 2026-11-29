@@ -1,13 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  INITIAL_STORE_PROGRESS, STORE_DIALOGUE_SAVE_KEY, chooseStoreDialogue, getStoreDialogueNode,
+  INITIAL_STORE_PROGRESS, STORE_DIALOGUE_SAVE_KEY, STORE_NPCS, chooseStoreDialogue, getStoreDialogueNode,
   loadStoreProgress, meetStoreNpc, saveStoreProgress
 } from "./recordStoreDialogue.js";
 
 function choose(npc, node, choice, progress) {
   return chooseStoreDialogue(npc, node, choice, progress);
 }
+
+test("Chapter 1 uses Rulo's breathing pose and the Android visitor identities", () => {
+  const byId = Object.fromEntries(STORE_NPCS.map((npc) => [npc.id, npc]));
+  assert.match(byId.rulo.model, /rulo-respira\.glb$/);
+  assert.equal(byId.freddy.name, "Bones");
+  assert.match(byId.freddy.model, /reemplazo-freddy-respirar\.glb$/);
+  assert.equal(byId.jason.name, "Belfegor");
+  assert.match(byId.jason.model, /reemplazo-jason-respirar\.glb$/);
+  assert.match(getStoreDialogueNode("freddy", "greeting", INITIAL_STORE_PROGRESS).text, /^Bones /);
+});
 
 test("Tito and Rulo gate the forbidden record behind rumor, duel and password", () => {
   let progress = { ...INITIAL_STORE_PROGRESS };

@@ -1,0 +1,132 @@
+[
+  {
+    "mobile": false,
+    "interior": {
+      "mode": "cockpit",
+      "playerVisible": false,
+      "cockpitVisible": true,
+      "screenTopFraction": 0.6050760700654576,
+      "insetLitFraction": 0.13287037037037036,
+      "insetFrames": 5,
+      "scissor": false,
+      "autoClear": true,
+      "target": null,
+      "viewport": [
+        0,
+        0,
+        1440,
+        810
+      ]
+    },
+    "hud": [
+      {
+        "name": "nk-stats",
+        "x": 498.328125,
+        "y": 15,
+        "right": 962.328125,
+        "bottom": 78
+      },
+      {
+        "name": "nk-hud-actions",
+        "x": 1136.859375,
+        "y": 15,
+        "right": 1416,
+        "bottom": 55
+      },
+      {
+        "name": "nk-driver-camera",
+        "x": 24,
+        "y": 104,
+        "right": 244,
+        "bottom": 227.75
+      },
+      {
+        "name": "nk-item-card ",
+        "x": 1166,
+        "y": 104,
+        "right": 1416,
+        "bottom": 203.59375
+      }
+    ],
+    "motion": {
+      "right": -1.3587598405268457,
+      "left": 1.3575208119327495,
+      "kmh": 72,
+      "old": 5,
+      "paused": 5,
+      "refreshed": 6
+    },
+    "rear": {
+      "mode": "chase",
+      "z": 8.857109783257329,
+      "playerVisible": true,
+      "cockpitVisible": false
+    },
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "interior": {
+      "mode": "cockpit",
+      "playerVisible": false,
+      "cockpitVisible": true,
+      "screenTopFraction": 0.6050760700654576,
+      "insetLitFraction": 0.13445378151260504,
+      "insetFrames": 5,
+      "scissor": false,
+      "autoClear": true,
+      "target": null,
+      "viewport": [
+        0,
+        0,
+        800,
+        360
+      ]
+    },
+    "hud": [
+      {
+        "name": "nk-stats",
+        "x": 253.546875,
+        "y": 10,
+        "right": 533.0625,
+        "bottom": 55
+      },
+      {
+        "name": "nk-hud-actions",
+        "x": 687.59375,
+        "y": 10,
+        "right": 791,
+        "bottom": 43
+      },
+      {
+        "name": "nk-driver-camera",
+        "x": 10,
+        "y": 64,
+        "right": 158,
+        "bottom": 147.25
+      },
+      {
+        "name": "nk-item-card ",
+        "x": 600,
+        "y": 64,
+        "right": 790,
+        "bottom": 138.78125
+      }
+    ],
+    "motion": {
+      "right": -1.3587598405268457,
+      "left": 1.3575208119327495,
+      "kmh": 72,
+      "old": 5,
+      "paused": 5,
+      "refreshed": 6
+    },
+    "rear": {
+      "mode": "chase",
+      "z": 8.857109783257329,
+      "playerVisible": true,
+      "cockpitVisible": false
+    },
+    "errors": []
+  }
+]

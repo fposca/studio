@@ -1,0 +1,52 @@
+[
+  {
+    "name": "desktop",
+    "state": {
+      "exposure": 1.08,
+      "sky": 0.25,
+      "env": 0.2,
+      "field": 512,
+      "materials": 2,
+      "road": "Calzada / basalto abrasado con fisuras térmicas",
+      "programs": 0,
+      "karts": 4,
+      "peds": 12
+    },
+    "pause": {
+      "before": 15,
+      "after": 15,
+      "resumed": 15.000700000017881
+    },
+    "city": {
+      "exposure": 1.5,
+      "colliders": 17,
+      "environment": false
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "state": {
+      "exposure": 1.08,
+      "sky": 0.25,
+      "env": 0.2,
+      "field": 512,
+      "materials": 2,
+      "road": "Calzada / basalto abrasado con fisuras térmicas",
+      "programs": 0,
+      "karts": 4,
+      "peds": 12
+    },
+    "pause": {
+      "before": 15,
+      "after": 15,
+      "resumed": 15.000800000011921
+    },
+    "city": {
+      "exposure": 1.5,
+      "colliders": 17,
+      "environment": false
+    },
+    "errors": []
+  }
+]

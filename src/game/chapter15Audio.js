@@ -54,10 +54,10 @@ export function chapter15AmbientMix(progress = {}) {
   const silenced = isolated || progress.mixSequence?.[0] === "silence";
   const pulsing = isolated || progress.mixSequence?.[1] === "pulse";
   return {
-    room: .105,
+    room: progress.revelationStarted ? .045 : .105,
     tape: silenced ? 0 : .22,
-    pulse: isolated ? .065 : pulsing ? .21 : .016,
-    anomaly: isolated ? .012 : progress.visionActive ? .14 : .028,
+    pulse: progress.portalOpen ? .09 : isolated ? .065 : pulsing ? .21 : .016,
+    anomaly: progress.portalOpen ? .16 : progress.revelationStarted ? .11 : isolated ? .012 : progress.visionActive ? .14 : .028,
   };
 }
 

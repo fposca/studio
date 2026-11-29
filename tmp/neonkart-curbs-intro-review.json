@@ -1,0 +1,337 @@
+[
+  {
+    "name": "desktop",
+    "menu": {
+      "panel": {
+        "x": 57.59375,
+        "y": 86.09375,
+        "right": 605.59375,
+        "bottom": 723.90625,
+        "width": 548,
+        "height": 637.8125
+      },
+      "button": {
+        "x": 88.59375,
+        "y": 589.90625,
+        "right": 574.59375,
+        "bottom": 641.90625,
+        "width": 486,
+        "height": 52
+      },
+      "pageOverflow": false,
+      "inside": true,
+      "ready": true,
+      "animations": [
+        "nk-intro-drift",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-stream",
+        "nk-intro-logo",
+        "nk-intro-button",
+        "nk-intro-signal"
+      ],
+      "colors": [
+        "#ff58ad",
+        "#ffe83e",
+        "#8aec42"
+      ]
+    },
+    "reduced": 0,
+    "scene": {
+      "maximumLedDistance": 8.069647087793033,
+      "curbDraws": 7,
+      "curbPieces": 7888,
+      "textured": [
+        "Cordon / hormigon poroso desgastado",
+        "Cordon / tapa de granito"
+      ],
+      "before": 8,
+      "after": 8.25,
+      "letters": [
+        "BA vegetal / B",
+        "BA vegetal / A"
+      ],
+      "bounds": [
+        {
+          "min": [
+            -5.364999771118164,
+            0.10500000417232513,
+            29.354999542236328
+          ],
+          "max": [
+            -1.1349647045135498,
+            4.835000038146973,
+            30.645000457763672
+          ]
+        },
+        {
+          "min": [
+            1.1252355575561523,
+            0.10500000417232513,
+            29.354999542236328
+          ],
+          "max": [
+            5.8747639656066895,
+            4.835000038146973,
+            30.645000457763672
+          ]
+        }
+      ],
+      "aura": {
+        "uniforms": {
+          "uTime": 8,
+          "uSpeed": 0,
+          "uBoost": 0,
+          "uStun": 0,
+          "uJump": 0
+        },
+        "groundY": 0.065,
+        "visible": true
+      },
+      "reaction": {
+        "uTime": 8,
+        "uSpeed": 0,
+        "uBoost": 1,
+        "uStun": 1,
+        "uJump": 1
+      },
+      "frozen": 8,
+      "afterPause": 8
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "menu": {
+      "panel": {
+        "x": 23,
+        "y": 49.15625,
+        "right": 673,
+        "bottom": 310.84375,
+        "width": 650,
+        "height": 261.6875
+      },
+      "button": {
+        "x": 325.1875,
+        "y": 215.84375,
+        "right": 650,
+        "bottom": 255.84375,
+        "width": 324.8125,
+        "height": 40
+      },
+      "pageOverflow": false,
+      "inside": true,
+      "ready": true,
+      "animations": [
+        "nk-intro-drift",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-stream",
+        "nk-intro-logo",
+        "nk-intro-button"
+      ],
+      "colors": [
+        "#ff58ad",
+        "#ffe83e",
+        "#8aec42"
+      ]
+    },
+    "reduced": 0,
+    "scene": {
+      "maximumLedDistance": 8.069647087793033,
+      "curbDraws": 7,
+      "curbPieces": 7888,
+      "textured": [
+        "Cordon / hormigon poroso desgastado",
+        "Cordon / tapa de granito"
+      ],
+      "before": 8,
+      "after": 8.25,
+      "letters": [
+        "BA vegetal / B",
+        "BA vegetal / A"
+      ],
+      "bounds": [
+        {
+          "min": [
+            -5.364999771118164,
+            0.10500000417232513,
+            29.354999542236328
+          ],
+          "max": [
+            -1.1349647045135498,
+            4.835000038146973,
+            30.645000457763672
+          ]
+        },
+        {
+          "min": [
+            1.1252355575561523,
+            0.10500000417232513,
+            29.354999542236328
+          ],
+          "max": [
+            5.8747639656066895,
+            4.835000038146973,
+            30.645000457763672
+          ]
+        }
+      ],
+      "aura": {
+        "uniforms": {
+          "uTime": 8,
+          "uSpeed": 0,
+          "uBoost": 0,
+          "uStun": 0,
+          "uJump": 0
+        },
+        "groundY": 0.065,
+        "visible": true
+      },
+      "reaction": {
+        "uTime": 8,
+        "uSpeed": 0,
+        "uBoost": 1,
+        "uStun": 1,
+        "uJump": 1
+      },
+      "frozen": 8,
+      "afterPause": 8
+    },
+    "errors": []
+  },
+  {
+    "name": "portrait",
+    "menu": {
+      "panel": {
+        "x": 16,
+        "y": 117.40625,
+        "right": 374,
+        "bottom": 726.578125,
+        "width": 358,
+        "height": 609.171875
+      },
+      "button": {
+        "x": 40,
+        "y": 605.578125,
+        "right": 350,
+        "bottom": 657.578125,
+        "width": 310,
+        "height": 52
+      },
+      "pageOverflow": false,
+      "inside": true,
+      "ready": true,
+      "animations": [
+        "nk-intro-drift",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-stream",
+        "nk-intro-logo",
+        "nk-intro-button"
+      ],
+      "colors": [
+        "#ff58ad",
+        "#ffe83e",
+        "#8aec42"
+      ]
+    },
+    "reduced": 0,
+    "errors": []
+  },
+  {
+    "name": "compact",
+    "menu": {
+      "panel": {
+        "x": 16,
+        "y": 19.21875,
+        "right": 344,
+        "bottom": 620.78125,
+        "width": 328,
+        "height": 601.5625
+      },
+      "button": {
+        "x": 40,
+        "y": 504.78125,
+        "right": 320,
+        "bottom": 556.78125,
+        "width": 280,
+        "height": 52
+      },
+      "pageOverflow": false,
+      "inside": true,
+      "ready": true,
+      "animations": [
+        "nk-intro-drift",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-particle",
+        "nk-intro-stream",
+        "nk-intro-logo",
+        "nk-intro-button"
+      ],
+      "colors": [
+        "#ff58ad",
+        "#ffe83e",
+        "#8aec42"
+      ]
+    },
+    "reduced": 0,
+    "errors": []
+  }
+]

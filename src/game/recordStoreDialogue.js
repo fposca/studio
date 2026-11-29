@@ -3,10 +3,10 @@ export const STORE_DIALOGUE_SAVE_KEY = "neonboy.record-store.dialogue.v1";
 
 export const STORE_NPCS = [
   { id: "tito", name: 'Tito "El Surco"', role: "Vendedor", x: -4.6, z: 10.6, yaw: Math.PI / 2, reach: 2.7, model: new URL("../assets/neonboy-animaciones/vendedor.store.glb", import.meta.url).href },
-  { id: "rulo", name: 'Rulo "Distorsión"', role: "Metalero", x: 6.65, z: 0.55, yaw: -Math.PI / 2, reach: 2.7, model: new URL("../assets/neonboy-animaciones/metalero.store.glb", import.meta.url).href },
+  { id: "rulo", name: 'Rulo "Distorsión"', role: "Metalero", x: 6.65, z: 0.55, yaw: -Math.PI / 2, reach: 2.7, model: new URL("../assets/neonboy-animaciones/rulo-respira.glb", import.meta.url).href },
   { id: "roxy", name: "Roxy", role: "Guitarrista", x: 1.25, z: 3.2, yaw: Math.PI, reach: 2.7, model: new URL("../assets/neonboy-animaciones/mujer-quieta.store.glb", import.meta.url).href },
-  { id: "freddy", name: "Freddy", role: "Visitante de Halloween", x: -8.3, z: -5.8, yaw: Math.PI / 3, reach: 2.7, model: new URL("../assets/neonboy-animaciones/freddy-quieto.store.glb", import.meta.url).href },
-  { id: "jason", name: "Jason", role: "Visitante silencioso", x: 8.3, z: 4.2, yaw: -Math.PI / 2, reach: 2.7, model: new URL("../assets/neonboy-animaciones/jason-respirado.store.glb", import.meta.url).href },
+  { id: "freddy", name: "Bones", role: "Visitante de Halloween", x: -8.3, z: -5.8, yaw: Math.PI / 3, reach: 2.7, model: new URL("../assets/neonboy-animaciones/reemplazo-freddy-respirar.glb", import.meta.url).href },
+  { id: "jason", name: "Belfegor", role: "Visitante silencioso", x: 8.3, z: 4.2, yaw: -Math.PI / 2, reach: 2.7, model: new URL("../assets/neonboy-animaciones/reemplazo-jason-respirar.glb", import.meta.url).href },
   { id: "skeleton-holy", name: "Esqueleto de Holy Fire", role: "Guardián de los discos", x: -8.1, z: -10.4, yaw: Math.PI / 5, reach: 2.7, model: new URL("../assets/neonboy-animaciones/esuqeleto-bailando.store.glb", import.meta.url).href, album: "holy-fire" },
   { id: "skeleton-unholy", name: "Esqueleto de Unholy Fire", role: "Guardián de los discos", x: 8.1, z: -10.4, yaw: -Math.PI / 5, reach: 2.7, model: new URL("../assets/neonboy-animaciones/esuqeleto-bailando.store.glb", import.meta.url).href, album: "unholy-fire" }
 ];
@@ -163,7 +163,7 @@ export function getStoreDialogueNode(npc, nodeId, progress, context = {}) {
   if(context.storeInvaded&&npc==="rulo"&&nodeId==="invasion:rulo")return {id:nodeId,kicker:"RULO / INVASIÓN",lines:[{speaker:"NEONBOY",text:"Rulo, ¿viste lo que acaba de aparecer?"},{speaker:"RULO",text:"¡Sí! ¡Eso era más feo que la tapa de un disco de death metal!"},{speaker:"NEONBOY",text:"¡Era un demonio de verdad!"},{speaker:"RULO",text:"Bueno, entonces el arte estaba bastante logrado."}],options:[back,bye]};
   if(context.storeInvaded&&npc==="roxy"&&nodeId==="invasion:roxy")return {id:nodeId,kicker:"ROXY / INVASIÓN",lines:[{speaker:"NEONBOY",text:"Roxy, ¿estás bien?"},{speaker:"ROXY",text:"Sí, hasta que apareciste vos."},{speaker:"NEONBOY",text:"¡Te estoy preguntando por los demonios!"},{speaker:"ROXY",text:"Prefiero a los demonios. Por lo menos no me hablan tanto."},...(context.storeInvasionProgress?.ghostDefeated?[{speaker:"ROXY",text:"Bueno... admito que esa pelotita sirve para algo."},{speaker:"NEONBOY",text:"¡¿Viste?!"},{speaker:"ROXY",text:"No te agrandés."}]:[])],options:[back,bye]};
   if (npc === "jason") return null;
-  if (npc === "freddy" && (nodeId === "greeting" || nodeId === "root")) return { id: nodeId, speaker: npc, text: "Freddy te mira y suelta una carcajada escalofriante.", options: [bye] };
+  if (npc === "freddy" && (nodeId === "greeting" || nodeId === "root")) return { id: nodeId, speaker: npc, text: "Bones te mira y suelta una carcajada escalofriante.", options: [bye] };
   if (npc.startsWith("skeleton-") && (nodeId === "greeting" || nodeId === "root")) return { id: nodeId, speaker: npc, text: "Neonboy, ¿sos vos?", options: [bye] };
   if (context.recordStoreAltered && npc === "roxy" && nodeId === "altered:roxy") return {
     id: nodeId, kicker: "UNA TIENDA INQUIETA",

@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({headless:true, executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe', args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl']});
+const page = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:5177/',{waitUntil:'domcontentloaded'});
+await page.getByRole('button',{name:'INICIAR CARRERA'}).click();
+await page.keyboard.down('w'); await page.waitForTimeout(18000); await page.keyboard.up('w');
+const data={hud:await page.locator('.nk-stats').innerText(),item:await page.locator('.nk-item-info').innerText(),hint:await page.locator('.nk-crate-hint').allInnerTexts(),errors};
+await page.screenshot({path:'tmp/neonkart-floor-box.jpg',type:'jpeg',quality:60});
+console.log(JSON.stringify(data,null,2)); await browser.close();

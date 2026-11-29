@@ -20,3 +20,13 @@ dist-halloween/
 /apps/neonboy-halloween/android/**/build/
 /apps/neonboy-halloween/android/app/src/main/assets/public/
 /apps/neonboy-halloween/android/app/src/main/assets/capacitor.config.json
+
+# NeonKart Android
+/dist-neonkart/
+/dist-neonkart-android/
+/apps/neonkart/android/.gradle/
+/apps/neonkart/android/.idea/
+/apps/neonkart/android/local.properties
+/apps/neonkart/android/**/build/
+/apps/neonkart/android/app/src/main/assets/public/
+/apps/neonkart/android/app/src/main/assets/capacitor.config.json

@@ -1,0 +1,118 @@
+[
+  {
+    "name": "desktop",
+    "contact": {
+      "health": 3,
+      "speed": 31,
+      "startingSpeed": 31,
+      "playerMove": 0,
+      "phase": "knockback",
+      "lane": -2.6,
+      "stun": 0,
+      "birds": false,
+      "sounds": [
+        "bump"
+      ],
+      "separation": 3.6069188958084513
+    },
+    "flight": {
+      "firstWall": {
+        "frame": 18,
+        "lane": -6.25,
+        "stun": 1.4133450118426376,
+        "birds": true
+      },
+      "minSpeed": 31,
+      "firstBirdFrame": 18,
+      "minGap": 3.6534326125458936,
+      "maxGap": 14.768491153235965,
+      "health": 3,
+      "playerTravel": 28.416666666666615,
+      "phase": "recover",
+      "lane": -6.25,
+      "sounds": [
+        "bump",
+        "crash",
+        "birds"
+      ]
+    },
+    "incoming": {
+      "health": 2,
+      "red": 0.776111,
+      "stun": 0
+    },
+    "side": {
+      "start": {
+        "phase": "knockback",
+        "speed": 44,
+        "playerMove": 0,
+        "stun": 0,
+        "birds": false
+      },
+      "paused": true,
+      "frame": 27,
+      "lane": 6.25,
+      "birds": true,
+      "health": 3
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "contact": {
+      "health": 3,
+      "speed": 31,
+      "startingSpeed": 31,
+      "playerMove": 0,
+      "phase": "knockback",
+      "lane": -2.6,
+      "stun": 0,
+      "birds": false,
+      "sounds": [
+        "bump"
+      ],
+      "separation": 3.6069188958084513
+    },
+    "flight": {
+      "firstWall": {
+        "frame": 18,
+        "lane": -6.25,
+        "stun": 1.4133450118426376,
+        "birds": true
+      },
+      "minSpeed": 31,
+      "firstBirdFrame": 18,
+      "minGap": 3.6534326125458936,
+      "maxGap": 14.768491153235965,
+      "health": 3,
+      "playerTravel": 28.416666666666615,
+      "phase": "recover",
+      "lane": -6.25,
+      "sounds": [
+        "bump",
+        "crash",
+        "birds"
+      ]
+    },
+    "incoming": {
+      "health": 2,
+      "red": 0.776111,
+      "stun": 0
+    },
+    "side": {
+      "start": {
+        "phase": "knockback",
+        "speed": 44,
+        "playerMove": 0,
+        "stun": 0,
+        "birds": false
+      },
+      "paused": true,
+      "frame": 27,
+      "lane": 6.25,
+      "birds": true,
+      "health": 3
+    },
+    "errors": []
+  }
+]

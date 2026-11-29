@@ -22,6 +22,9 @@ const ROUTE_GROUPS = [
     { id: "chapter15-studio", label: "CAPÍTULO 15 · EL ESTUDIO ALTERADO" },
     { id: "chapter15-store", label: "CAPÍTULO 15 · LA DISQUERÍA ALTERADA" },
   ] },
+  { title: "ÚLTIMA FRECUENCIA", destinations: [
+    { id: "chapter16-heart", label: "CAPÍTULO 16 · LA ÚLTIMA FRECUENCIA" },
+  ] },
 ];
 
 export default function NeonUniverseMap({ onClose, onEnter, unlockedScenarios = [] }) {
@@ -77,7 +80,7 @@ export default function NeonUniverseMap({ onClose, onEnter, unlockedScenarios = 
                   className={"universe-map-route-link is-" + status + (selectedId === route.id ? " is-selected" : "")}
                   aria-pressed={selectedId === route.id} onClick={() => setSelectedId(route.id)}>
                   <span>{route.label}</span>
-                  {status === "available" ? <ArrowRight size={13} aria-hidden="true" /> : <LockKeyhole size={12} aria-hidden="true" />}
+                  {status === "available" || status === "identified" ? <ArrowRight size={13} aria-hidden="true" /> : <LockKeyhole size={12} aria-hidden="true" />}
                 </button>;
               })}</div>
             </div>)}

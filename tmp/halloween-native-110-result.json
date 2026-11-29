@@ -1,0 +1,43 @@
+{
+  "viewport": [
+    867,
+    388
+  ],
+  "objective": {
+    "x": 12,
+    "y": 67,
+    "width": 280,
+    "height": 101.86309814453125,
+    "bottom": 168.86309814453125,
+    "right": 292,
+    "text": "SIGUIENTE PASOAtendé el teléfonoEstá en el mostrador, junto a la entrada. Acercate y tocá Atender teléfono."
+  },
+  "prompt": {
+    "x": 188.52381896972656,
+    "y": 332.19049072265625,
+    "width": 320,
+    "height": 46,
+    "bottom": 378.19049072265625,
+    "right": 508.52381896972656,
+    "text": "EHablarTito \"El Surco\""
+  },
+  "joystick": {
+    "x": 12,
+    "y": 267.19049072265625,
+    "width": 112,
+    "height": 112,
+    "bottom": 379.19049072265625,
+    "right": 124,
+    "text": ""
+  },
+  "actions": {
+    "x": 573.047607421875,
+    "y": 331.19049072265625,
+    "width": 282,
+    "height": 48,
+    "bottom": 379.19049072265625,
+    "right": 855.047607421875,
+    "text": "CORRERORBERVE"
+  },
+  "promptCount": 1
+}

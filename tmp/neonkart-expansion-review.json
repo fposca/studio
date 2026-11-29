@@ -1,0 +1,73 @@
+{
+  "runtime": {
+    "length": 708.8520697294946,
+    "models": 4,
+    "audioContext": "running",
+    "engineIdle": 48,
+    "speed": 23.99999999999998,
+    "muted": true,
+    "paused": "pause",
+    "events": [
+      "jump",
+      "land",
+      "crash"
+    ],
+    "health": 2,
+    "drawCalls": 557
+  },
+  "lap": {
+    "lap": 1,
+    "stage": 0
+  },
+  "audio": {
+    "idle": {
+      "rms": 0.05902816688649051,
+      "peak": 0.08920293301343918,
+      "crossings": 75,
+      "remainingVoices": 0
+    },
+    "acceleration": {
+      "rms": 0.09387947288597581,
+      "peak": 0.2132604867219925,
+      "crossings": 183,
+      "remainingVoices": 0
+    },
+    "braking": {
+      "rms": 0.05935636253174389,
+      "peak": 0.12611785531044006,
+      "crossings": 145,
+      "remainingVoices": 0
+    },
+    "crash": {
+      "rms": 0.02904731891096301,
+      "peak": 0.16744089126586914,
+      "crossings": 126,
+      "remainingVoices": 0
+    },
+    "jump": {
+      "rms": 0.003062656643289444,
+      "peak": 0.02648904360830784,
+      "crossings": 835,
+      "remainingVoices": 0
+    },
+    "land": {
+      "rms": 0.008219867918901754,
+      "peak": 0.047468528151512146,
+      "crossings": 31,
+      "remainingVoices": 0
+    },
+    "mute": {
+      "rms": 0,
+      "peak": 0,
+      "crossings": 0,
+      "remainingVoices": 0
+    },
+    "pause": {
+      "rms": 0,
+      "peak": 0,
+      "crossings": 0,
+      "remainingVoices": 0
+    }
+  },
+  "errors": []
+}

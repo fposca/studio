@@ -1,3 +1,4 @@
+import { CHAPTER15_FINAL_DIALOGUES } from "./chapter15FinalDialogues.js";
 const line = (speaker, text, id) => ({ speaker, text, audioId: `ch15-${id}`, audioUrl: null });
 
 export const CHAPTER15_DIALOGUES = {
@@ -44,6 +45,7 @@ export const CHAPTER15_DIALOGUES = {
     line("NEONBOY", "¿Y sabés de dónde salió?", "rulo-03"),
     line("RULO", "Si lo supiera ya le habría puesto nombre a una banda. No estaba en el catálogo, eso seguro.", "rulo-04"),
   ],
+  ...CHAPTER15_FINAL_DIALOGUES,
   compare: [
     line("DESCONECTADA", "En 2049 la Red controla millones de dispositivos. Pero acá todavía necesita una señal física.", "compare-01"),
     line("NEONBOY", "Una cinta, un disco... O una grabación.", "compare-02"),

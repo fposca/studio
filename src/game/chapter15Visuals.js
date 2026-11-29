@@ -252,6 +252,9 @@ export function createChapter15Visuals(scene, mode, base, initialTier = "high") 
     }
   });
   lights.sort((a, b) => a.priority - b.priority);
+  const violetDust = new THREE.Color(0xbca0e3);
+  const lightBaseColors = new Map(lights.map(({object}) => [object, object.color.clone()]));
+  let finaleTension = 0;
 
   // One particle draw call; slow group motion avoids updating dozens of positions.
   const dustTexture = canvasSurface(32, 32);
@@ -487,6 +490,7 @@ export function createChapter15Visuals(scene, mode, base, initialTier = "high") 
       if (disposed) return;
       state = timeline.update(dt, progress, paused, reducedMotion);
       const t = reducedMotion ? 0 : state.time;
+      finaleTension += ((progress?.revelationStarted ? 1 : 0) - finaleTension) * Math.min(1, dt * .38);
       codeVision?.update(paused ? 0 : dt, state.vision, player, reducedMotion);
       frequency.visible = state.vision;
       storeEchoes?.update(t, state.vision, reducedMotion);
@@ -495,38 +499,46 @@ export function createChapter15Visuals(scene, mode, base, initialTier = "high") 
       anomalyLamps.forEach(material => { material.opacity = state.vision ? .90 : .50 + Math.sin(t * 1.25) * .16; });
       dust.position.y = Math.sin(t * .12) * .08;
       dust.rotation.y = Math.sin(t * .045) * .008;
-      for (const { object, intensity, anomaly } of lights) {
+      if (!isStudio) {
+        dust.material.color.set(0xeed2ad).lerp(violetDust, finaleTension * .42);
+        dust.material.opacity = .46 + finaleTension * .18;
+      }
+      for (const [lightIndex, { object, intensity, anomaly }] of lights.entries()) {
         if (!object.visible) continue;
         object.intensity = intensity * (1 + (anomaly ? (state.vision ? .35 : Math.sin(t * 1.25) * .18) + state.interference * .18 : 0));
+        if (!isStudio) {
+          object.color.copy(lightBaseColors.get(object)).lerp(violet, finaleTension * (lightIndex % 3 === 0 ? .78 : .25));
+          object.intensity *= 1 - finaleTension * (lightIndex % 3 === 0 ? .15 : .38);
+        }
       }
       if (!isStudio) {
         for (const fixture of base.ceilingFixtures) {
           fixture.material.color.copy(fixture.color).multiplyScalar(1 - state.interference * .16);
         }
         // These materials are clones. The original store's amber tubes stay unchanged.
-        const response = state.vision ? .48 : progress?.compared ? .15 + Math.sin(t * .8) * .06 : state.interference * .28;
+        const response = Math.max(state.vision ? .48 : progress?.compared ? .15 + Math.sin(t * .8) * .06 : state.interference * .28, finaleTension * .68);
         warmMaterials.forEach((material, i) => {
           material.emissive.copy(warmSources[i].color).lerp(violet, response);
           material.emissiveIntensity = warmSources[i].intensity * (1 + Math.sin(t * .85) * .035 - state.interference * .2);
         });
         base.glow.color.copy(amber).lerp(violet, response);
-        jukeboxEffect.visible = !playingVideo && (state.vision || state.interference > 0 || Boolean(progress?.compared));
+        jukeboxEffect.visible = !playingVideo && (state.vision || state.interference > 0 || Boolean(progress?.compared) || finaleTension > .01);
         jukeboxEffect.material.uniforms.time.value = t;
-        jukeboxEffect.material.uniforms.strength.value = state.vision ? .85 : response;
+        jukeboxEffect.material.uniforms.strength.value = Math.max(state.vision ? .85 : response, finaleTension * .85);
         for (const shine of frequency.userData.recordReflections || []) {
-          shine.visible = state.vision;
+          shine.visible = state.vision || finaleTension > .2;
           shine.material.uniforms.time.value = t;
-          shine.material.uniforms.strength.value = state.vision ? .9 : 0;
+          shine.material.uniforms.strength.value = state.vision ? .9 : finaleTension * .24;
         }
         snapshot.jukebox = playingVideo ? "playback" : state.vision || progress?.compared ? "resonance" : "warm";
       }
-      if (!paused && !reducedMotion) {
-        const step = dt * (state.reverse ? 2.1 : -.105);
+      if ((!paused || progress?.revelationStarted) && !reducedMotion) {
+        const step = dt * (state.reverse || !isStudio && finaleTension > .15 ? 2.1 : -.105);
         secondHand.rotation.z += step;
         minuteHand.rotation.z += step / 60;
         hourHand.rotation.z += step / 720;
       }
-      clockAura.material.opacity = state.reverse ? .25 * Math.sin((state.time % 83 - 34) * Math.PI / 3) ** 2 : state.vision ? .11 : 0;
+      clockAura.material.opacity = !isStudio && finaleTension > .01 ? finaleTension * .22 : state.reverse ? .25 * Math.sin((state.time % 83 - 34) * Math.PI / 3) ** 2 : state.vision ? .11 : 0;
       if (isStudio) {
         channel.visible = state.vision || state.stable;
         hiddenMaterial.opacity = state.stable ? .85 : .65 + Math.sin(t * 1.1) * .08;
@@ -548,7 +560,9 @@ export function createChapter15Visuals(scene, mode, base, initialTier = "high") 
         snapshot.console = state.stable ? "stable" : state.vision ? "hidden-channel" : "analog";
       }
       Object.assign(snapshot, { vision: state.vision, reverse: state.reverse, apparition: Boolean(apparition?.visible),
-        interference: state.interference > 0, surge: state.surge > 0 });
+        interference: state.interference > 0, surge: state.surge > 0,
+        finaleTension: Number(finaleTension.toFixed(2)), portal: Boolean(progress?.portalOpen),
+        ruloEscaped: Boolean(progress?.ruloEscaped) });
     },
     dispose() {
       if (disposed) return;

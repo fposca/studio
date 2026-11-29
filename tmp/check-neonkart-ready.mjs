@@ -1,0 +1,11 @@
+﻿import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const errors=[]; page.on('pageerror', e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:5177/', { waitUntil: 'domcontentloaded' });
+await page.getByRole('button', { name: /iniciar carrera/i }).waitFor({ timeout: 60000 });
+const button=page.getByRole('button', { name: /iniciar carrera/i });
+console.log(JSON.stringify({ ready: await button.isEnabled(), status: await page.locator('.nk-load').innerText(), errors }));
+await button.click(); await page.waitForTimeout(500);
+console.log(JSON.stringify({ racing: await page.locator('.nk-stats').count(), errors }));
+await browser.close();

@@ -1,0 +1,85 @@
+{
+  "result": [
+    {
+      "loaded": {
+        "circuit": "city",
+        "kartModels": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "elderClips": {
+          "idle": true,
+          "walk": true,
+          "fall": true
+        },
+        "actorMeshes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ready": true
+      },
+      "raced": {
+        "speed": 0,
+        "time": 0,
+        "triangles": 1789110,
+        "calls": 758
+      }
+    },
+    {
+      "loaded": {
+        "circuit": "infernal",
+        "kartModels": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "elderClips": {
+          "idle": true,
+          "walk": true,
+          "fall": true
+        },
+        "actorMeshes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ready": true
+      },
+      "raced": {
+        "speed": 0,
+        "time": 0,
+        "triangles": 512554,
+        "calls": 230
+      }
+    }
+  ],
+  "errors": []
+}

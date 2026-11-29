@@ -1,0 +1,72 @@
+{
+  "title": "Disquería",
+  "viewport": [
+    867,
+    388
+  ],
+  "header": {
+    "x": 0,
+    "y": 0,
+    "width": 867.047607421875,
+    "height": 58.761905670166016,
+    "bottom": 58.761905670166016,
+    "right": 867.047607421875
+  },
+  "objective": {
+    "x": 12,
+    "y": 67,
+    "width": 280,
+    "height": 115.26190948486328,
+    "bottom": 182.26190948486328,
+    "right": 292
+  },
+  "status": {
+    "x": 704.0059814453125,
+    "y": 66,
+    "width": 151.0416717529297,
+    "height": 32,
+    "bottom": 98,
+    "right": 855.0476531982422
+  },
+  "controls": {
+    "x": 12,
+    "y": 267.19049072265625,
+    "width": 843.047607421875,
+    "height": 112,
+    "bottom": 379.19049072265625,
+    "right": 855.047607421875
+  },
+  "scroll": 0,
+  "buttons": [
+    {
+      "text": "GUÍA",
+      "width": 64,
+      "height": 44
+    },
+    {
+      "text": "DISCOS",
+      "width": 76,
+      "height": 44
+    },
+    {
+      "text": "PERSONAJES",
+      "width": 102,
+      "height": 44
+    },
+    {
+      "text": "PARTIDA",
+      "width": 81,
+      "height": 44
+    },
+    {
+      "text": "VISIÓN C ",
+      "width": 82,
+      "height": 44
+    },
+    {
+      "text": "",
+      "width": 44,
+      "height": 44
+    }
+  ]
+}

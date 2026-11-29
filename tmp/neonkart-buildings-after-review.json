@@ -1,0 +1,82 @@
+[
+  {
+    "name": "desktop",
+    "views": [
+      {
+        "draws": 424,
+        "triangles": 1949741,
+        "textures": 114
+      },
+      {
+        "draws": 458,
+        "triangles": 2163507,
+        "textures": 116
+      },
+      {
+        "draws": 568,
+        "triangles": 2510342,
+        "textures": 129
+      }
+    ],
+    "architecture": {
+      "instances": 47839,
+      "draws": 11,
+      "materials": [
+        "Locales / vidrieras iluminadas",
+        "Molduras / piedra tallada",
+        "Barandas / acero grafito",
+        "Marcos / aluminio satinado",
+        "Balcones / vidrio ahumado",
+        "Luz / marquesinas ambar",
+        "Luz / perfiles cian",
+        "Ventanas / sombra del vano",
+        "Interior / departamentos calidos",
+        "Interior / ventanas apagadas",
+        "Interior / oficinas nocturnas"
+      ],
+      "buildings": 40,
+      "colliders": 53
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "views": [
+      {
+        "draws": 461,
+        "triangles": 2157269,
+        "textures": 114
+      },
+      {
+        "draws": 503,
+        "triangles": 2373559,
+        "textures": 116
+      },
+      {
+        "draws": 574,
+        "triangles": 2510404,
+        "textures": 129
+      }
+    ],
+    "architecture": {
+      "instances": 47839,
+      "draws": 11,
+      "materials": [
+        "Locales / vidrieras iluminadas",
+        "Molduras / piedra tallada",
+        "Barandas / acero grafito",
+        "Marcos / aluminio satinado",
+        "Balcones / vidrio ahumado",
+        "Luz / marquesinas ambar",
+        "Luz / perfiles cian",
+        "Ventanas / sombra del vano",
+        "Interior / departamentos calidos",
+        "Interior / ventanas apagadas",
+        "Interior / oficinas nocturnas"
+      ],
+      "buildings": 40,
+      "colliders": 53
+    },
+    "errors": []
+  }
+]

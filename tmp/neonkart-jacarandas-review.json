@@ -1,0 +1,42 @@
+{
+  "count": 20,
+  "meshes": [
+    {
+      "name": "Jacaranda / corteza fisurada",
+      "count": 860
+    },
+    {
+      "name": "Jacaranda / racimos violetas",
+      "count": 4800
+    },
+    {
+      "name": "Jacaranda / tierra",
+      "count": 20
+    },
+    {
+      "name": "Jacaranda / borde de alcorque",
+      "count": 80
+    },
+    {
+      "name": "Jacaranda / reja de arbolado",
+      "count": 360
+    },
+    {
+      "name": "Jacaranda / flores caidas",
+      "count": 320
+    }
+  ],
+  "minDistance": 13.60000517020345,
+  "solids": 20,
+  "render": {
+    "withTrees": {
+      "calls": 413,
+      "triangles": 2855702
+    },
+    "without": {
+      "calls": 406,
+      "triangles": 2714742
+    }
+  },
+  "errors": []
+}

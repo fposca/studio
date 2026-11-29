@@ -1,4 +1,4 @@
-﻿import * as THREE from "three";
+import * as THREE from "three";
 import { disposeObjects } from "./disposeGameObjects.js";
 import { citySurface, cityGlowTexture, citySignTexture, batchCityDetails } from "./buenosAiresArt.js";
 import { createCityWindowTexture } from "./buenosAiresWindows.js";
@@ -18,7 +18,9 @@ import {
   BUENOS_AIRES_PEDESTRIAN_ROUTES, OBELISK, OBELISK_FIELD, OBELISK_APPROACH, canStandInBuenosAires,
 } from "./buenosAiresLayout.js";
 
-export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {}) {
+export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high", staticOnly = false, openAvenueEnds = false, avenueWidth = 61 } = {}) {
+  const avenueExtra = Math.max(0, avenueWidth - 61) / 2;
+  const sidewalkWidth = 8 - avenueExtra, sidewalkCentre = 34.6 + avenueExtra / 2;
   const root = new THREE.Group(); root.name = "Buenos Aires 2049 / 9 de Julio nocturna"; scene.add(root);
   scene.background = new THREE.Color(0x040b19);
   scene.fog = new THREE.Fog(0x101e31, 80, 205);
@@ -119,24 +121,25 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
 
   // The broad avenue is a single PBR road surface. Raised walks stop at crossings.
   ground(156, 158, 0, 0, -.055, mats.sidewalk);
-  const road = ground(61, 158, 0, 0, -.025, mats.asphalt); road.name = "9 de Julio / calzadas y asfalto PBR";
+  for (const name of ["map", "bumpMap", "roughnessMap"]) mats.asphalt[name].repeat.x *= avenueWidth / 61;
+  const road = ground(avenueWidth, 158, 0, 0, -.025, mats.asphalt); road.name = "9 de Julio / calzadas y asfalto PBR";
   const corrientesMat = mats.asphalt.clone();
   for (const name of ["map", "bumpMap", "roughnessMap"]) { corrientesMat[name] = mats.asphalt[name].clone(); corrientesMat[name].repeat.set(26, 2.34); }
   ground(156, 14, 0, -34, -.018, corrientesMat);
   for (const side of [-1, 1]) {
     for (const [z, depth] of [[-60, 38], [26, 106]]) {
       // The top uses the same world-scale tiled ground, so slab sizes stay consistent.
-      addBox(8, .14, depth, side * 34.6, -.05, z, mats.curb);
+      addBox(sidewalkWidth, .14, depth, side * sidewalkCentre, -.05, z, mats.curb);
       const paving = mats.sidewalk.clone();
       for (const name of ["map", "bumpMap", "roughnessMap"]) {
-        paving[name] = mats.sidewalk[name].clone(); paving[name].repeat.set(8 / 6, depth / 6);
+        paving[name] = mats.sidewalk[name].clone(); paving[name].repeat.set(sidewalkWidth / 6, depth / 6);
       }
-      ground(8, depth, side * 34.6, z, .023, paving);
-      addBox(.2, .2, depth, side * 30.55, -.01, z, mats.curb);
+      ground(sidewalkWidth, depth, side * sidewalkCentre, z, .023, paving);
+      addBox(.2, .2, depth, side * (30.55 + avenueExtra), -.01, z, mats.curb);
     }
     for (const [z, depth] of [[-60, 35], [25, 102]]) {
-      ground(.13, depth, side * 14.3, z, -.011, mats.line);
-      ground(.16, depth, side * 28.1, z, -.01, mats.yellow);
+      ground(.13, depth, side * (14.3 - avenueExtra), z, -.011, mats.line);
+      ground(.16, depth, side * (28.1 + avenueExtra), z, -.01, mats.yellow);
     }
     for (let z = -70; z < 72; z += 9) {
       if (z > -43 && z < -24) continue;
@@ -146,7 +149,7 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
       }
     }
   }
-  for (const z of [21, -25]) for (let x = -29; x < 30; x += 2.7)
+  for (const z of [21, -25]) for (let x = -29 - avenueExtra; x < 30 + avenueExtra; x += 2.7)
     ground(1.25, 4.2, x, z, -.004, mats.line);
   for (const x of [-40, 40]) for (let z = -40; z < -27; z += 2)
     ground(4.5, 1, x, z, -.003, mats.line);
@@ -159,7 +162,7 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
     if (z === 43 && Math.abs(x) < 15) continue;
     const arrow = part(arrowGeo, mats.line, x, -.004, z, 1, 1.5, 1, false); arrow.rotation.set(-Math.PI / 2, 0, x > 0 ? Math.PI : 0);
   }
-  for (const x of [-29.7, 29.7]) for (const z of [-48, -12, 18, 48]) {
+  for (const x of [-29.7 - avenueExtra, 29.7 + avenueExtra]) for (const z of [-48, -12, 18, 48]) {
     ground(.7, 1.4, x, z, -.002, mats.dark);
     for (let i = 0; i < 7; i++) ground(.64, .035, x, z - .58 + i * .19, 0, mats.trim);
   }
@@ -212,9 +215,9 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
       [size, y, OBELISK.z + size], [-size, y, OBELISK.z + size], [-size, y, OBELISK.z - size]]),
       { radius: .055, style: "monument", halo: true, segments: 40 });
   }
-  const forceField = addObeliskForceField(root, { lighting, glowMap });
-  colliders.push(forceField.surface);
-  addBuenosAiresGarden(root, { colliders, glowMap, lighting });
+  const forceField = staticOnly ? null : addObeliskForceField(root, { lighting, glowMap });
+  if (forceField) colliders.push(forceField.surface);
+  if (!staticOnly) addBuenosAiresGarden(root, { colliders, glowMap, lighting });
 
   // Varied cornices, shopfronts, window reveals, balconies and roof equipment.
   const facadeSurface = citySurface("facade", 2, 4);
@@ -301,14 +304,14 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
     ground(12, 18, x < 0 ? x + 5 : x - 5, 23, .005, coolPool);
   }
 
-  const codeVision = createStoreInvasionVision(scene);
-  const flyingVehicles = addBuenosAiresVehicles(root, { glowMap, colliders, lighting, onEvent, tier, codeVision });
-  const groundVehicles = createBuenosAiresGroundVehicles(root, { tier, glowMap, codeVision });
+  const codeVision = staticOnly ? null : createStoreInvasionVision(scene);
+  const flyingVehicles = staticOnly ? null : addBuenosAiresVehicles(root, { glowMap, colliders, lighting, onEvent, tier, codeVision });
+  const groundVehicles = staticOnly ? null : createBuenosAiresGroundVehicles(root, { tier, glowMap, codeVision });
 
   // Warm bent-arm luminaires; light pools are soft textures, never opaque rectangles.
   const lampCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(.2, .4, 0), new THREE.Vector3(1.25, .65, 0), new THREE.Vector3(2.2, .4, 0)]);
   const armGeo = new THREE.TubeGeometry(lampCurve, 12, .06, 6, false);
-  for (const x of [-32.4, 32.4]) for (const z of [-66, -46, -16, 8, 34, 62]) {
+  for (const x of [-32.4 - avenueExtra, 32.4 + avenueExtra]) for (const z of [-66, -46, -16, 8, 34, 62]) {
     part(cylinder, mats.dark, x, 3.8, z, .09, 7.6, .09);
     part(cylinder, mats.dark, x, .32, z, .2, .64, .2);
     const arm = part(armGeo, mats.dark, x, 7.45, z); if (x > 0) arm.rotation.y = Math.PI;
@@ -318,7 +321,7 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
     const halo = new THREE.Sprite(lampHalo); halo.position.set(lx, 7.73, z); halo.scale.set(1.7, 1.7, 1); root.add(halo); optionalDetails.push(halo);
     ground(13, 17, lx, z, .036, warmPool); lamps.push({ x: lx, y: 7.4, z });
   }
-  for (const x of [-31, 31]) for (const z of [-28, 23]) {
+  for (const x of [-31 - avenueExtra, 31 + avenueExtra]) for (const z of [-28, 23]) {
     addBox(.13, 4.8, .13, x, 2.4, z, mats.dark);
     addBox(.54, 1.4, .38, x, 4.4, z, mats.dark);
     for (let i = 0; i < 3; i++) {
@@ -326,19 +329,19 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
       bulb.rotation.x = Math.PI / 2; bulb.userData.cityKeep = true; trafficLights.push({ bulb, index: i });
     }
   }
-  sign("9 DE JULIO", -30.9, 3.8, 31, 3.8, "south");
-  sign("CORRIENTES", 30.9, 3.8, -28, 4, "south", "#e6cc9b");
+  sign("9 DE JULIO", -30.9 - avenueExtra, 3.8, 31, 3.8, "south");
+  sign("CORRIENTES", 30.9 + avenueExtra, 3.8, -28, 4, "south", "#e6cc9b");
   // Construction closures communicate the playable limits.
-  for (const z of [-76, 76]) for (let x = -28; x <= 28; x += 5.5) {
+  if (!openAvenueEnds) for (const z of [-76, 76]) for (let x = -28; x <= 28; x += 5.5) {
     addBox(4.5, .75, .65, x, .375, z, mats.curb);
     addBox(4.4, .1, .68, x, .69, z, mats.yellow);
     for (const dx of [-1.6, 0, 1.6]) addBox(.6, .11, .7, x + dx, .69, z, mats.dark);
   }
   for (const x of [-76, 76]) for (let z = -66; z <= 66; z += 6) addBox(.6, 1.1, 4.4, x, .55, z, mats.curb);
-  sign("OBRAS / DESVÍO", 0, 2.2, 75.8, 5.2, "north", "#e8c77c");
+  if (!openAvenueEnds) sign("OBRAS / DESVÍO", 0, 2.2, 75.8, 5.2, "north", "#e8c77c");
   // A distant city silhouette fills the horizon without adding accessible blocks.
   for (let i = 0; i < 22; i++) {
-    const x = (i - 10.5) * 9, h = 16 + (i * 17 % 31), z = -113 - (i % 4) * 9;
+    const x = (i - 10.5) * 9, h = 16 + (i * 17 % 31), z = -113 - (i % 4) * 9 - (openAvenueEnds ? 104 : 0);
     addBox(6.2, h, 8, x, h / 2, z, mats.dark, false);
     for (let y = 5; y < h; y += 3.2) for (let col = -2; col <= 2; col += 1.35)
       addBox(.68, 1.15, .04, x + col, y, z + 4.025, (i + Math.floor(y) + Math.floor(col)) % 3 ? mats.windowCool : mats.windowWarm, false);
@@ -355,6 +358,29 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high" } = {
   const streetLights = Array.from({ length: 2 }, () => { const light = new THREE.PointLight(0xffcc96, 65, 27, 2); root.add(light); return light; });
   const normalMoonColor = new THREE.Color(0xa6c9f3), anomalyMoonColor = new THREE.Color(0xc7a2f3);
   const normalStreetColor = new THREE.Color(0xffcc96), anomalyStreetColor = new THREE.Color(0xdab2fb);
+  if (staticOnly) {
+    lighting.finalize(root);
+    batchCityDetails(root, colliders);
+    return {
+      root, colliders,
+      update(dt, player = { x: 0, z: 0 }) {
+        lighting.update(dt, false);
+        const px = Math.round(player.x * 8) / 8, pz = Math.round(player.z * 8) / 8;
+        moon.position.set(px - 15, 28, pz + 18);
+        moon.target.position.set(px, 0, pz - 2);
+        const closest = lamps.map(lamp => ({ lamp, distance: (lamp.x - px) ** 2 + (lamp.z - pz) ** 2 }))
+          .sort((a, b) => a.distance - b.distance);
+        streetLights.forEach((light, index) => {
+          const lamp = closest[index]?.lamp;
+          if (lamp) light.position.set(lamp.x, lamp.y, lamp.z);
+        });
+      },
+      dispose() {
+        moon.shadow.map?.dispose();
+        root.removeFromParent(); disposeObjects([root]); lampHalo.dispose(); glowMap.dispose();
+      },
+    };
+  }
   const interactions = [
     { id: "ba-obelisk", label: "Obelisco de Buenos Aires", ...OBELISK_APPROACH, reach: 3.8 },
     { id: "ba-corrientes", label: "Avenida Corrientes", x: 0, z: -34, reach: 7 },

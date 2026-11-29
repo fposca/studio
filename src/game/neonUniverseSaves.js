@@ -30,14 +30,16 @@ import { THRONE_LAYOUT, safeThroneSpawn } from "./throneLayout.js";
 import { BUENOS_AIRES_LAYOUT, safeBuenosAiresSpawn } from "./buenosAiresLayout.js";
 import { BUENOS_AIRES_INITIAL, normalizeBuenosAiresProgress } from "./buenosAiresQuest.js";
 import { CHAPTER15_INITIAL, normalizeChapter15Progress } from "./chapter15Quest.js";
+import { CHAPTER16_INITIAL, normalizeChapter16Progress } from "./chapter16Quest.js";
+import { CHAPTER16_LAYOUT } from "./chapter16Layout.js";
 
 export const UNIVERSE_SAVES_KEY = "neonboy.universe.saves.v1";
 export const UNIVERSE_SAVE_SLOTS = ["autosave", "slot-1", "slot-2", "slot-3"];
-const SCENES = ["store", "studio", "club", "arcade", "rooftop", "lost-ship", "parthenon", "matrix", "underworld", "cathedral", "abyss-throne", "buenos-aires-2049", "chapter15-studio", "chapter15-store"];
-const LAYOUTS = { store: STORE_LAYOUT, studio: STUDIO_LAYOUT, club: ROCK_CLUB_LAYOUT, arcade: ARCADE_LAYOUT, rooftop: ROOFTOP_LAYOUT, "lost-ship": LOST_SHIP_LAYOUT, parthenon: PARTHENON_LAYOUT, matrix: MATRIX_LAYOUT, underworld: UNDERWORLD_LAYOUT, cathedral: CATHEDRAL_LAYOUT, "abyss-throne": THRONE_LAYOUT, "buenos-aires-2049": BUENOS_AIRES_LAYOUT, "chapter15-studio": STUDIO_LAYOUT, "chapter15-store": STORE_LAYOUT };
+const SCENES = ["store", "studio", "club", "arcade", "rooftop", "lost-ship", "parthenon", "matrix", "underworld", "cathedral", "abyss-throne", "buenos-aires-2049", "chapter15-studio", "chapter15-store", "chapter16-heart", "epilogue-store"];
+const LAYOUTS = { store: STORE_LAYOUT, studio: STUDIO_LAYOUT, club: ROCK_CLUB_LAYOUT, arcade: ARCADE_LAYOUT, rooftop: ROOFTOP_LAYOUT, "lost-ship": LOST_SHIP_LAYOUT, parthenon: PARTHENON_LAYOUT, matrix: MATRIX_LAYOUT, underworld: UNDERWORLD_LAYOUT, cathedral: CATHEDRAL_LAYOUT, "abyss-throne": THRONE_LAYOUT, "buenos-aires-2049": BUENOS_AIRES_LAYOUT, "chapter15-studio": STUDIO_LAYOUT, "chapter15-store": STORE_LAYOUT, "chapter16-heart": CHAPTER16_LAYOUT, "epilogue-store": STORE_LAYOUT };
 const ALBUM_IDS = new Set(DISCOGRAPHY_ALBUMS.map((album) => album.id));
 const GROUPS = new Set(["instrumental", "band"]);
-const UNLOCKS = new Set(["recording-studio", "rock-club", "arcade-1999", "neonboy-rooftop", "lost-ship", "parthenon", "matrix", "underworld", "cathedral", "abyss-throne", "buenos-aires-2049", "chapter15-studio", "chapter15-store"]);
+const UNLOCKS = new Set(["recording-studio", "rock-club", "arcade-1999", "neonboy-rooftop", "lost-ship", "parthenon", "matrix", "underworld", "cathedral", "abyss-throne", "buenos-aires-2049", "chapter15-studio", "chapter15-store", "chapter16-preview", "chapter16-heart", "epilogue-store"]);
 
 export function createNewUniverseGame() {
   return {
@@ -51,8 +53,8 @@ export function createNewUniverseGame() {
     arcadeProgress: { ...INITIAL_ARCADE_PROGRESS, met: [] },
     rooftopProgress: { ...INITIAL_ROOFTOP_PROGRESS, switches: [] },
     lostShipProgress: { ...INITIAL_LOST_SHIP_PROGRESS },
-    parthenonProgress: { ...PARTHENON_INITIAL }, matrixProgress: { ...MATRIX_INITIAL }, storeInvasionProgress: { ...STORE_INVASION_INITIAL }, chapter10Progress: { ...CHAPTER10_INITIAL, channelInput: [] }, underworldProgress: { ...UNDERWORLD_INITIAL, enemies: [5, 5], flames: [], memorySymbols: [], ringSequence: [], ambushHealth: [3, 3], witnessRunes: [] }, cathedralProgress: { ...CATHEDRAL_INITIAL, seals: [], memories: [] }, throneProgress: { ...THRONE_INITIAL, vows: [], coreInspected: [], conductors: [], shieldNodes: [] }, cityProgress: { ...BUENOS_AIRES_INITIAL }, chapter15Progress: { ...CHAPTER15_INITIAL, mixSequence: [], evidence: [], talked: [] }, combatHearts: 3,
-    mapUnlocks: [], positions: { store: null, studio: null, club: null, arcade: null, rooftop: null, "lost-ship": null, parthenon: null, matrix: null, underworld: null, cathedral: null, "abyss-throne": null, "buenos-aires-2049": null, "chapter15-studio": null, "chapter15-store": null },
+    parthenonProgress: { ...PARTHENON_INITIAL }, matrixProgress: { ...MATRIX_INITIAL }, storeInvasionProgress: { ...STORE_INVASION_INITIAL }, chapter10Progress: { ...CHAPTER10_INITIAL, channelInput: [] }, underworldProgress: { ...UNDERWORLD_INITIAL, enemies: [5, 5], flames: [], memorySymbols: [], ringSequence: [], ambushHealth: [3, 3], witnessRunes: [] }, cathedralProgress: { ...CATHEDRAL_INITIAL, seals: [], memories: [] }, throneProgress: { ...THRONE_INITIAL, vows: [], coreInspected: [], conductors: [], shieldNodes: [] }, cityProgress: { ...BUENOS_AIRES_INITIAL }, chapter15Progress: { ...CHAPTER15_INITIAL, mixSequence: [], evidence: [], talked: [] }, chapter16Progress: { ...CHAPTER16_INITIAL, patternInput: [], finalInput: [] }, combatHearts: 3,
+    mapUnlocks: [], positions: { store: null, studio: null, club: null, arcade: null, rooftop: null, "lost-ship": null, parthenon: null, matrix: null, underworld: null, cathedral: null, "abyss-throne": null, "buenos-aires-2049": null, "chapter15-studio": null, "chapter15-store": null, "chapter16-heart": null, "epilogue-store": null },
   };
 }
 
@@ -95,6 +97,7 @@ export function normalizeUniverseGame(data) {
   const throneProgress = normalizeThroneProgress(data.throneProgress, cathedralProgress.completed);
   const cityProgress = normalizeBuenosAiresProgress(data.cityProgress, throneProgress.completed);
   const chapter15Progress = normalizeChapter15Progress(data.chapter15Progress, cityProgress.completed);
+  const chapter16Progress = normalizeChapter16Progress(data.chapter16Progress, chapter15Progress.completed);
   const narrativeUnlocks = [
     ...(phase.phase === "new" ? [] : ["recording-studio"]),
     ...(clubQuest.credentialGranted ? ["rock-club"] : []),
@@ -109,9 +112,11 @@ export function normalizeUniverseGame(data) {
     ...(throneProgress.completed ? ["buenos-aires-2049"] : []),
     ...(cityProgress.completed ? ["chapter15-studio"] : []),
     ...(chapter15Progress.tapeTaken ? ["chapter15-store"] : []),
+    ...(chapter15Progress.chapter16Unlocked ? ["chapter16-heart"] : []),
+    ...(chapter16Progress.completed ? ["epilogue-store"] : []),
   ];
   return {
-    scene: data.scene.startsWith("chapter15-") && !cityProgress.completed ? "buenos-aires-2049" : data.scene === "chapter15-store" && !chapter15Progress.tapeTaken ? "chapter15-studio" : data.scene === "buenos-aires-2049" && !throneProgress.completed ? (cathedralProgress.completed ? "abyss-throne" : underworldProgress.completed ? "cathedral" : chapter10Progress.chapterCompleted ? "underworld" : "store") : data.scene === "abyss-throne" && !cathedralProgress.completed ? "cathedral" : data.scene === "cathedral" && !underworldProgress.completed ? (chapter10Progress.chapterCompleted ? "underworld" : "store") : data.scene === "underworld" && !chapter10Progress.chapterCompleted ? "store" : data.scene === "matrix" && !parthenonProgress.frequencyFragment02Analyzed ? "lost-ship" : data.scene === "parthenon" && !lostShipProgress.orbReceiverActivated
+    scene: data.scene === "epilogue-store" && !chapter16Progress.completed ? "chapter16-heart" : data.scene === "chapter16-heart" && chapter16Progress.completed ? "epilogue-store" : data.scene === "chapter16-heart" && !chapter15Progress.completed ? "chapter15-store" : data.scene.startsWith("chapter15-") && !cityProgress.completed ? "buenos-aires-2049" : data.scene === "chapter15-store" && !chapter15Progress.tapeTaken ? "chapter15-studio" : data.scene === "buenos-aires-2049" && !throneProgress.completed ? (cathedralProgress.completed ? "abyss-throne" : underworldProgress.completed ? "cathedral" : chapter10Progress.chapterCompleted ? "underworld" : "store") : data.scene === "abyss-throne" && !cathedralProgress.completed ? "cathedral" : data.scene === "cathedral" && !underworldProgress.completed ? (chapter10Progress.chapterCompleted ? "underworld" : "store") : data.scene === "underworld" && !chapter10Progress.chapterCompleted ? "store" : data.scene === "matrix" && !parthenonProgress.frequencyFragment02Analyzed ? "lost-ship" : data.scene === "parthenon" && !lostShipProgress.orbReceiverActivated
       ? (lostShipProgress.linkActivated ? "lost-ship" : rooftopProgress.missionCompleted ? "rooftop" : "store")
       : data.scene === "lost-ship" && !lostShipProgress.linkActivated
         ? (rooftopProgress.missionCompleted ? "rooftop" : "store") : data.scene,
@@ -121,7 +126,7 @@ export function normalizeUniverseGame(data) {
     storyProgress: validatedProgress(loadStoreProgress, STORE_DIALOGUE_SAVE_KEY, data.storyProgress),
     studioProgress,
     rooftopProgress,
-    lostShipProgress, parthenonProgress, matrixProgress, storeInvasionProgress, chapter10Progress, underworldProgress, cathedralProgress, throneProgress, cityProgress, chapter15Progress,
+    lostShipProgress, parthenonProgress, matrixProgress, storeInvasionProgress, chapter10Progress, underworldProgress, cathedralProgress, throneProgress, cityProgress, chapter15Progress, chapter16Progress,
     combatHearts: Number.isInteger(data.combatHearts) ? Math.max(0, Math.min(3, data.combatHearts)) : 3,
     masterTape: phase,
     clubQuest,
@@ -133,7 +138,7 @@ export function normalizeUniverseGame(data) {
       rikyFrequencyClueKnown: canDiscoverRikyClue(rikyProgress, phase) && rikyProgress.rikyFrequencyClueKnown,
       postShowSeen: clubQuest.anomalySeen && rikyProgress.postShowSeen,
     },
-    mapUnlocks: [...new Set([...(Array.isArray(data.mapUnlocks) ? data.mapUnlocks.filter((id) => UNLOCKS.has(id) && (id !== "rock-club" || clubQuest.credentialGranted) && (id !== "arcade-1999" || clubQuest.anomalySeen) && (id !== "neonboy-rooftop" || studioProgress.rooftopClueKnown) && (id !== "lost-ship" || lostShipProgress.linkActivated) && (id !== "parthenon" || lostShipProgress.orbReceiverActivated) && (id !== "matrix" || parthenonProgress.frequencyFragment02Analyzed) && (id !== "underworld" || chapter10Progress.chapterCompleted) && (id !== "cathedral" || underworldProgress.completed) && (id !== "abyss-throne" || cathedralProgress.completed) && (id !== "buenos-aires-2049" || throneProgress.completed) && (id !== "chapter15-studio" || cityProgress.completed) && (id !== "chapter15-store" || chapter15Progress.tapeTaken)) : []), ...narrativeUnlocks])],
+    mapUnlocks: [...new Set([...(Array.isArray(data.mapUnlocks) ? data.mapUnlocks.filter((id) => UNLOCKS.has(id) && (id !== "rock-club" || clubQuest.credentialGranted) && (id !== "arcade-1999" || clubQuest.anomalySeen) && (id !== "neonboy-rooftop" || studioProgress.rooftopClueKnown) && (id !== "lost-ship" || lostShipProgress.linkActivated) && (id !== "parthenon" || lostShipProgress.orbReceiverActivated) && (id !== "matrix" || parthenonProgress.frequencyFragment02Analyzed) && (id !== "underworld" || chapter10Progress.chapterCompleted) && (id !== "cathedral" || underworldProgress.completed) && (id !== "abyss-throne" || cathedralProgress.completed) && (id !== "buenos-aires-2049" || throneProgress.completed) && (id !== "chapter15-studio" || cityProgress.completed) && (id !== "chapter15-store" || chapter15Progress.tapeTaken) && (id !== "chapter16-preview" && id !== "chapter16-heart" || chapter15Progress.chapter16Unlocked) && (id !== "epilogue-store" || chapter16Progress.completed)) : []), ...narrativeUnlocks])],
     positions: Object.fromEntries(SCENES.map((scene) => {
       const position = safePosition(data.positions?.[scene], LAYOUTS[scene]);
       if (scene === "buenos-aires-2049" && position) return [scene, safeBuenosAiresSpawn(position, cityProgress.coreComplete)];

@@ -1,13 +1,20 @@
 import React from "react";
 import { GUIDE_PEOPLE } from "./halloweenGuidance.js";
-import { ArrowUpRight, Check, Compass, KeyRound, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Compass, KeyRound, Minus, X } from "lucide-react";
 
-export function HalloweenObjective({ guide, onOpen }) {
-  return <button type="button" className="halloween-objective" onClick={onOpen} aria-label={`Ver gu\u00eda: ${guide.title}`}>
-    <span className="halloween-objective-icon"><Compass size={20} /></span>
-    <span><small>SIGUIENTE PASO</small><strong aria-live="polite">{guide.title}</strong><em>{guide.detail}</em></span>
-    <ArrowUpRight size={17} className="halloween-objective-more" />
-  </button>;
+export function HalloweenObjective({ guide, onOpen, minimized, onMinimize, onRestore }) {
+  return <section className={`halloween-objective${minimized ? " is-minimized" : ""}`} aria-label="Pista actual" data-step={guide.id} data-minimized={minimized}>
+    {minimized ? <button type="button" className="halloween-objective-restore" onClick={onRestore} aria-label="Mostrar pista actual" aria-expanded="false">
+      <Compass size={17} /><span>Ver pista</span><ChevronDown size={15} />
+    </button> : <>
+      <button type="button" className="halloween-objective-open" onClick={onOpen} aria-label={`Ver gu\u00eda: ${guide.title}`}>
+        <span className="halloween-objective-icon"><Compass size={20} /></span>
+        <span className="halloween-objective-copy"><small>SIGUIENTE PASO</small><strong aria-live="polite">{guide.title}</strong><em>{guide.detail}</em></span>
+        <ArrowUpRight size={15} className="halloween-objective-more" />
+      </button>
+      <button type="button" className="halloween-objective-minimize" onClick={onMinimize} aria-label="Minimizar pista" title="Minimizar pista" aria-expanded="true"><Minus size={18} /></button>
+    </>}
+  </section>;
 }
 export function HalloweenGuidePanel({ guide, checklist, onClose, onReveal, canTour, canReveal, archive, canShowDemon, canShowMirror, discovered }) {
   return <div className="halloween-guide-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>

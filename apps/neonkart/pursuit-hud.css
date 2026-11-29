@@ -1,0 +1,46 @@
+/* Compact pursuit telemetry; the center of the road stays visible. */
+.nk-threat-stack{position:absolute;z-index:4;top:82px;left:50%;transform:translateX(-50%);width:340px;display:grid;gap:6px;pointer-events:none}
+.nk-pursuit-panel{--police-ink:#b6d9f4;position:relative;display:flex;align-items:center;gap:12px;min-height:116px;min-width:0;width:100%;box-sizing:border-box;padding:17px 17px 13px 14px;color:var(--police-ink);background:radial-gradient(ellipse at 0 0,#84273c40,transparent 55%),radial-gradient(ellipse at 100% 0,#2455a44d,transparent 65%),linear-gradient(120deg,#101c2bf5,#080f19f5);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);animation:nk-pursuit-enter .32s ease-out both}
+.nk-pursuit-panel:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,#9dbbc806 4px);pointer-events:none}
+.nk-pursuit-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nk-pursuit-beacons{position:absolute;top:0;left:24px;right:24px;display:flex;gap:7px;height:3px}
+.nk-pursuit-beacons i{flex:1;background:#ff5a73;box-shadow:0 2px 13px #ff3555b0;animation:nk-pursuit-beacon 1.6s ease-in-out infinite alternate}
+.nk-pursuit-beacons i+i{background:#68afff;box-shadow:0 2px 13px #3692ffb0;animation-delay:-1.6s}
+.nk-pursuit-emblem{width:54px;height:54px;flex-shrink:0;filter:drop-shadow(0 0 8px #6db6ff30)}
+.nk-pursuit-orbit{transform-origin:32px 32px;animation:nk-pursuit-orbit 14s linear infinite}
+.nk-pursuit-content{flex:1;min-width:0}
+.nk-pursuit-eyebrow{display:flex;justify-content:space-between;gap:8px;font:800 7px/1.2 Rajdhani,Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.13em;color:#9eb8c9}
+.nk-pursuit-eyebrow b{color:#f48c9e;white-space:nowrap;font-size:7px}
+.nk-pursuit-content h2{margin:5px 0 3px;color:#f0f6fc;font:800 24px/1 "Barlow Condensed",Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.025em;text-shadow:0 0 14px #a2ccff25;white-space:nowrap}
+.nk-pursuit-detail{color:#a8c2d6;font:700 8px/1.3 Rajdhani,Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.035em;min-height:11px;animation:nk-pursuit-message .32s ease-out}
+.nk-pursuit-integrity{display:flex;gap:8px;align-items:center;border-top:1px solid #93b5cd24;margin-top:8px;padding-top:7px}
+.nk-pursuit-integrity>span{font:800 7px/1 Rajdhani,Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.12em;color:#91a8bb}
+.nk-pursuit-bars{display:flex;gap:4px;flex:1;animation:nk-pursuit-message .35s ease-out}
+.nk-pursuit-bars i{height:5px;flex:1;background:#243343;border:1px solid #49607366;transform:skewX(-18deg)}
+.nk-pursuit-bars .full{background:linear-gradient(90deg,#edb579,#ffe2a5);border-color:#ffdfaa;box-shadow:0 0 7px #ffbf7333}
+.nk-pursuit-integrity>strong{font:800 13px/1 "Barlow Condensed",Bahnschrift,"Segoe UI",sans-serif;color:#ffe0a9}
+.nk-pursuit-integrity strong small{font-size:9px;color:#9ab2c5}
+.nk-pursuit-panel.is-hit .nk-pursuit-detail{color:#ffa3a7}
+.nk-pursuit-panel.is-resolved{--police-ink:#92e6d0;background:radial-gradient(ellipse at 0 0,#245b4f80,transparent 70%),linear-gradient(120deg,#0e2027f5,#0b151df5)}
+.nk-pursuit-panel.is-resolved .nk-pursuit-beacons i{animation:none;background:#8de8c4;box-shadow:0 2px 12px #72edbf55}
+.nk-pursuit-panel.is-resolved .nk-pursuit-content h2{font-size:20px}
+.nk-pursuit-panel.is-resolved .nk-pursuit-eyebrow b{color:#92e6d0}
+.nk-pursuit-panel.is-resolved .nk-pursuit-orbit{animation:none}
+.nk-pursuit-integrity .nk-pursuit-clear{font-size:10px;letter-spacing:.1em;color:#9de9cc;margin-left:auto}
+.nk-curse-strip{min-width:0;display:flex;align-items:center;gap:9px;padding:7px 13px;background:linear-gradient(100deg,#1b3017ee,#0b1b1bee);border:1px solid #86cd5355;border-left:2px solid #a7f368;color:#cbf8ab;font:800 10px/1.1 Rajdhani,Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.07em;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.nk-curse-symbol{font-size:24px;color:#b2ff75}
+.nk-curse-strip small{display:block;font-size:7px;margin-top:2px;color:#a5c29a}
+.nk-curse-strip>strong{margin-left:auto;font:800 18px/1 "Barlow Condensed",Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.nk-curse-strip>strong small{display:inline;font-size:10px}
+.neonkart.nk-has-threat{--threat-top:82px;--threat-height:0px;--curse-height:0px}
+.neonkart.nk-police-alert{--threat-height:122px}.neonkart.nk-curse-active{--curse-height:48px}
+.nk-has-threat .nk-flash{top:calc(var(--threat-top) + var(--threat-height) + var(--curse-height) + 5px)}
+.nk-has-threat .nk-boost{left:10px;transform:none;top:244px;width:196px;box-sizing:border-box}
+@keyframes nk-pursuit-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nk-pursuit-message{from{opacity:.4;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nk-pursuit-beacon{from{opacity:.45}to{opacity:1}}
+@keyframes nk-pursuit-orbit{to{transform:rotate(360deg)}}
+@media(max-width:1100px){
+ .nk-threat-stack{top:66px;width:262px;gap:4px}.nk-pursuit-panel{min-height:93px;gap:9px;padding:13px 12px 10px 10px}.nk-pursuit-emblem{width:42px;height:42px}.nk-pursuit-content h2{font-size:18px;margin-top:4px}.nk-pursuit-panel.is-resolved .nk-pursuit-content h2{font-size:14px}.nk-pursuit-eyebrow,.nk-pursuit-eyebrow b{font-size:6px;letter-spacing:.07em}.nk-pursuit-detail{font-size:7px;min-height:10px}.nk-pursuit-integrity{margin-top:5px;padding-top:5px;gap:6px}.nk-pursuit-integrity>span{font-size:6px}.nk-pursuit-integrity>strong{font-size:12px}.nk-pursuit-bars i{height:4px}.nk-curse-strip{padding:5px 9px;font-size:9px}.nk-curse-symbol{font-size:20px}.nk-curse-strip>strong{font-size:16px}.neonkart.nk-has-threat{--threat-top:66px}.neonkart.nk-police-alert{--threat-height:97px}.neonkart.nk-curse-active{--curse-height:37px}.nk-has-threat .nk-boost{top:159px;width:150px}
+}
+@media(max-width:620px){.nk-threat-stack{top:155px;width:262px}.neonkart.nk-has-threat{--threat-top:155px}.nk-has-threat .nk-boost{top:auto;bottom:118px;width:138px}.nk-pursuit-detail{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.nk-pursuit-panel,.nk-pursuit-detail,.nk-pursuit-orbit,.nk-pursuit-beacons i,.nk-pursuit-bars{animation:none}}

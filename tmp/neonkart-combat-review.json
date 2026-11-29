@@ -1,0 +1,320 @@
+[
+  {
+    "mobile": false,
+    "ai": {
+      "attacked": true,
+      "phases": [
+        "aim",
+        "ram",
+        "recover"
+      ],
+      "laneStart": -2.5166666666666666,
+      "laneEnd": 1.3666666666666671,
+      "health": 2,
+      "bad": [],
+      "red": 0.739331,
+      "shake": 0.6558587157558307,
+      "vibrations": 1
+    },
+    "pauseDamage": {
+      "before": 0.8166666666666665,
+      "paused": 0.8166666666666665,
+      "cleared": 0
+    },
+    "stun": {
+      "before": {
+        "progress": 0.12,
+        "remaining": 1.1963735538279312,
+        "health": 3,
+        "playerStun": 0,
+        "birds": true
+      },
+      "after": {
+        "progress": 0.12,
+        "remaining": 0.6963735538279308
+      },
+      "paused": 0.6963735538279308
+    },
+    "weapons": [
+      {
+        "flight": {
+          "type": "fire",
+          "shots": 1,
+          "hot": 18,
+          "soft": 3,
+          "ammo": 0,
+          "sounds": [
+            "fire"
+          ]
+        },
+        "impact": {
+          "type": "fire",
+          "score": 100,
+          "fall": "fall",
+          "burning": true,
+          "hot": 113,
+          "soft": 21,
+          "sounds": [
+            "fire",
+            "scream",
+            "score",
+            "fireHit"
+          ],
+          "light": 14.12000428720763,
+          "pauseTime": 0,
+          "duplicateScore": 100,
+          "screams": 1
+        },
+        "ended": {
+          "gone": true,
+          "burning": 0,
+          "hot": 0,
+          "soft": 0,
+          "red": 0,
+          "light": 0
+        }
+      },
+      {
+        "flight": {
+          "type": "water",
+          "shots": 1,
+          "hot": 0,
+          "soft": 30,
+          "ammo": 2,
+          "sounds": [
+            "water"
+          ]
+        },
+        "impact": {
+          "type": "water",
+          "score": 100,
+          "fall": "fall",
+          "burning": false,
+          "hot": 0,
+          "soft": 79,
+          "sounds": [
+            "water",
+            "score",
+            "waterHit"
+          ],
+          "light": 0,
+          "pauseTime": 0,
+          "duplicateScore": 100,
+          "screams": 0
+        },
+        "ended": {
+          "gone": true,
+          "burning": 0,
+          "hot": 0,
+          "soft": 0,
+          "red": 0,
+          "light": 0
+        }
+      }
+    ],
+    "audio": [
+      {
+        "event": "scream",
+        "muted": false,
+        "peak": 0.28386130928993225,
+        "rms": 0.032853695549410124,
+        "tail": 0
+      },
+      {
+        "event": "scream",
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      },
+      {
+        "event": "fireHit",
+        "muted": false,
+        "peak": 0.05455759912729263,
+        "rms": 0.004120953730861612,
+        "tail": 0
+      },
+      {
+        "event": "fireHit",
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      },
+      {
+        "event": "waterHit",
+        "muted": false,
+        "peak": 0.08827563375234604,
+        "rms": 0.008371502892730327,
+        "tail": 0
+      },
+      {
+        "event": "waterHit",
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "ai": {
+      "attacked": true,
+      "phases": [
+        "aim",
+        "ram",
+        "recover"
+      ],
+      "laneStart": -2.5166666666666666,
+      "laneEnd": 1.3666666666666671,
+      "health": 2,
+      "bad": [],
+      "red": 0.739331,
+      "shake": 0.6558587157558307,
+      "vibrations": 1
+    },
+    "pauseDamage": {
+      "before": 0.8166666666666665,
+      "paused": 0.8166666666666665,
+      "cleared": 0
+    },
+    "stun": {
+      "before": {
+        "progress": 0.12,
+        "remaining": 1.1963735538279312,
+        "health": 3,
+        "playerStun": 0,
+        "birds": true
+      },
+      "after": {
+        "progress": 0.12,
+        "remaining": 0.6963735538279308
+      },
+      "paused": 0.6963735538279308
+    },
+    "weapons": [
+      {
+        "flight": {
+          "type": "fire",
+          "shots": 1,
+          "hot": 18,
+          "soft": 3,
+          "ammo": 0,
+          "sounds": [
+            "fire"
+          ]
+        },
+        "impact": {
+          "type": "fire",
+          "score": 100,
+          "fall": "fall",
+          "burning": true,
+          "hot": 114,
+          "soft": 21,
+          "sounds": [
+            "fire",
+            "scream",
+            "score",
+            "fireHit"
+          ],
+          "light": 14.12000428720763,
+          "pauseTime": 0,
+          "duplicateScore": 100,
+          "screams": 1
+        },
+        "ended": {
+          "gone": true,
+          "burning": 0,
+          "hot": 0,
+          "soft": 0,
+          "red": 0,
+          "light": 0
+        }
+      },
+      {
+        "flight": {
+          "type": "water",
+          "shots": 1,
+          "hot": 0,
+          "soft": 30,
+          "ammo": 2,
+          "sounds": [
+            "water"
+          ]
+        },
+        "impact": {
+          "type": "water",
+          "score": 100,
+          "fall": "fall",
+          "burning": false,
+          "hot": 0,
+          "soft": 83,
+          "sounds": [
+            "water",
+            "score",
+            "waterHit"
+          ],
+          "light": 0,
+          "pauseTime": 0,
+          "duplicateScore": 100,
+          "screams": 0
+        },
+        "ended": {
+          "gone": true,
+          "burning": 0,
+          "hot": 0,
+          "soft": 0,
+          "red": 0,
+          "light": 0
+        }
+      }
+    ],
+    "audio": [
+      {
+        "event": "scream",
+        "muted": false,
+        "peak": 0.28386127948760986,
+        "rms": 0.032853695544374895,
+        "tail": 0
+      },
+      {
+        "event": "scream",
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      },
+      {
+        "event": "fireHit",
+        "muted": false,
+        "peak": 0.05455759912729263,
+        "rms": 0.004120953732004444,
+        "tail": 0
+      },
+      {
+        "event": "fireHit",
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      },
+      {
+        "event": "waterHit",
+        "muted": false,
+        "peak": 0.08827563375234604,
+        "rms": 0.008371502881827461,
+        "tail": 0
+      },
+      {
+        "event": "waterHit",
+        "muted": true,
+        "peak": 0,
+        "rms": 0,
+        "tail": 0
+      }
+    ],
+    "errors": []
+  }
+]

@@ -121,3 +121,25 @@ El inicio utiliza el alto disponible de la pantalla: logo, escena de NeonBoy, Co
 Validación: 93 pruebas unitarias y nueve de navegador aprobadas. Inicio/confirmación sin scroll comprobados en 915×412, 867×388, 740×360, 640×320, 390×844, 360×640 y 1280×720. Recorrido inicial y ayudas de juego siguen pasando sus pruebas. Build web, sincronización Capacitor, APK y AAB correctos.
 
 Versión `1.0.8`, `versionCode 9`: `release-assets/neonboy-halloween-v1.0.8-debug.apk` y `release-assets/neonboy-halloween-v1.0.8-play.aab`. AAB firmado y verificado, sin publicar. APK instalado en **NeonBoy_AOSP_API_36** conservando el guardado. En la WebView de 867×388 se verificaron cero scroll, confirmación visible, cancelación sin cambios al guardado y la frase real «Año 1999... ¿Otra vez?» a la derecha sin superposición con vidas ni controles. Capturas en `tmp/halloween-android-start-108.png`, `tmp/halloween-android-confirm-108.png` y `tmp/halloween-android-caption-108.png`. Sin medición en un dispositivo físico.
+
+
+## HUD Android 1.0.9 (26/11/2026)
+
+La barra de juego muestra el logo y **Disquería**, sin el título grande. Guía, Discos, Personajes, Partida y Visión C quedan accesibles con botones de al menos 44 px. **Ajustes** agrupa Rockola, ambiente, destellos, pantalla completa, calidad y FPS. Fichas y vidas tienen una fila de estado separada.
+
+Las pistas se ubican debajo del alto real del encabezado, medido con ResizeObserver. El marcador de destino evita la pista, los indicadores y los subtítulos laterales. En pantallas sin espacio libre, se oculta solo el marcador; la tarjeta de objetivo sigue disponible. El contador de FPS es opcional, aparece arriba y tiene una X táctil que persiste `showFps: false` en las preferencias existentes, sin tocar la partida.
+
+Validación: 93 pruebas unitarias aprobadas; seis pruebas de navegador verificadas entre la ejecución inicial y las repeticiones focalizadas. Incluyen las ayudas previas, seis tamaños de pantalla (640×320 a 1280×720 y vertical 390×844), separación del HUD y persistencia del cierre de FPS. Build web Android, Capacitor sync y assembleDebug correctos; Vite mantiene el aviso de chunk mayor a 500 kB. Verificación nativa en NeonBoy_AOSP_API_36, WebView 867×388, incluyendo cierre por toque real y guardado de la preferencia. No se midió rendimiento en un teléfono físico.
+
+Versión `1.0.9`, `versionCode 10`. APK de prueba: `release-assets/neonboy-halloween-v1.0.9-debug.apk`. Se conserva el guardado existente al instalar con `adb install -r`. No se generó ni publicó un AAB para Google Play en esta actualización.
+
+
+## Pistas e interacciones 1.0.10 (26/11/2026)
+
+La pista se minimiza con el botón de raya y se restaura con **Ver pista**. Mantiene ese estado al abrir paneles y vuelve a desplegarse al cambiar el objetivo; las actualizaciones de temporizadores o impactos del mismo objetivo no la reabren. No cambia el guardado ni concede avances.
+
+Halloween desactiva los carteles de interacción 3D para todos sus personajes mediante una opción del sistema compartido; el valor predeterminado conserva los carteles en los demás escenarios. Queda una sola acción contextual en la franja inferior, entre el joystick y los botones. Su posición se calcula con el tamaño real de los controles, sin actualizaciones React por cuadro.
+
+Validación: 93 pruebas unitarias y 7 pruebas de navegador aprobadas; minimizado, restauración y reapertura con una pista nueva, ayudas de cámara existentes y acción inferior sin solapamientos. Build web Android, sincronización Capacitor y assembleDebug correctos. En el emulador NeonBoy_AOSP_API_36 se verificó el toque de minimizar/restaurar y un solo botón **Hablar con Tito**, ubicado abajo en WebView 867×388. Captura: `tmp/halloween-android-action-110.png`.
+
+`versionCode 11`, `versionName 1.0.10`; APK de prueba `release-assets/neonboy-halloween-v1.0.10-debug.apk`, instalado conservando la partida. AAB `release-assets/neonboy-halloween-v1.0.10-play.aab` firmado y verificado para Play Console. No se publicó en Google Play ni se probó en un teléfono físico.

@@ -1,0 +1,75 @@
+{
+  "assets": {
+    "peds": 15,
+    "witches": 3,
+    "cop": true
+  },
+  "pursuit": {
+    "shots": 3,
+    "rams": 3,
+    "health": 0,
+    "phase": "recover",
+    "finite": true,
+    "mode": "over"
+  },
+  "hud": {
+    "status": {
+      "x": 324.5,
+      "y": 66,
+      "right": 519.5,
+      "bottom": 145
+    },
+    "mirror": {
+      "x": 10,
+      "y": 64,
+      "right": 158,
+      "bottom": 147.25
+    },
+    "item": {
+      "x": 644,
+      "y": 64,
+      "right": 834,
+      "bottom": 138.78125
+    },
+    "flash": {
+      "x": 246.1640625,
+      "y": 150,
+      "right": 597.8359375,
+      "bottom": 187
+    },
+    "gas": {
+      "x": 734,
+      "y": 324,
+      "right": 824,
+      "bottom": 378
+    },
+    "viewport": {
+      "w": 844,
+      "h": 390
+    }
+  },
+  "sound": {
+    "siren": 0.20188289880752563,
+    "master": 0.7200000286102295
+  },
+  "pause": {
+    "before": {
+      "slow": 4.5,
+      "time": 0.35,
+      "lights": [
+        0,
+        165
+      ]
+    },
+    "after": {
+      "slow": 4.5,
+      "time": 0.35,
+      "lights": [
+        0,
+        165
+      ]
+    },
+    "mode": "pause"
+  },
+  "errors": []
+}

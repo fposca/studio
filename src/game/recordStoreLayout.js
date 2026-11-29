@@ -33,5 +33,5 @@ export const STORE_OBSTACLES = [
   { ...STORE_LAYOUT.cdRack, hx: 0.68, hz: 1.32 },
   { ...STORE_LAYOUT.jukebox, hx: 1.05, hz: 1.4 },
   { ...STORE_LAYOUT.coinTable, hx: 0.71, hz: 0.46 },
-  ...STORE_NPCS.filter(({ id }) => !["roxy", "freddy", "jason"].includes(id)).map(({ x, z }) => ({ x, z, hx: 0.44, hz: 0.44 }))
+  ...STORE_NPCS.filter(({ id }) => !["roxy", "freddy", "jason"].includes(id)).map(({ id, x, z }) => ({ id: "npc-" + id, x, z, hx: 0.44, hz: 0.44 }))
 ];

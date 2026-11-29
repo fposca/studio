@@ -1,0 +1,31 @@
+﻿import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl']});
+try {
+ const page=await browser.newPage({viewport:{width:1280,height:720}}),errors=[],requests=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error'||m.text().includes('MP3 de la sirena'))errors.push(m.text());});
+ page.on('response',r=>{if(decodeURI(r.url()).includes('Efecto de sonido sirena policia'))requests.push({url:decodeURI(r.url()),status:r.status()});});
+ await page.route('**/NeonKartGame.js*',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text()).replace('this.container = container; this.onState = onState;','this.container = container; this.onState = onState;window.g=this;')});});
+ await page.goto('http://127.0.0.1:5177/',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.g?.assetsSettled,null,{timeout:120000});
+ await page.getByRole('button',{name:/iniciar carrera/i}).click();
+ await page.evaluate(async()=>{cancelAnimationFrame(g.frame);g.reset();g.mode='race';g.windowFocused=true;await g.audio.sirenLoading;g.syncAudio();});
+ assert.equal(await page.evaluate(()=>g.audio.sirenSource),null);
+ const report={duration:await page.evaluate(()=>g.audio.sirenBuffer.duration),requests};assert.ok(report.duration>9&&report.duration<10);assert.ok(requests.some(r=>r.status===200));
+ await page.evaluate(()=>{g.police.state.phase='chase';g.police.root.position.copy(g.player.root.position);g.syncAudio();window.analyser=g.audio.context.createAnalyser();g.audio.sirenGain.connect(analyser);});
+ await page.waitForTimeout(350);
+ report.playing=await page.evaluate(()=>{const a=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(a);return{loop:g.audio.sirenSource.loop,rms:Math.sqrt(a.reduce((sum,v)=>sum+v*v,0)/a.length),gain:g.audio.sirenGain.gain.value};});assert.ok(report.playing.loop&&report.playing.rms>.001);
+ await page.evaluate(()=>g.togglePause());assert.equal(await page.evaluate(()=>g.audio.sirenSource),null);
+ const offset=await page.evaluate(()=>g.audio.sirenOffset);await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>g.audio.sirenOffset),offset);await page.evaluate(()=>g.togglePause());assert.ok(await page.evaluate(()=>!!g.audio.sirenSource));
+ await page.evaluate(()=>g.setMuted(true));assert.equal(await page.evaluate(()=>g.audio.sirenSource),null);await page.evaluate(()=>g.setMuted(false));assert.ok(await page.evaluate(()=>!!g.audio.sirenSource));
+ await page.evaluate(()=>g.setVolume(0));assert.equal(await page.evaluate(()=>g.audio.sirenSource),null);await page.evaluate(()=>g.setVolume(50));await page.waitForTimeout(200);assert.ok(Math.abs(await page.evaluate(()=>g.audio.master.gain.value)-.36)<.001);
+ await page.evaluate(()=>{g.police.root.position.x+=42.5;g.syncAudio();});await page.waitForTimeout(200);report.distanceGain=await page.evaluate(()=>g.audio.sirenGain.gain.value);assert.ok(Math.abs(report.distanceGain-.225)<.002);
+ await page.evaluate(()=>window.dispatchEvent(new Event('blur')));assert.equal(await page.evaluate(()=>g.audio.sirenSource),null);await page.evaluate(()=>window.dispatchEvent(new Event('focus')));assert.ok(await page.evaluate(()=>!!g.audio.sirenSource));
+ await page.evaluate(()=>{g.audio.stopSiren(true);g.audio.sirenOffset=g.audio.sirenBuffer.duration-.08;g.syncAudio();window.loopSource=g.audio.sirenSource;});await page.waitForTimeout(400);
+ report.loop=await page.evaluate(()=>{const a=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(a);return{sameSource:g.audio.sirenSource===loopSource,rms:Math.sqrt(a.reduce((sum,v)=>sum+v*v,0)/a.length)};});assert.ok(report.loop.sameSource&&report.loop.rms>.001);
+ await page.evaluate(()=>{g.police.state.phase='down';g.syncAudio();});assert.ok(await page.evaluate(()=>g.audio.sirenSource===null&&g.audio.sirenOffset===0));
+ await page.evaluate(()=>{g.police.state.phase='chase';g.syncAudio();g.reset();});assert.ok(await page.evaluate(()=>g.audio.sirenSource===null&&g.audio.sirenOffset===0));
+ await page.evaluate(()=>{g.police.state.phase='chase';g.syncAudio();g.audio.dispose();});assert.ok(await page.evaluate(()=>g.audio.sirenSource===null&&g.audio.sirenBuffer===null));
+ report.checks=['audible MP3','loop boundary','distance','pause/resume','mute','volume zero/50%','window blur/focus','pursuit end','reset','dispose'];report.errors=errors;assert.deepEqual(errors,[]);console.log(JSON.stringify(report));
+} finally {await browser.close();}

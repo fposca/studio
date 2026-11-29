@@ -1,0 +1,464 @@
+[
+  {
+    "name": "desktop",
+    "loaded": {
+      "count": 12,
+      "actors": [
+        {
+          "kind": "saladino",
+          "loaded": true,
+          "visible": true,
+          "actions": [
+            "walk",
+            "idle",
+            "cast",
+            "fall"
+          ]
+        },
+        {
+          "kind": "saladino",
+          "loaded": true,
+          "visible": true,
+          "actions": [
+            "walk",
+            "idle",
+            "cast",
+            "fall"
+          ]
+        },
+        {
+          "kind": "saladino",
+          "loaded": true,
+          "visible": true,
+          "actions": [
+            "walk",
+            "idle",
+            "cast",
+            "fall"
+          ]
+        },
+        {
+          "kind": "wheelchair",
+          "loaded": true,
+          "visible": true,
+          "actions": []
+        },
+        {
+          "kind": "wheelchair",
+          "loaded": true,
+          "visible": true,
+          "actions": []
+        },
+        {
+          "kind": "wheelchair",
+          "loaded": true,
+          "visible": true,
+          "actions": []
+        }
+      ],
+      "duration": 4.2260317460317465
+    },
+    "countdown": {
+      "cues": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "paused": true,
+      "offset": 0.18133333333333335,
+      "resumed": true,
+      "mode": "race",
+      "positionsUnchanged": true,
+      "synthetic": []
+    },
+    "casting": {
+      "phase": "cast",
+      "mode": "cast",
+      "running": true,
+      "charge": 1,
+      "bombs": 0,
+      "before": [
+        -21.345055978478676,
+        1.5167968573170363,
+        -46.97618518093026
+      ],
+      "after": [
+        -21.640668025361297,
+        1.4089598780713333,
+        -46.764756811699776
+      ]
+    },
+    "flight": {
+      "bombs": 1,
+      "charges": 0,
+      "hot": 51,
+      "marker": true,
+      "sound": true
+    },
+    "damage": {
+      "before": 3,
+      "after": 2,
+      "red": 0.776563,
+      "stun": 0,
+      "impact": true,
+      "bombs": 0
+    },
+    "avoidance": {
+      "frozen": true,
+      "dodged": true,
+      "first": 2,
+      "second": 2
+    },
+    "cancel": {
+      "score": 100,
+      "phase": "down",
+      "charges": 0,
+      "bombs": 0,
+      "gone": true
+    },
+    "chair": {
+      "speed": 7.161182937032962,
+      "score": 200,
+      "amount": 200,
+      "mode": "fall",
+      "y": 3.84,
+      "turn": 3.141592653589793,
+      "health": 3
+    },
+    "chairEnd": {
+      "gone": true,
+      "visible": false,
+      "turn": 6.283185307179586
+    },
+    "armed": [
+      {
+        "kind": "saladino",
+        "score": 100,
+        "mode": "fall",
+        "ammo": 2
+      },
+      {
+        "kind": "wheelchair",
+        "score": 200,
+        "mode": "fall",
+        "ammo": 2
+      }
+    ],
+    "audio": [
+      {
+        "cue": 3,
+        "muted": false,
+        "peak": 0.25198042392730713,
+        "tail": 0
+      },
+      {
+        "cue": 3,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": 2,
+        "muted": false,
+        "peak": 0.3542071580886841,
+        "tail": 0
+      },
+      {
+        "cue": 2,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": 1,
+        "muted": false,
+        "peak": 0.36140191555023193,
+        "tail": 0
+      },
+      {
+        "cue": 1,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": 0,
+        "muted": false,
+        "peak": 0.2690697908401489,
+        "tail": 0
+      },
+      {
+        "cue": 0,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": "bombThrow",
+        "muted": false,
+        "peak": 0.15563030540943146,
+        "tail": 0
+      },
+      {
+        "cue": "bombThrow",
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": "bombImpact",
+        "muted": false,
+        "peak": 0.23964062333106995,
+        "tail": 0
+      },
+      {
+        "cue": "bombImpact",
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      }
+    ],
+    "reset": {
+      "score": 0,
+      "health": 3,
+      "visible": 12,
+      "down": 0,
+      "bombs": 0,
+      "charge": 0,
+      "countdown": null
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "loaded": {
+      "count": 12,
+      "actors": [
+        {
+          "kind": "saladino",
+          "loaded": true,
+          "visible": true,
+          "actions": [
+            "walk",
+            "idle",
+            "cast",
+            "fall"
+          ]
+        },
+        {
+          "kind": "saladino",
+          "loaded": true,
+          "visible": true,
+          "actions": [
+            "walk",
+            "idle",
+            "cast",
+            "fall"
+          ]
+        },
+        {
+          "kind": "saladino",
+          "loaded": true,
+          "visible": true,
+          "actions": [
+            "walk",
+            "idle",
+            "cast",
+            "fall"
+          ]
+        },
+        {
+          "kind": "wheelchair",
+          "loaded": true,
+          "visible": true,
+          "actions": []
+        },
+        {
+          "kind": "wheelchair",
+          "loaded": true,
+          "visible": true,
+          "actions": []
+        },
+        {
+          "kind": "wheelchair",
+          "loaded": true,
+          "visible": true,
+          "actions": []
+        }
+      ],
+      "duration": 4.2260317460317465
+    },
+    "countdown": {
+      "cues": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "paused": true,
+      "offset": 0.18133333333333335,
+      "resumed": true,
+      "mode": "race",
+      "positionsUnchanged": true,
+      "synthetic": []
+    },
+    "casting": {
+      "phase": "cast",
+      "mode": "cast",
+      "running": true,
+      "charge": 1,
+      "bombs": 0,
+      "before": [
+        -21.345055978478676,
+        1.5167968573170363,
+        -46.97618518093026
+      ],
+      "after": [
+        -21.640668025361297,
+        1.4089598780713333,
+        -46.764756811699776
+      ]
+    },
+    "flight": {
+      "bombs": 1,
+      "charges": 0,
+      "hot": 51,
+      "marker": true,
+      "sound": true
+    },
+    "damage": {
+      "before": 3,
+      "after": 2,
+      "red": 0.776563,
+      "stun": 0,
+      "impact": true,
+      "bombs": 0
+    },
+    "avoidance": {
+      "frozen": true,
+      "dodged": true,
+      "first": 2,
+      "second": 2
+    },
+    "cancel": {
+      "score": 100,
+      "phase": "down",
+      "charges": 0,
+      "bombs": 0,
+      "gone": true
+    },
+    "chair": {
+      "speed": 7.161182937032962,
+      "score": 200,
+      "amount": 200,
+      "mode": "fall",
+      "y": 3.84,
+      "turn": 3.141592653589793,
+      "health": 3
+    },
+    "chairEnd": {
+      "gone": true,
+      "visible": false,
+      "turn": 6.283185307179586
+    },
+    "armed": [
+      {
+        "kind": "saladino",
+        "score": 100,
+        "mode": "fall",
+        "ammo": 2
+      },
+      {
+        "kind": "wheelchair",
+        "score": 200,
+        "mode": "fall",
+        "ammo": 2
+      }
+    ],
+    "audio": [
+      {
+        "cue": 3,
+        "muted": false,
+        "peak": 0.25198042392730713,
+        "tail": 0
+      },
+      {
+        "cue": 3,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": 2,
+        "muted": false,
+        "peak": 0.3542071580886841,
+        "tail": 0
+      },
+      {
+        "cue": 2,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": 1,
+        "muted": false,
+        "peak": 0.36140191555023193,
+        "tail": 0
+      },
+      {
+        "cue": 1,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": 0,
+        "muted": false,
+        "peak": 0.2690697908401489,
+        "tail": 0
+      },
+      {
+        "cue": 0,
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": "bombThrow",
+        "muted": false,
+        "peak": 0.15563030540943146,
+        "tail": 0
+      },
+      {
+        "cue": "bombThrow",
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      },
+      {
+        "cue": "bombImpact",
+        "muted": false,
+        "peak": 0.23964062333106995,
+        "tail": 0
+      },
+      {
+        "cue": "bombImpact",
+        "muted": true,
+        "peak": 0,
+        "tail": 0
+      }
+    ],
+    "reset": {
+      "score": 0,
+      "health": 3,
+      "visible": 12,
+      "down": 0,
+      "bombs": 0,
+      "charge": 0,
+      "countdown": null
+    },
+    "errors": []
+  }
+]

@@ -1,0 +1,184 @@
+{
+  "circuits": [
+    {
+      "circuit": "city",
+      "lamps": [
+        2,
+        4,
+        6,
+        6
+      ],
+      "obstructed": 0,
+      "meshes": 38,
+      "batches": 11,
+      "geometries": 9,
+      "position": [
+        -22,
+        0,
+        38
+      ],
+      "drawCalls": 1
+    },
+    {
+      "circuit": "infernal",
+      "lamps": [
+        2,
+        4,
+        6,
+        6
+      ],
+      "obstructed": 0,
+      "meshes": 38,
+      "batches": 11,
+      "geometries": 9,
+      "position": [
+        -43,
+        0,
+        -80
+      ],
+      "drawCalls": 1
+    }
+  ],
+  "events": [
+    {
+      "health": 2,
+      "kind": "hit",
+      "flash": ""
+    },
+    {
+      "health": 1,
+      "kind": "hit",
+      "flash": ""
+    },
+    {
+      "health": 0,
+      "kind": "defeated",
+      "flash": ""
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "panel": {
+        "x": 291,
+        "y": 66,
+        "w": 262,
+        "h": 93,
+        "right": 553,
+        "bottom": 159
+      },
+      "stats": {
+        "x": 255.078125,
+        "y": 10,
+        "w": 292.859375,
+        "h": 45,
+        "right": 547.9375,
+        "bottom": 55
+      },
+      "curse": {
+        "x": 291,
+        "y": 163,
+        "w": 262,
+        "h": 34,
+        "right": 553,
+        "bottom": 197
+      },
+      "flash": {
+        "x": 321.9921875,
+        "y": 205,
+        "w": 200.015625,
+        "h": 37,
+        "right": 522.0078125,
+        "bottom": 242
+      },
+      "items": {
+        "x": 644,
+        "y": 64,
+        "w": 190,
+        "h": 74.78125,
+        "right": 834,
+        "bottom": 138.78125
+      },
+      "mirror": {
+        "x": 10,
+        "y": 64,
+        "w": 148,
+        "h": 83.25,
+        "right": 158,
+        "bottom": 147.25
+      },
+      "boost": {
+        "x": 10,
+        "y": 159,
+        "w": 150,
+        "h": 37,
+        "right": 160,
+        "bottom": 196
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "panel": {
+        "x": 64,
+        "y": 155,
+        "w": 262,
+        "h": 93,
+        "right": 326,
+        "bottom": 248
+      },
+      "stats": {
+        "x": 82,
+        "y": 10,
+        "w": 163.34375,
+        "h": 45,
+        "right": 245.34375,
+        "bottom": 55
+      },
+      "curse": {
+        "x": 64,
+        "y": 252,
+        "w": 262,
+        "h": 34,
+        "right": 326,
+        "bottom": 286
+      },
+      "flash": {
+        "x": 100.4296875,
+        "y": 294,
+        "w": 189.140625,
+        "h": 36,
+        "right": 289.5703125,
+        "bottom": 330
+      },
+      "items": {
+        "x": 212,
+        "y": 66,
+        "w": 168,
+        "h": 74.78125,
+        "right": 380,
+        "bottom": 140.78125
+      },
+      "mirror": {
+        "x": 10,
+        "y": 66,
+        "w": 138,
+        "h": 77.625,
+        "right": 148,
+        "bottom": 143.625
+      },
+      "boost": {
+        "x": 10,
+        "y": 689,
+        "w": 138,
+        "h": 37,
+        "right": 148,
+        "bottom": 726
+      }
+    }
+  ],
+  "errors": []
+}

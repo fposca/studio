@@ -1,0 +1,29 @@
+{
+  "storedOff": {
+    "muted": true,
+    "volume": 58,
+    "musicContext": null,
+    "fx": null
+  },
+  "activated": {
+    "musicContext": "running",
+    "fxContext": "running",
+    "muted": false,
+    "volume": 58,
+    "cue": 2,
+    "gain": 0.41760000586509705,
+    "key": "city"
+  },
+  "layout": {
+    "left": 531,
+    "right": 799,
+    "bottom": 311,
+    "toggleAccessible": true
+  },
+  "portrait": {
+    "left": 111,
+    "right": 379,
+    "bottom": 346
+  },
+  "errors": []
+}

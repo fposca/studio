@@ -1,0 +1,6 @@
+Asset: glacier-ice-v2.webp
+Generation mode: built-in image_gen tool (imagegen skill).
+Final integration: 1024 x 1024 WebP; shared ice color and bump texture.
+
+Final prompt:
+Use case: photorealistic-natural. Asset type: seamless square game material texture, natural Patagonian glacier ice, albedo only. Create an orthographic close-up photograph looking straight onto a large surface of dense ancient glacier ice. Edge-to-edge pale silver-blue ice with subtle milky frosted regions, deep translucent blue pockets underneath, fine trapped air bubbles and wispy sediment-like compression bands. A SMALL number of very fine natural branching hairline cracks; sparse and organic, no geometric zigzag pattern. Rich multiscale photographic microdetail, subdued contrast suitable for tiling over a large 3D racing track and ice cliffs. Neutral diffuse overcast light, no directional shadow, no strong baked highlight. Absolutely no landscape, no horizon, no mountains, no objects, no typography, no grid, no border, no labels. Square 1:1 composition, seamless tile with matching edges; realistic material scan, not stylized illustration.

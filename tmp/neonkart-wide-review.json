@@ -1,0 +1,15 @@
+{
+  "geometry": {
+    "width": 20,
+    "solids": 74,
+    "hits": [],
+    "hitCount": 0,
+    "karts": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "errors": []
+}

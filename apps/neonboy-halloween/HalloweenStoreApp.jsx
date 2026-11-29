@@ -159,6 +159,7 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
   const [loading, setLoading] = useState({ percent: 0, label: "Preparando la tienda..." });
   const [nearby, setNearby] = useState(null);
   const [panel, setPanel] = useState(null);
+  const [guideMinimized, setGuideMinimized] = useState(false);
   const [guideReveal, setGuideReveal] = useState(() => initialSave?.guideSeen?.includes("welcome") ? null : { id: 1, kind: "welcome", skip: false });
   const [tourStep, setTourStep] = useState(0);
   const tourProgressRef = useRef(null);
@@ -170,15 +171,26 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
   useEffect(() => {
     const root = gameRootRef.current;
     const controls = root?.querySelector(".halloween-touch-controls");
+    const joystick = root?.querySelector(".halloween-joystick");
+    const actions = root?.querySelector(".halloween-touch-actions");
     if (!root) return;
     const measure = () => {
       const rect = controls?.getBoundingClientRect();
       const floor = rect?.height ? root.getBoundingClientRect().bottom - rect.top + 14 : 62;
       root.style.setProperty("--guide-controls-floor", `${Math.ceil(floor)}px`);
+      const origin = root.getBoundingClientRect();
+      const stickBox = joystick?.getBoundingClientRect();
+      const actionsBox = actions?.getBoundingClientRect();
+      const left = stickBox?.right - origin.left + 12;
+      const right = actionsBox?.left - origin.left - 12;
+      const hasGap = rect?.height && right - left >= 160;
+      root.style.setProperty("--halloween-action-center", `${hasGap ? (left + right) / 2 : origin.width / 2}px`);
+      root.style.setProperty("--halloween-action-width", `${hasGap ? Math.min(320, right - left) : Math.min(320, origin.width - 32)}px`);
+      root.style.setProperty("--halloween-action-bottom", `${hasGap ? Math.max(10, origin.bottom - rect.bottom) : floor}px`);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(root);
-    if (controls) observer.observe(controls);
+    [controls, joystick, actions].filter(Boolean).forEach(element => observer.observe(element));
     measure();
     return () => observer.disconnect();
   }, [panel, judgePhase, gameOver, Boolean(guideReveal)]);
@@ -1158,6 +1170,8 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
   const guideState = { chest: realityChest, demonHealth, judgePhase, vhsCollected, discovered: discoveredSecrets,
     phoneRinging, visionPhase: visionClock.phase, belfegorAttempts, secretVinylUnlocked };
   const guide = getHalloweenGuidance(guideState);
+  // A new objective is announced once; countdowns and damage updates do not reopen it.
+  useEffect(() => { setGuideMinimized(false); }, [guide.id]);
   const checklist = getHalloweenChecklist(guideState);
   const revealCopy = guideReveal ? guideRevealCopy(guideReveal.kind, { npcId: guideReveal.npcId, discovered: discoveredSecrets }) : null;
   const autoReveal = pendingGuideReveal(guideState, guideSeen);
@@ -1174,6 +1188,33 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
     : demonSubtitle ? { speaker: "El Reguetonero", text: demonSubtitle.text }
     : heroSubtitle ? { speaker: "NeonBoy", text: heroSubtitle.text } : null;
 
+  useEffect(() => {
+    const root = gameRootRef.current;
+    if (!root) return;
+    const header = root.querySelector(".halloween-header");
+    const objective = root.querySelector(".halloween-objective");
+    const status = root.querySelector(".halloween-hud-status");
+    const caption = root.querySelector(".halloween-demon-subtitle");
+    const measure = () => {
+      const origin = root.getBoundingClientRect();
+      const headerBottom = header.getBoundingClientRect().bottom - origin.top;
+      root.style.setProperty("--halloween-header-bottom", `${Math.ceil(headerBottom)}px`);
+      const marker = guideMarkerRef.current;
+      if (marker) {
+        marker.dataset.safeTop = String(headerBottom + 38);
+        marker.hudObstacles = [objective, status, caption].filter(Boolean).map((element) => {
+          const box = element.getBoundingClientRect();
+          return { left:box.left - origin.left, right:box.right - origin.left,
+            top:box.top - origin.top, bottom:box.bottom - origin.top };
+        });
+      }
+    };
+    const observer = new ResizeObserver(measure);
+    [root, header, objective, status, caption].filter(Boolean).forEach((element) => observer.observe(element));
+    measure();
+    return () => observer.disconnect();
+  }, [guideVisible, guide.title, guideMinimized, Boolean(subtitle), graphicsSettings.showFps, panel]);
+
   return <main ref={gameRootRef} className={`halloween-game${guideReveal?.kind === "welcome" ? " is-welcome-tour" : ""}${guideReveal ? " is-guide-reveal" : ""}${subtitle ? " has-subtitle" : ""}${vision ? " is-matrix" : ""}${reduceFlashing ? " is-reduced-flashing" : ""}${["spawning", "intro", "quiz", "quiz-result", "outcome", "dying"].includes(judgePhase) ? " is-judge-dialogue" : ""}${judgePhase === "combat" ? " is-judge-combat" : ""}`}>
     <HalloweenStoreScene key={encounterKey} initialSave={initialSave} onPlayerPosition={(position) => { playerPositionRef.current = position; }} albums={albums} vision={vision} damageActive={damageActive} locked={Boolean(panel) || Boolean(guideReveal) || gameOver || !pageVisible || ["spawning", "intro", "quiz", "quiz-result", "outcome", "dying"].includes(judgePhase)} glassesCollected={glassesCollected} chestOpen={realityChest.open} realityKeyOwned={realityChest.keyOwned} visionActivation={visionClock.activation} hideDefeatedDemon={hideDefeatedDemon} onDemonApproach={() => {
       showDemonLine(1);
@@ -1186,35 +1227,31 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
     <div className="halloween-vignette" aria-hidden="true" />
     <div className={`halloween-damage-overlay${damageActive ? " is-active" : ""}`} aria-hidden="true" />
     <div className="halloween-ui">
-      {graphicsSettings.showFps && performanceStats && !panel && <output className="halloween-perf-hud" aria-label="Rendimiento gráfico">
-        <strong>{performanceStats.fps} FPS</strong><span>{GRAPHICS_PROFILES[performanceStats.tier].label} · {performanceStats.frameMs} ms</span>
-        <small>{performanceStats.drawCalls} llamadas · {Math.round(performanceStats.triangles / 1000)}k triángulos · DPR {performanceStats.pixelRatio.toFixed(2)}</small>
-      </output>}
       {firstPerson && ready === true && !panel && !gameOver && <div className={`halloween-aim-reticle${orbStatus.phase === "ready" ? "" : " is-cooling"}`} aria-hidden="true" />}
       <div ref={guideMarkerRef} className="halloween-guide-marker" aria-hidden="true" style={{ display: "none" }}><span className="guide-marker-arrow">&#9670;</span><strong /><small /></div>
-      {guideVisible && <HalloweenObjective guide={guide} onOpen={() => setPanel("guide")} />}
+      {guideVisible && <HalloweenObjective guide={guide} onOpen={() => setPanel("guide")} minimized={guideMinimized} onMinimize={() => setGuideMinimized(true)} onRestore={() => setGuideMinimized(false)} />}
       {guideReveal && guideReveal.kind !== "welcome" && <div className="halloween-chest-reveal" data-reveal={guideReveal.kind} role="status"><small>{revealCopy.eyebrow}</small><strong>{revealCopy.title}</strong><span>{revealCopy.text}</span>{revealCopy.tip && <p>{revealCopy.tip}</p>}<button type="button" onClick={skipGuideReveal}>Volver al personaje</button></div>}
       {guideReveal?.kind === "welcome" && ready === true && <HalloweenWelcomeTour step={tourStep} progressRef={tourProgressRef} onNext={nextTourStop} onSkip={skipGuideReveal} albums={albums} />}
       <header className="halloween-header">
-        <div className="halloween-title"><div className="halloween-brandline"><img src={NEONBOY_LOGO} alt="NeonBoy" /><small>MUSIC / HALLOWEEN</small></div><h1>LA TIENDA DE LOS DISCOS</h1><p>Explorá la discografía como en una disquería de los 90.</p></div>
+        <div className="halloween-title"><div className="halloween-brandline"><img src={NEONBOY_LOGO} alt="NeonBoy" /><h1>Disquería</h1></div></div>
         <nav className="halloween-nav" aria-label="Acciones de la tienda">
-          <button type="button" className="halloween-guide-nav" onClick={() => setPanel("guide")}><Compass size={17} /> GU&Iacute;A</button>
-          <button type="button" onClick={() => { stopNpcSound(); setPanel("album"); }}><Disc3 size={17} /> DISCOS</button>
-          <button id="halloween-people-button" type="button" onClick={() => { stopNpcSound(); setPanel("people"); }}><MessageCircle size={17} /> PERSONAJES</button>
-          <span className="halloween-credit-counter" role="status" aria-live="polite"><Coins size={17} /> {credits}/10 FICHAS</span>
-          <button type="button" className="halloween-save-nav" onClick={() => setPanel("save")}><Save size={17} /> PARTIDA</button>
-          <HalloweenFullscreenButton className="halloween-fullscreen-nav" />
-          <button type="button" className="halloween-graphics-button" onClick={() => setPanel("graphics")} aria-label="Configuración gráfica" title="Configuración gráfica"><SlidersHorizontal size={17} /> <span>GRÁFICOS</span></button>
-          <button type="button" onClick={() => { stopNpcSound(); setPanel("jukebox"); }}><Radio size={17} /> ROCKOLA</button>
-          <button type="button" className={`halloween-ambient-toggle${ambientEnabled ? " is-ambient-on" : ""}`} onClick={toggleAmbient}
-            aria-pressed={ambientEnabled} aria-label={ambientEnabled ? "Silenciar música ambiental Freezer" : "Activar música ambiental Freezer"}
-            title={ambientEnabled ? "Silenciar Freezer" : "Activar Freezer"}>
-            {ambientEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />} <span>AMBIENTE</span>
-          </button>
-          <button type="button" className={vision ? "is-active" : ""} onClick={toggleVision} disabled={visionClock.phase === "locked" || visionClock.phase === "cooldown" || gameOver} aria-pressed={vision} title={visionClock.phase === "locked" ? "Recoger los anteojos 3D" : "Visi\u00f3n Matrix"}><ScanEye size={17} /> VISIÓN C {visionClock.phase === "active" || visionClock.phase === "cooldown" ? `${Math.ceil(visionClock.remaining)}s` : visionClock.phase === "locked" ? "LOCK" : ""}</button>
-          <button type="button" onClick={() => setReduceFlashing((value) => !value)} aria-pressed={!reduceFlashing} title="Accesibilidad: desactivar parpadeos">PARPADEO {reduceFlashing ? "OFF" : "ON"}</button>
+          <button type="button" className="halloween-guide-nav" onClick={() => setPanel("guide")}><Compass size={17} /><span>GUÍA</span></button>
+          <button type="button" onClick={() => { stopNpcSound(); setPanel("album"); }}><Disc3 size={17} /><span>DISCOS</span></button>
+          <button id="halloween-people-button" type="button" onClick={() => { stopNpcSound(); setPanel("people"); }}><MessageCircle size={17} /><span>PERSONAJES</span></button>
+          <button type="button" className="halloween-save-nav" onClick={() => setPanel("save")}><Save size={17} /><span>PARTIDA</span></button>
+          <button type="button" className={`halloween-vision-nav${vision ? " is-active" : ""}`} onClick={toggleVision} disabled={visionClock.phase === "locked" || visionClock.phase === "cooldown" || gameOver} aria-pressed={vision} aria-label="Visión C" title={visionClock.phase === "locked" ? "Recoger los anteojos 3D" : "Visión Matrix"}><ScanEye size={17} /><span>VISIÓN C {visionClock.phase === "active" || visionClock.phase === "cooldown" ? `${Math.ceil(visionClock.remaining)}s` : ""}</span></button>
+          <button type="button" className="halloween-settings-button" onClick={() => setPanel("graphics")} aria-label="Ajustes" title="Ajustes de sonido, pantalla y gráficos"><SlidersHorizontal size={17} /></button>
         </nav>
-        <div className="halloween-combat-hearts" role="status" aria-label={`Salud ${combatHearts} de ${COMBAT_MAX_HEARTS}`}>{Array.from({ length: COMBAT_MAX_HEARTS }, (_, index) => <span key={index}>{index < combatHearts ? "\u2665" : "\u2661"}</span>)}</div>
+        <div className="halloween-hud-status">
+          {graphicsSettings.showFps && performanceStats && !panel && <div className="halloween-perf-hud" aria-label="Rendimiento gráfico">
+            <strong>{performanceStats.fps} FPS</strong><span>{GRAPHICS_PROFILES[performanceStats.tier].label} · {performanceStats.frameMs} ms</span>
+            <small>{performanceStats.drawCalls} llamadas · {Math.round(performanceStats.triangles / 1000)}k triángulos · DPR {performanceStats.pixelRatio.toFixed(2)}</small>
+            <button type="button" aria-label="Cerrar contador de FPS" title="Ocultar rendimiento"
+              onClick={() => setGraphicsSettings((current) => ({ ...current, showFps: false }))}><X size={16} /></button>
+          </div>}
+          <span className="halloween-credit-counter" role="status" aria-label={`${credits} de 10 fichas`}><Coins size={15} /><span>{credits}<small> / 10</small></span></span>
+          <div className="halloween-combat-hearts" role="status" aria-label={`Salud ${combatHearts} de ${COMBAT_MAX_HEARTS}`}>{Array.from({ length: COMBAT_MAX_HEARTS }, (_, index) => <span key={index}>{index < combatHearts ? "\u2665" : "\u2661"}</span>)}</div>
+        </div>
         {judgePhase === "combat" && <div className={`halloween-judge-health${judgeHealth <= JUDGE_FURY_HEALTH ? " is-furious" : ""}`} role="progressbar" aria-label="Vida del Juez del Abismo" aria-valuemin="0" aria-valuemax={JUDGE_MAX_HEALTH} aria-valuenow={judgeHealth}><strong>EL JUEZ DEL ABISMO{judgeHealth <= JUDGE_FURY_HEALTH ? " / FURIA" : ""}</strong><span>{judgeHealth}/{JUDGE_MAX_HEALTH}</span><div><i style={{ width: `${judgeHealth / JUDGE_MAX_HEALTH * 100}%` }} /></div></div>}
       </header>
       <details className="halloween-archive-status">
@@ -1234,18 +1271,19 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
       {!panel && !guideReveal && !gameOver && !["spawning", "intro", "quiz", "quiz-result", "outcome", "dying"].includes(judgePhase) && <div className="halloween-touch-controls" aria-label="Controles tactiles"><HalloweenJoystick inputRef={touchMoveRef} /><div className="halloween-touch-actions"><button type="button" className={touchRun ? "run-toggle is-active" : "run-toggle"} aria-label="Correr" aria-pressed={touchRun} onClick={() => setTouchRun((value) => !value)}><ChevronsUp size={17} /><span>CORRER</span></button><button type="button" className="orb-fire" aria-label="Lanzar Orbe Neón" disabled={orbStatus.phase !== "ready"} onClick={() => { touchInput("KeyF", true); touchInput("KeyF", false); }}><span className="orb-fire-icon" aria-hidden="true" /><small>ORBE</small></button><button type="button" className="orb-recall" aria-label="Recuperar Orbe Neón" disabled={!(["launching", "traveling"].includes(orbStatus.phase))} onClick={() => { touchInput("KeyR", true); touchInput("KeyR", false); }}>R</button>{touchButton("KeyV", "V", "view", "Cambiar de vista")}<button type="button" className="interact" aria-label="Interactuar" onClick={() => { touchInput("KeyE", true); touchInput("KeyE", false); }}>E</button></div></div>}
       {ready === false && <div className="halloween-load-status" role="status">No se pudo iniciar la escena 3D en este navegador. Podés explorar los discos y personajes desde los botones superiores.</div>}
 
-      {!panel && !guideReveal && !gameOver && <div className="halloween-bottom-stack">
+      {!panel && !guideReveal && !gameOver && <>
       {nearPrompt && <div className="halloween-interaction-dock">
         <InteractionPrompt className="halloween-prompt" disabled={gameOver || ready !== true} onClick={() => { touchInput("KeyE", true); touchInput("KeyE", false); }}>{nearPrompt}</InteractionPrompt>
         {nearby?.kind === "glasses" && realityChest.open && <button type="button" className="halloween-chest-close" disabled={gameOver || ready !== true} onClick={() => onInteract({ kind: "glassesChest" })}>Cerrar caja</button>}
       </div>}
+      <div className="halloween-bottom-stack">
       {phoneRinging && !panel && <div className="halloween-phone-ring is-side-hud" role="status">
         <Phone size={17} aria-hidden="true" />
         <div><strong>TELÉFONO 1999 / LLAMADA {Math.min(phoneCallIndexRef.current + 1, PHONE_LINES.length)}/{PHONE_LINES.length}</strong><span>Mostrador · acercate e interactuá</span></div>
       </div>}
       {coinNotice && !subtitle && <div className="halloween-coin-notice" role="status"><Coins size={18} /> {coinNotice}</div>}
 
-      </div>}
+      </div></>}
       {subtitle && !panel && !guideReveal && !gameOver && <div className={`halloween-demon-subtitle${subtitle.speaker === "NeonBoy" ? " halloween-hero-subtitle" : ""}`} role="status" aria-live="polite"><strong>{subtitle.speaker}</strong><span>{subtitle.text}</span>{sequence && !sequence.kind.startsWith("judge-") && <button type="button" onClick={() => { if (sequence.kind === "anniversary") finishAnniversary(); setSequence(null); }} aria-label="Omitir charla"><X size={15} /></button>}</div>}
       {anniversaryMessage && <div className="halloween-anniversary" role="status"><strong>NEONBOY — 4 AÑOS</strong><span>Gracias por escuchar y ser parte de esta historia.</span><small>2022 — 2026</small></div>}
       {["quiz", "quiz-result"].includes(judgePhase) && <div className="halloween-judge-quiz" role="dialog" aria-modal="true" aria-label="Juicio del Abismo">
@@ -1279,8 +1317,8 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
     </div>}
     {panel === "guide" && <HalloweenGuidePanel guide={guide} checklist={checklist} archive={archiveProgress} onClose={close} onReveal={startGuideReveal} canTour={["inactive","gone"].includes(judgePhase)} canReveal={realityChest.keyOwned && !glassesCollected} canShowDemon={glassesCollected && demonHealth > 0} canShowMirror={judgeCluesComplete && judgePhase === "inactive"} discovered={discoveredSecrets} />}
     {panel && panel !== "guide" && <div className="halloween-panel-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
-      <section className={`halloween-panel${panel === "npc" ? " halloween-conversation-panel" : ""}${panel === "npc" && !npc?.topics.length ? " is-quiet-conversation" : ""}${panel === "phone" ? " halloween-phone-dialog" : ""}`} role="dialog" aria-modal="true" aria-labelledby={panel === "npc" ? "halloween-dialogue-title" : undefined} aria-label={panel === "album" ? "Discograf\u00eda" : panel === "npc" ? "Conversaci\u00f3n" : panel === "jukebox" ? "Rockola" : panel === "phone" ? "Llamada telef\u00f3nica" : panel === "mirror" ? "Espejo de las almas" : panel === "vhs" ? "Archivo VHS" : panel === "anniversary-vinyl" ? "Vinilo del cuarto aniversario" : panel === "secret-vinyl" ? "Vinilo rosa de los secretos" : panel === "reality-key" ? "Llave de la realidad" : panel === "matrix-guide" ? "Visión Matrix" : panel === "save" ? "Partida guardada" : panel === "graphics" ? "Configuración gráfica" : "Personajes"}>
-        {panel !== "npc" && <div className="halloween-panel-top"><div><small>NEONBOY MUSIC / HALLOWEEN</small><h2>{panel === "album" ? "LOS DISCOS" : panel === "npc" ? npc?.name : panel === "jukebox" ? "LA ROCKOLA" : panel === "save" ? "TU PARTIDA" : panel === "graphics" ? "CALIDAD GRÁFICA" : panel === "phone" ? "LLAMADA DESCONOCIDA" : panel === "mirror" ? "EL ESPEJO DE LAS ALMAS" : panel === "vhs" ? "ARCHIVO VHS" : panel === "anniversary-vinyl" ? "VINILO DEL CUARTO ANIVERSARIO" : panel === "secret-vinyl" ? "VINILO ROSA / ARCHIVO COMPLETO" : panel === "reality-key" ? "LA LLAVE DE LA REALIDAD" : panel === "matrix-guide" ? "VISIÓN MATRIX ACTIVADA" : "LA GENTE DE LA TIENDA"}</h2></div><button onClick={close} aria-label="Cerrar"><X size={22} /></button></div>}
+      <section className={`halloween-panel${panel === "npc" ? " halloween-conversation-panel" : ""}${panel === "npc" && !npc?.topics.length ? " is-quiet-conversation" : ""}${panel === "phone" ? " halloween-phone-dialog" : ""}`} role="dialog" aria-modal="true" aria-labelledby={panel === "npc" ? "halloween-dialogue-title" : undefined} aria-label={panel === "album" ? "Discograf\u00eda" : panel === "npc" ? "Conversaci\u00f3n" : panel === "jukebox" ? "Rockola" : panel === "phone" ? "Llamada telef\u00f3nica" : panel === "mirror" ? "Espejo de las almas" : panel === "vhs" ? "Archivo VHS" : panel === "anniversary-vinyl" ? "Vinilo del cuarto aniversario" : panel === "secret-vinyl" ? "Vinilo rosa de los secretos" : panel === "reality-key" ? "Llave de la realidad" : panel === "matrix-guide" ? "Visión Matrix" : panel === "save" ? "Partida guardada" : panel === "graphics" ? "Ajustes" : "Personajes"}>
+        {panel !== "npc" && <div className="halloween-panel-top"><div><small>NEONBOY MUSIC / HALLOWEEN</small><h2>{panel === "album" ? "LOS DISCOS" : panel === "npc" ? npc?.name : panel === "jukebox" ? "LA ROCKOLA" : panel === "save" ? "TU PARTIDA" : panel === "graphics" ? "AJUSTES" : panel === "phone" ? "LLAMADA DESCONOCIDA" : panel === "mirror" ? "EL ESPEJO DE LAS ALMAS" : panel === "vhs" ? "ARCHIVO VHS" : panel === "anniversary-vinyl" ? "VINILO DEL CUARTO ANIVERSARIO" : panel === "secret-vinyl" ? "VINILO ROSA / ARCHIVO COMPLETO" : panel === "reality-key" ? "LA LLAVE DE LA REALIDAD" : panel === "matrix-guide" ? "VISIÓN MATRIX ACTIVADA" : "LA GENTE DE LA TIENDA"}</h2></div><button onClick={close} aria-label="Cerrar"><X size={22} /></button></div>}
         {panel === "album" && <div className="halloween-album-layout">
           <div className="halloween-album-catalog">
             <div className="halloween-album-groups" role="group" aria-label="Tipo de discos">
@@ -1305,6 +1343,17 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
           onReplay={replayNpcSound} onToggleVoice={toggleNpcSound} onInsist={tryJason} onAmbient={startAmbient} onClose={close}
         />}
         {panel === "graphics" && <div className="halloween-graphics-panel">
+          <div className="halloween-settings-shortcuts" role="group" aria-label="Sonido y pantalla">
+            <button type="button" onClick={() => { stopNpcSound(); setPanel("jukebox"); }}><Radio size={17} /><span>ROCKOLA</span></button>
+            <button type="button" className={`halloween-ambient-toggle${ambientEnabled ? " is-ambient-on" : ""}`} onClick={toggleAmbient}
+              aria-pressed={ambientEnabled} aria-label={ambientEnabled ? "Silenciar música ambiental Freezer" : "Activar música ambiental Freezer"}
+              title={ambientEnabled ? "Silenciar Freezer" : "Activar Freezer"}>
+              {ambientEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />} <span>AMBIENTE</span>
+            </button>
+            <button type="button" onClick={() => setReduceFlashing((value) => !value)} aria-pressed={!reduceFlashing} title="Accesibilidad: desactivar parpadeos"><ScanEye size={17} /><span>DESTELLOS {reduceFlashing ? "OFF" : "ON"}</span></button>
+            <HalloweenFullscreenButton />
+          </div>
+          <h3 className="halloween-settings-heading">CALIDAD GRÁFICA</h3>
           <p>Elegí el nivel visual. En Automática, el juego mide los fotogramas y ajusta la calidad gradualmente.</p>
           <div className="halloween-graphics-modes" role="group" aria-label="Calidad gráfica">
             {GRAPHICS_MODES.map((mode) => <button type="button" key={mode} className={graphicsSettings.mode === mode ? "is-selected" : ""}

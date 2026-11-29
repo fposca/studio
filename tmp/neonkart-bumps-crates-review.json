@@ -1,0 +1,388 @@
+[
+  {
+    "name": "desktop",
+    "ram": {
+      "contact": {
+        "health": 3,
+        "playerBirds": false,
+        "playerStun": 0,
+        "rivalStun": 1.1963735538279312,
+        "rivalBirds": true,
+        "recoil": 1.7999999999999998,
+        "separation": 2.775811861036816,
+        "playerMove": 0.4750000000000014,
+        "sounds": [
+          "birds",
+          "bump"
+        ]
+      },
+      "after": {
+        "lane": -1.8361199136050772,
+        "laneChange": 0.7638800863949229,
+        "playerStun": 0,
+        "health": 3,
+        "rivalStun": 0.8963735538279315
+      },
+      "freeze": {
+        "lane": -1.8361199136050772,
+        "recoil": 0
+      },
+      "paused": {
+        "lane": -1.8361199136050772,
+        "recoil": 0
+      }
+    },
+    "pushing": {
+      "minDistance": 2.767853624494154,
+      "bad": 0,
+      "health": 3,
+      "stun": 0
+    },
+    "incoming": {
+      "health": 2,
+      "red": 0.755736,
+      "shake": 0.6996816778546464,
+      "stun": 0
+    },
+    "pickups": [
+      {
+        "view": "chase",
+        "guide": {
+          "hint": {
+            "distance": 10,
+            "ready": true,
+            "airborne": false
+          },
+          "frame": true,
+          "marker": true,
+          "height": 2.35
+        },
+        "jump": {
+          "pickupFrame": 16,
+          "cooldown": 13.116666666666623,
+          "visible": false,
+          "weapon": {
+            "type": "water",
+            "ammo": 3
+          },
+          "pickups": 1,
+          "health": 3,
+          "stun": 0
+        },
+        "variations": [
+          {
+            "label": "side",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "apex",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "fall",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "turbo",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "ground",
+            "collected": false,
+            "duplicate": false,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "view": "cockpit",
+        "guide": {
+          "hint": {
+            "distance": 10,
+            "ready": true,
+            "airborne": false
+          },
+          "frame": true,
+          "marker": true,
+          "height": 2.35
+        },
+        "jump": {
+          "pickupFrame": 16,
+          "cooldown": 13.116666666666623,
+          "visible": false,
+          "weapon": {
+            "type": "water",
+            "ammo": 3
+          },
+          "pickups": 1,
+          "health": 3,
+          "stun": 0
+        },
+        "variations": [
+          {
+            "label": "side",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "apex",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "fall",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "turbo",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "ground",
+            "collected": false,
+            "duplicate": false,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "reset": {
+      "recoil": 0,
+      "hint": null,
+      "frames": false,
+      "cooldowns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lanes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "ram": {
+      "contact": {
+        "health": 3,
+        "playerBirds": false,
+        "playerStun": 0,
+        "rivalStun": 1.1963735538279312,
+        "rivalBirds": true,
+        "recoil": 1.7999999999999998,
+        "separation": 2.775811861036816,
+        "playerMove": 0.4750000000000014,
+        "sounds": [
+          "birds",
+          "bump"
+        ]
+      },
+      "after": {
+        "lane": -1.8361199136050772,
+        "laneChange": 0.7638800863949229,
+        "playerStun": 0,
+        "health": 3,
+        "rivalStun": 0.8963735538279315
+      },
+      "freeze": {
+        "lane": -1.8361199136050772,
+        "recoil": 0
+      },
+      "paused": {
+        "lane": -1.8361199136050772,
+        "recoil": 0
+      }
+    },
+    "pushing": {
+      "minDistance": 2.767853624494154,
+      "bad": 0,
+      "health": 3,
+      "stun": 0
+    },
+    "incoming": {
+      "health": 2,
+      "red": 0.755736,
+      "shake": 0.6996816778546464,
+      "stun": 0
+    },
+    "pickups": [
+      {
+        "view": "chase",
+        "guide": {
+          "hint": {
+            "distance": 10,
+            "ready": true,
+            "airborne": false
+          },
+          "frame": true,
+          "marker": true,
+          "height": 2.35
+        },
+        "jump": {
+          "pickupFrame": 16,
+          "cooldown": 13.116666666666623,
+          "visible": false,
+          "weapon": {
+            "type": "water",
+            "ammo": 3
+          },
+          "pickups": 1,
+          "health": 3,
+          "stun": 0
+        },
+        "variations": [
+          {
+            "label": "side",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "apex",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "fall",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "turbo",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "ground",
+            "collected": false,
+            "duplicate": false,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "view": "cockpit",
+        "guide": {
+          "hint": {
+            "distance": 10,
+            "ready": true,
+            "airborne": false
+          },
+          "frame": true,
+          "marker": true,
+          "height": 2.35
+        },
+        "jump": {
+          "pickupFrame": 16,
+          "cooldown": 13.116666666666623,
+          "visible": false,
+          "weapon": {
+            "type": "water",
+            "ammo": 3
+          },
+          "pickups": 1,
+          "health": 3,
+          "stun": 0
+        },
+        "variations": [
+          {
+            "label": "side",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "apex",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "fall",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "turbo",
+            "collected": true,
+            "duplicate": false,
+            "visible": false
+          },
+          {
+            "label": "ground",
+            "collected": false,
+            "duplicate": false,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "reset": {
+      "recoil": 0,
+      "hint": null,
+      "frames": false,
+      "cooldowns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lanes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "errors": []
+  }
+]

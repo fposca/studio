@@ -1,0 +1,228 @@
+[
+  {
+    "name": "desktop",
+    "pickup": {
+      "reward": {
+        "type": "mine",
+        "health": 3
+      },
+      "weapon": {
+        "type": "mine",
+        "ammo": 3
+      }
+    },
+    "dropped": {
+      "count": 1,
+      "ammo": 2,
+      "position": [
+        -22,
+        0.035,
+        49.6
+      ],
+      "player": [
+        -22,
+        0,
+        47
+      ],
+      "sounds": [
+        "pickup",
+        "mineDrop"
+      ]
+    },
+    "enemy": {
+      "pauseAge": 0,
+      "age": 0.8500000000000002,
+      "count": 0,
+      "stun": 2.659276509980161,
+      "phase": "recover",
+      "speed": 0,
+      "health": 3,
+      "waves": 1,
+      "sounds": [
+        "pickup",
+        "mineDrop",
+        "mineArmed",
+        "bombImpact",
+        "birds"
+      ]
+    },
+    "own": {
+      "health": 2,
+      "red": 0.85,
+      "speed": 10.85,
+      "stun": 0,
+      "count": 0
+    },
+    "jump": {
+      "health": 3,
+      "count": 1
+    },
+    "crowd": {
+      "initial": {
+        "score": 400,
+        "particles": 132,
+        "splashes": 2,
+        "sounds": [
+          "pedestrianHit",
+          "scream",
+          "score",
+          "pedestrianHit",
+          "scream",
+          "score",
+          "pedestrianHit",
+          "scream",
+          "score"
+        ]
+      },
+      "halfway": [
+        {
+          "kind": "elder",
+          "y": 3.8400000000000003,
+          "turn": 3.141592653589794,
+          "travel": 10.70476529401743
+        },
+        {
+          "kind": "saladino",
+          "y": 3.8400000000000003,
+          "turn": 3.141592653589794,
+          "travel": 10.70476529401743
+        },
+        {
+          "kind": "wheelchair",
+          "y": 3.8400000000000003,
+          "turn": 3.141592653589794,
+          "travel": 10.70476529401743
+        }
+      ]
+    },
+    "cleanup": {
+      "paused": true,
+      "gone": true,
+      "fullTurn": true,
+      "splashes": 0,
+      "opacity": "0"
+    },
+    "reset": {
+      "silent": true,
+      "mines": 0,
+      "waves": 0,
+      "green": 0,
+      "splashes": 0,
+      "weapon": null
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "pickup": {
+      "reward": {
+        "type": "mine",
+        "health": 3
+      },
+      "weapon": {
+        "type": "mine",
+        "ammo": 3
+      }
+    },
+    "dropped": {
+      "count": 1,
+      "ammo": 2,
+      "position": [
+        -22,
+        0.035,
+        49.6
+      ],
+      "player": [
+        -22,
+        0,
+        47
+      ],
+      "sounds": [
+        "pickup",
+        "mineDrop"
+      ]
+    },
+    "enemy": {
+      "pauseAge": 0,
+      "age": 0.8820000000000002,
+      "count": 0,
+      "stun": 2.659276509980161,
+      "phase": "recover",
+      "speed": 0,
+      "health": 3,
+      "waves": 1,
+      "sounds": [
+        "pickup",
+        "mineDrop",
+        "mineArmed",
+        "bombImpact",
+        "birds"
+      ]
+    },
+    "own": {
+      "health": 2,
+      "red": 0.85,
+      "speed": 10.85,
+      "stun": 0,
+      "count": 0
+    },
+    "jump": {
+      "health": 3,
+      "count": 1
+    },
+    "crowd": {
+      "initial": {
+        "score": 400,
+        "particles": 132,
+        "splashes": 2,
+        "sounds": [
+          "pedestrianHit",
+          "scream",
+          "score",
+          "pedestrianHit",
+          "scream",
+          "score",
+          "pedestrianHit",
+          "scream",
+          "score"
+        ]
+      },
+      "halfway": [
+        {
+          "kind": "elder",
+          "y": 3.8400000000000003,
+          "turn": 3.141592653589794,
+          "travel": 10.70476529401743
+        },
+        {
+          "kind": "saladino",
+          "y": 3.8400000000000003,
+          "turn": 3.141592653589794,
+          "travel": 10.70476529401743
+        },
+        {
+          "kind": "wheelchair",
+          "y": 3.8400000000000003,
+          "turn": 3.141592653589794,
+          "travel": 10.70476529401743
+        }
+      ]
+    },
+    "cleanup": {
+      "paused": true,
+      "gone": true,
+      "fullTurn": true,
+      "splashes": 0,
+      "opacity": "0"
+    },
+    "reset": {
+      "silent": true,
+      "mines": 0,
+      "waves": 0,
+      "green": 0,
+      "splashes": 0,
+      "weapon": null
+    },
+    "errors": []
+  }
+]

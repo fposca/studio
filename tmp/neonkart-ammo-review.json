@@ -1,0 +1,509 @@
+{
+  "report": [
+    {
+      "label": "landscape mine police boost",
+      "card": {
+        "x": 622,
+        "y": 70,
+        "right": 834,
+        "bottom": 215.34375
+      },
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "others": [
+        {
+          "name": "nk-hud",
+          "x": 0,
+          "y": 0,
+          "right": 844,
+          "bottom": 66
+        },
+        {
+          "name": "nk-driver-camera",
+          "x": 10,
+          "y": 64,
+          "right": 158,
+          "bottom": 147.25
+        },
+        {
+          "name": "nk-boost",
+          "x": 10,
+          "y": 159,
+          "right": 160,
+          "bottom": 196
+        },
+        {
+          "name": "nk-threat-stack",
+          "x": 291,
+          "y": 66,
+          "right": 553,
+          "bottom": 159
+        },
+        {
+          "name": "nk-control ",
+          "x": 20,
+          "y": 324,
+          "right": 88,
+          "bottom": 378
+        },
+        {
+          "name": "nk-control ",
+          "x": 98,
+          "y": 324,
+          "right": 166,
+          "bottom": 378
+        },
+        {
+          "name": "nk-control nk-fire",
+          "x": 578,
+          "y": 260,
+          "right": 646,
+          "bottom": 314
+        },
+        {
+          "name": "nk-control nk-brake",
+          "x": 578,
+          "y": 324,
+          "right": 646,
+          "bottom": 378
+        },
+        {
+          "name": "nk-control nk-jump",
+          "x": 656,
+          "y": 324,
+          "right": 724,
+          "bottom": 378
+        },
+        {
+          "name": "nk-control nk-gas",
+          "x": 734,
+          "y": 324,
+          "right": 824,
+          "bottom": 378
+        }
+      ]
+    },
+    {
+      "label": "compact mine police boost",
+      "card": {
+        "x": 550,
+        "y": 70,
+        "right": 730,
+        "bottom": 213.140625
+      },
+      "width": 740,
+      "height": 360,
+      "overflow": false,
+      "others": [
+        {
+          "name": "nk-hud",
+          "x": 0,
+          "y": 0,
+          "right": 740,
+          "bottom": 66
+        },
+        {
+          "name": "nk-driver-camera",
+          "x": 10,
+          "y": 64,
+          "right": 158,
+          "bottom": 147.25
+        },
+        {
+          "name": "nk-boost",
+          "x": 10,
+          "y": 159,
+          "right": 160,
+          "bottom": 196
+        },
+        {
+          "name": "nk-threat-stack",
+          "x": 255,
+          "y": 66,
+          "right": 485,
+          "bottom": 159
+        },
+        {
+          "name": "nk-control ",
+          "x": 20,
+          "y": 294,
+          "right": 88,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control ",
+          "x": 98,
+          "y": 294,
+          "right": 166,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-fire",
+          "x": 474,
+          "y": 230,
+          "right": 542,
+          "bottom": 284
+        },
+        {
+          "name": "nk-control nk-brake",
+          "x": 474,
+          "y": 294,
+          "right": 542,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-jump",
+          "x": 552,
+          "y": 294,
+          "right": 620,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-gas",
+          "x": 630,
+          "y": 294,
+          "right": 720,
+          "bottom": 348
+        }
+      ]
+    },
+    {
+      "label": "narrow mine police boost",
+      "card": {
+        "x": 450,
+        "y": 70,
+        "right": 630,
+        "bottom": 213.140625
+      },
+      "width": 640,
+      "height": 360,
+      "overflow": false,
+      "others": [
+        {
+          "name": "nk-hud",
+          "x": 0,
+          "y": 0,
+          "right": 640,
+          "bottom": 66
+        },
+        {
+          "name": "nk-driver-camera",
+          "x": 10,
+          "y": 64,
+          "right": 158,
+          "bottom": 147.25
+        },
+        {
+          "name": "nk-boost",
+          "x": 10,
+          "y": 159,
+          "right": 160,
+          "bottom": 196
+        },
+        {
+          "name": "nk-threat-stack",
+          "x": 205,
+          "y": 66,
+          "right": 435,
+          "bottom": 159
+        },
+        {
+          "name": "nk-control ",
+          "x": 20,
+          "y": 294,
+          "right": 88,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control ",
+          "x": 98,
+          "y": 294,
+          "right": 166,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-fire",
+          "x": 374,
+          "y": 230,
+          "right": 442,
+          "bottom": 284
+        },
+        {
+          "name": "nk-control nk-brake",
+          "x": 374,
+          "y": 294,
+          "right": 442,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-jump",
+          "x": 452,
+          "y": 294,
+          "right": 520,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-gas",
+          "x": 530,
+          "y": 294,
+          "right": 620,
+          "bottom": 348
+        }
+      ]
+    },
+    {
+      "label": "narrowest mine police boost",
+      "card": {
+        "x": 431,
+        "y": 70,
+        "right": 611,
+        "bottom": 213.140625
+      },
+      "width": 621,
+      "height": 360,
+      "overflow": false,
+      "others": [
+        {
+          "name": "nk-hud",
+          "x": 0,
+          "y": 0,
+          "right": 621,
+          "bottom": 66
+        },
+        {
+          "name": "nk-driver-camera",
+          "x": 10,
+          "y": 64,
+          "right": 158,
+          "bottom": 147.25
+        },
+        {
+          "name": "nk-boost",
+          "x": 10,
+          "y": 159,
+          "right": 160,
+          "bottom": 196
+        },
+        {
+          "name": "nk-threat-stack",
+          "x": 195.5,
+          "y": 66,
+          "right": 425.5,
+          "bottom": 159
+        },
+        {
+          "name": "nk-control ",
+          "x": 20,
+          "y": 294,
+          "right": 88,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control ",
+          "x": 98,
+          "y": 294,
+          "right": 166,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-fire",
+          "x": 355,
+          "y": 230,
+          "right": 423,
+          "bottom": 284
+        },
+        {
+          "name": "nk-control nk-brake",
+          "x": 355,
+          "y": 294,
+          "right": 423,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-jump",
+          "x": 433,
+          "y": 294,
+          "right": 501,
+          "bottom": 348
+        },
+        {
+          "name": "nk-control nk-gas",
+          "x": 511,
+          "y": 294,
+          "right": 601,
+          "bottom": 348
+        }
+      ]
+    },
+    {
+      "label": "portrait mine police boost",
+      "card": {
+        "x": 200,
+        "y": 70,
+        "right": 380,
+        "bottom": 222.890625
+      },
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "others": [
+        {
+          "name": "nk-hud",
+          "x": 0,
+          "y": 0,
+          "right": 390,
+          "bottom": 66
+        },
+        {
+          "name": "nk-driver-camera",
+          "x": 10,
+          "y": 66,
+          "right": 148,
+          "bottom": 143.625
+        },
+        {
+          "name": "nk-boost",
+          "x": 10,
+          "y": 689,
+          "right": 148,
+          "bottom": 726
+        },
+        {
+          "name": "nk-threat-stack",
+          "x": 64,
+          "y": 250,
+          "right": 326,
+          "bottom": 343
+        },
+        {
+          "name": "nk-control ",
+          "x": 10,
+          "y": 778,
+          "right": 64,
+          "bottom": 832
+        },
+        {
+          "name": "nk-control ",
+          "x": 69,
+          "y": 778,
+          "right": 123,
+          "bottom": 832
+        },
+        {
+          "name": "nk-control nk-fire",
+          "x": 192,
+          "y": 714,
+          "right": 246,
+          "bottom": 768
+        },
+        {
+          "name": "nk-control nk-brake",
+          "x": 192,
+          "y": 778,
+          "right": 246,
+          "bottom": 832
+        },
+        {
+          "name": "nk-control nk-jump",
+          "x": 251,
+          "y": 778,
+          "right": 305,
+          "bottom": 832
+        },
+        {
+          "name": "nk-control nk-gas",
+          "x": 310,
+          "y": 778,
+          "right": 380,
+          "bottom": 832
+        }
+      ]
+    },
+    {
+      "label": "small mine police boost",
+      "card": {
+        "x": 170,
+        "y": 70,
+        "right": 350,
+        "bottom": 222.890625
+      },
+      "width": 360,
+      "height": 640,
+      "overflow": false,
+      "others": [
+        {
+          "name": "nk-hud",
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 66
+        },
+        {
+          "name": "nk-driver-camera",
+          "x": 10,
+          "y": 66,
+          "right": 148,
+          "bottom": 143.625
+        },
+        {
+          "name": "nk-boost",
+          "x": 10,
+          "y": 485,
+          "right": 148,
+          "bottom": 522
+        },
+        {
+          "name": "nk-threat-stack",
+          "x": 49,
+          "y": 250,
+          "right": 311,
+          "bottom": 343
+        },
+        {
+          "name": "nk-control ",
+          "x": 10,
+          "y": 574,
+          "right": 64,
+          "bottom": 628
+        },
+        {
+          "name": "nk-control ",
+          "x": 69,
+          "y": 574,
+          "right": 123,
+          "bottom": 628
+        },
+        {
+          "name": "nk-control nk-fire",
+          "x": 162,
+          "y": 510,
+          "right": 216,
+          "bottom": 564
+        },
+        {
+          "name": "nk-control nk-brake",
+          "x": 162,
+          "y": 574,
+          "right": 216,
+          "bottom": 628
+        },
+        {
+          "name": "nk-control nk-jump",
+          "x": 221,
+          "y": 574,
+          "right": 275,
+          "bottom": 628
+        },
+        {
+          "name": "nk-control nk-gas",
+          "x": 280,
+          "y": 574,
+          "right": 350,
+          "bottom": 628
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

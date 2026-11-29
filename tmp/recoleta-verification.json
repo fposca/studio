@@ -1,0 +1,98 @@
+{
+  "results": [
+    {
+      "name": "entrada",
+      "t": 0.982,
+      "view": "chase",
+      "calls": 444,
+      "triangles": 851314,
+      "vertices": 938839,
+      "scene": "NeonKart / Cementerio de la Recoleta",
+      "lamps": [
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0"
+      ]
+    },
+    {
+      "name": "mausoleos",
+      "t": 0.055,
+      "view": "chase",
+      "calls": 243,
+      "triangles": 565952,
+      "vertices": 938839,
+      "scene": "NeonKart / Cementerio de la Recoleta",
+      "lamps": [
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0"
+      ]
+    },
+    {
+      "name": "interior",
+      "t": 0.235,
+      "view": "cockpit",
+      "calls": 265,
+      "triangles": 420792,
+      "vertices": 938839,
+      "scene": "NeonKart / Cementerio de la Recoleta",
+      "lamps": [
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0"
+      ]
+    },
+    {
+      "name": "peligros",
+      "t": 0.101,
+      "view": "chase",
+      "calls": 228,
+      "triangles": 486410,
+      "vertices": 938839,
+      "scene": "NeonKart / Cementerio de la Recoleta",
+      "lamps": [
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0"
+      ]
+    },
+    {
+      "name": "baja",
+      "t": 0.055,
+      "view": "chase",
+      "low": true,
+      "calls": 262,
+      "triangles": 438382,
+      "vertices": 938839,
+      "scene": "NeonKart / Cementerio de la Recoleta",
+      "lamps": [
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0",
+        "82ffc0"
+      ]
+    },
+    {
+      "drive": {
+        "distance": 42.23666666666672,
+        "speed": 31,
+        "finite": true
+      }
+    }
+  ],
+  "errors": []
+}

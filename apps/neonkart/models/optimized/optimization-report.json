@@ -1,0 +1,86 @@
+[
+  {
+    "name": "neonkart-neonboy",
+    "trianglesBefore": 101255,
+    "trianglesAfter": 30376,
+    "bytesBefore": 5897132,
+    "bytesAfter": 723492
+  },
+  {
+    "name": "neonkart-enemy-devil",
+    "trianglesBefore": 102876,
+    "trianglesAfter": 40614,
+    "bytesBefore": 7788136,
+    "bytesAfter": 1404000
+  },
+  {
+    "name": "neonkart-enemy-reptil",
+    "trianglesBefore": 10350,
+    "trianglesAfter": 7787,
+    "bytesBefore": 1714232,
+    "bytesAfter": 775836
+  },
+  {
+    "name": "neonkart-enemy-zombie",
+    "trianglesBefore": 102850,
+    "trianglesAfter": 43570,
+    "bytesBefore": 8182012,
+    "bytesAfter": 1660724
+  },
+  {
+    "name": "viejo-caminando",
+    "trianglesBefore": 103723,
+    "trianglesAfter": 36652,
+    "bytesBefore": 7820016,
+    "bytesAfter": 1305880
+  },
+  {
+    "name": "viejo-respirando",
+    "trianglesBefore": 103723,
+    "trianglesAfter": 36652,
+    "bytesBefore": 7782320,
+    "bytesAfter": 1293912
+  },
+  {
+    "name": "viejo-cae",
+    "trianglesBefore": 103723,
+    "trianglesAfter": 36652,
+    "bytesBefore": 7838172,
+    "bytesAfter": 1314324
+  },
+  {
+    "name": "saladino",
+    "trianglesBefore": 103327,
+    "trianglesAfter": 16532,
+    "bytesBefore": 6025864,
+    "bytesAfter": 912076
+  },
+  {
+    "name": "wheelchair",
+    "trianglesBefore": 103401,
+    "trianglesAfter": 49584,
+    "bytesBefore": 8836012,
+    "bytesAfter": 1893056
+  },
+  {
+    "name": "witch",
+    "trianglesBefore": 103769,
+    "trianglesAfter": 44370,
+    "bytesBefore": 8569964,
+    "bytesAfter": 1634452
+  },
+  {
+    "name": "police",
+    "trianglesBefore": 103470,
+    "trianglesAfter": 40025,
+    "bytesBefore": 8017948,
+    "bytesAfter": 1628148
+  },
+  {
+    "name": "citadel",
+    "trianglesBefore": 338134,
+    "trianglesAfter": 67616,
+    "bytesBefore": 3161688,
+    "bytesAfter": 1342704
+  }
+]

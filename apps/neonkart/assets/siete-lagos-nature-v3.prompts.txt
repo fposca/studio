@@ -1,0 +1,9 @@
+NeonKart / Siete Lagos / Nature detail v3
+Generation: built-in image_gen tool.
+
+patagonia-cypress-v3.webp
+Use case: photorealistic-natural. Asset type: single transparent cutout foliage texture for a real-time 3D forest game, used as small overlapping branch cards to build a volumetric Patagonian conifer. Create one richly detailed mature evergreen cypress bough, spreading sideways as a broad irregular flattened fan of small subsidiary branches, fine dark green and olive needle-like sprays. A single cohesive branch cluster, viewed straight on, with depth from overlapping sprigs. Natural muted colors, soft diffuse daylight and subtle ambient occlusion inside the foliage. Fill most of a square image with small transparent gaps between the sprays and an irregular natural outline. Background must be genuinely transparent with alpha. No complete tree, no ground, no sky, no pots, no border, no text, no collage or multiple panels. Fine botanical photographic detail without white fringe.
+
+patagonia-rock-v3.webp
+Use case: photorealistic-natural. Asset type: seamless square albedo texture for large three-dimensional rocky Andean mountain slopes in a game. A front-on orthographic close view of weathered grey granite and dark slate rock, detailed fractured strata, fissures, splintered mineral faces and eroded granular surfaces. Neutral desaturated grey with subtle warm brown and cool grey mineral variation. Varied medium-scale irregular cracks and fine gritty rock grain, naturally uneven structures, no repeating grid or brickwork. Uniform soft flat lighting with no baked directional shadows, no specular highlights. No vegetation, no snow, no landscape, no horizon, no borders, no text. Seamlessly tileable on both axes, realistic geological surface detail; no separated stones or paving. This will be tiled over volumetric mountain geometry with separate procedural snow cover.
+

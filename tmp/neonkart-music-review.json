@@ -1,0 +1,65 @@
+{
+  "intro": {
+    "key": "intro",
+    "url": "http://127.0.0.1:5177/@fs/C:/Users/posca/OneDrive/Escritorio/videoimg/src/assets/neonboy-animaciones/neonkart/Neon%20Kart%20RacerINTRO.mp3",
+    "duration": 75.92,
+    "fx": 0,
+    "context": "running"
+  },
+  "volumes": {
+    "stored": {
+      "muted": false,
+      "volume": 37,
+      "musicVolume": 20
+    },
+    "music": 0.028119999915361404,
+    "volume": 37
+  },
+  "muted": {
+    "muted": true,
+    "paused": true,
+    "time": 5.010667,
+    "gain": 0,
+    "stored": {
+      "muted": true,
+      "volume": 37,
+      "musicVolume": 20
+    }
+  },
+  "loop": 0.12,
+  "countdown": {
+    "mode": "countdown",
+    "key": "city",
+    "active": 1,
+    "fx": 0.266400009393692,
+    "music": 0.005061599891632795,
+    "output": true
+  },
+  "city": {
+    "key": "city",
+    "url": "http://127.0.0.1:5177/@fs/C:/Users/posca/OneDrive/Escritorio/videoimg/src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3",
+    "duration": 186.72,
+    "gain": 0.028119999915361404
+  },
+  "selection": {
+    "sameMixer": true,
+    "oldDisposed": true,
+    "key": "intro",
+    "continued": true,
+    "volume": 37
+  },
+  "infernal": {
+    "key": "infernal",
+    "url": "http://127.0.0.1:5177/@fs/C:/Users/posca/OneDrive/Escritorio/videoimg/src/assets/neonboy-animaciones/neonkart/Turbo%20Inferno-segundonivel.mp3",
+    "duration": 140.68,
+    "active": 1
+  },
+  "layout": {
+    "left": 531,
+    "right": 799,
+    "bottom": 345.9653015136719,
+    "height": 390,
+    "width": 844
+  },
+  "errors": []
+}

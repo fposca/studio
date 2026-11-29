@@ -28,7 +28,10 @@ export function advanceRoxyPatrol(patrol, dt, player, musicPlaying, talking) {
   const travel = Math.min(distance, stepTime * 0.72);
   const x = patrol.x + dx / distance * travel;
   const z = patrol.z + dz / distance * travel;
-  if (player && Math.hypot(player.x - x, player.z - z) < 0.9) {
+  const nextDistanceToPlayer = player && Math.hypot(player.x - x, player.z - z);
+  const currentDistanceToPlayer = player && Math.hypot(player.x - patrol.x, player.z - patrol.z);
+  if (player && nextDistanceToPlayer < 1.05 &&
+      (currentDistanceToPlayer >= 1.05 || nextDistanceToPlayer <= currentDistanceToPlayer)) {
     return { ...patrol, pause: 0.45, mode: "idle" };
   }
   return { ...patrol, x, z, mode: "walk" };

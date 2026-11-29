@@ -1,0 +1,55 @@
+{
+  "report": [
+    {
+      "circuit": "city",
+      "settings": {
+        "mode": "auto",
+        "resolution": 100,
+        "shadows": "auto",
+        "frameLimit": 30,
+        "driverCamera": true,
+        "showFps": true
+      },
+      "performance": {
+        "fps": 30,
+        "frameMs": 33,
+        "tier": "medium",
+        "width": 1143,
+        "height": 515,
+        "calls": 359
+      },
+      "renderer": [
+        1143,
+        515
+      ],
+      "ready": true,
+      "externals": []
+    },
+    {
+      "circuit": "infernal",
+      "settings": {
+        "mode": "auto",
+        "resolution": 100,
+        "shadows": "auto",
+        "frameLimit": 30,
+        "driverCamera": true,
+        "showFps": true
+      },
+      "performance": {
+        "fps": 30,
+        "frameMs": 33,
+        "tier": "medium",
+        "width": 1143,
+        "height": 515,
+        "calls": 153
+      },
+      "renderer": [
+        1143,
+        515
+      ],
+      "ready": true,
+      "externals": []
+    }
+  ],
+  "errors": []
+}

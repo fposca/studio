@@ -7,9 +7,17 @@ import { advanceGuestPatrol, createGuestPatrol } from "./recordStoreGuestMotion.
 
 const ROXY_WALK_URL = new URL("../assets/neonboy-animaciones/mujer-caminando.anim.glb", import.meta.url).href;
 const ROXY_GUITAR_URL = new URL("../assets/neonboy-animaciones/mujer-tocando-guitarra.anim.glb", import.meta.url).href;
+const RULO_CH15_CLIPS = Object.freeze({
+  talk: new URL("../assets/neonboy-animaciones/capitulo15/rulo-habla.anim.glb", import.meta.url).href,
+  reveal: new URL("../assets/neonboy-animaciones/capitulo15/rulo-revela.anim.glb", import.meta.url).href,
+  speech: new URL("../assets/neonboy-animaciones/capitulo15/rulo-discurso.anim.glb", import.meta.url).href,
+  invoke: new URL("../assets/neonboy-animaciones/capitulo15/rulo-invoca.anim.glb", import.meta.url).href,
+  walk: new URL("../assets/neonboy-animaciones/capitulo15/rulo-camina.anim.glb", import.meta.url).href,
+});
+
 const GUEST_WALK_URLS = {
-  freddy: new URL("../assets/neonboy-animaciones/freddy-caminar.anim.glb", import.meta.url).href,
-  jason: new URL("../assets/neonboy-animaciones/jason-walk.anim.glb", import.meta.url).href
+  freddy: new URL("../assets/neonboy-animaciones/remplazo-fredy-caminar.glb", import.meta.url).href,
+  jason: new URL("../assets/neonboy-animaciones/reemplazo-jason-caminar.glb", import.meta.url).href
 };
 const SKELETON_DANCE_URL = new URL("../assets/neonboy-animaciones/esuqeleto-bailando.store.glb", import.meta.url).href;
 const SKELETON_IDLE_URL = new URL("../assets/neonboy-animaciones/esqueleto-sosteniendo-disco-holyFire.anim.glb", import.meta.url).href;
@@ -29,7 +37,7 @@ function inPlaceClip(source) {
   return clip;
 }
 
-export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoaded, { deferLoad = false, placements = {}, npcs = STORE_NPCS } = {}) {
+export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoaded, { deferLoad = false, placements = {}, npcs = STORE_NPCS, chapter15 = false, onRuloMoment = null, showInteractionPrompts = true } = {}) {
   const actors = new Map();
   const pending = [];
   let alive = true;
@@ -85,6 +93,45 @@ export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoad
         if (!alive) return;
       } catch { /* Idle animation remains usable if one recording cannot load. */ }
     }
+  }
+
+  async function loadChapter15Rulo(actor) {
+    const idle = await loader.loadAsync(actor.npc.model);
+    if (!alive) { disposeLoaded([idle.scene]); return; }
+    actor.modelScale = mountModel(actor, idle);
+    const idleClip = inPlaceClip(idle.animations[0]);
+    if (idleClip) {
+      actor.actions.idle = actor.mixer.clipAction(idleClip);
+      actor.actions.idle.play();
+      actor.currentAction = actor.actions.idle;
+    }
+    actor.mixer.addEventListener("finished", ({ action }) => {
+      if (!alive) return;
+      if (action === actor.actions.reveal) onRuloMoment?.("reveal-done");
+      if (action === actor.actions.invoke) onRuloMoment?.("invoke-done");
+    });
+    for (const [mode, url] of Object.entries(RULO_CH15_CLIPS)) {
+      try {
+        const asset = await loader.loadAsync(url);
+        if (alive) {
+          const clip = inPlaceClip(asset.animations[0]);
+          if (clip) {
+            clip.name = "rulo-ch15-" + mode;
+            const action = actor.mixer.clipAction(clip);
+            if (mode === "reveal" || mode === "invoke") {
+              action.setLoop(THREE.LoopOnce, 1);
+              action.clampWhenFinished = true;
+            }
+            actor.actions[mode] = action;
+          }
+        }
+        disposeLoaded([asset.scene]);
+        if (!alive) return;
+      } catch {
+        // A missing clip never prevents Rulo's original idle model from loading.
+      }
+    }
+    actor.chapter15ClipsReady = true;
   }
 
   async function loadSkeleton(actor) {
@@ -144,7 +191,10 @@ export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoad
     const marker = new THREE.Mesh(new THREE.CapsuleGeometry(0.33, 0.88, 8, 12),
       new THREE.MeshStandardMaterial({ color: npc.id === "tito" ? 0x715066 : npc.id === "roxy" ? 0x7b3d68 : 0x342f3e, roughness: 0.8 }));
     marker.position.y = 0.88;
-    marker.castShadow = true;
+    // The invisible mesh remains raycastable while its GLB is loading.
+    marker.visible = false;
+    marker.layers.set(31);
+    marker.castShadow = false;
     marker.userData.shopAction = "npc";
     marker.userData.npcId = npc.id;
     root.add(marker);
@@ -160,6 +210,13 @@ export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoad
       pending.push(() => loadRoxy(actor).catch(() => { /* Keep the labeled marker if the model cannot load. */ }));
       continue;
     }
+    if (chapter15 && npc.id === "rulo") {
+      pending.unshift(() => loadChapter15Rulo(actor).catch(() => {
+        actor.chapter15ClipsReady = true;
+      }));
+      continue;
+    }
+
     if (npc.id.startsWith("skeleton-")) {
       pending.push(() => loadSkeleton(actor).catch(() => { /* Se conserva el marcador si no carga el modelo. */ }));
       continue;
@@ -187,8 +244,11 @@ export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoad
   function getPosition(id) {
     return actors.get(id)?.root.position ?? null;
   }
+  function hasModel(id) {
+    return Boolean(actors.get(id)?.model);
+  }
 
-  function update(dt, player, activeNpc, nearbyNpc, musicPlaying = false, dancingSkeleton = null) {
+  function update(dt, player, activeNpc, nearbyNpc, musicPlaying = false, dancingSkeleton = null, ruloCue = "idle") {
     for (const actor of actors.values()) {
       let desired = actor.placement?.yaw ?? actor.npc.yaw;
       if (actor.placement) {
@@ -198,13 +258,34 @@ export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoad
       } else if (actor.npc.id === "roxy") {
         const previousX = actor.root.position.x;
         const previousZ = actor.root.position.z;
-        actor.patrol = advanceRoxyPatrol(actor.patrol, dt, player, musicPlaying, activeNpc === "roxy");
+        actor.patrol = advanceRoxyPatrol(actor.patrol, dt, player, musicPlaying,
+          activeNpc === "roxy" || chapter15 && ruloCue === "walk");
         actor.root.position.set(actor.patrol.x, 0, actor.patrol.z);
         actor.state = actor.patrol.mode;
         setActorAction(actor, actor.state === "walk" || actor.state === "guitar" ? actor.state : "idle");
         if (actor.state === "walk") desired = Math.atan2(actor.root.position.x - previousX, actor.root.position.z - previousZ);
         else if (actor.state === "guitar") desired = -Math.PI / 4;
         else if (activeNpc === "roxy" || nearbyNpc === "roxy") desired = Math.atan2(player.x - actor.root.position.x, player.z - actor.root.position.z);
+      } else if (chapter15 && actor.npc.id === "rulo") {
+        const mode = actor.chapter15ClipsReady ? ruloCue : "idle";
+        actor.state = mode;
+        setActorAction(actor, mode);
+        if (mode === "invoke") {
+          desired = Math.atan2(-10.12 - actor.root.position.x, 8 - actor.root.position.z);
+          const action = actor.actions.invoke;
+          if (!actor.portalGestureSent && action?.isRunning() && action.time >= action.getClip().duration * .56) {
+            actor.portalGestureSent = true;
+            onRuloMoment?.("invoke-gesture");
+          }
+        } else if (mode === "walk") desired = actor.root.rotation.y;
+        else if (activeNpc === "rulo" || nearbyNpc === "rulo")
+          desired = Math.atan2(player.x - actor.root.position.x, player.z - actor.root.position.z);
+        if (actor.chapter15ClipsReady && !actor.actions[mode] && (mode === "reveal" || mode === "invoke") &&
+            actor.missingCueReported !== mode) {
+          actor.missingCueReported = mode;
+          if (mode === "invoke") onRuloMoment?.("invoke-gesture");
+          onRuloMoment?.(mode === "reveal" ? "reveal-done" : "invoke-done");
+        }
       } else if (GUEST_WALK_URLS[actor.npc.id]) {
         actor.lookTime += dt;
         actor.patrol = advanceGuestPatrol(actor.patrol, dt, player, activeNpc === actor.npc.id);
@@ -222,7 +303,7 @@ export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoad
         if (activeNpc === actor.npc.id) desired = Math.atan2(player.x - actor.root.position.x, player.z - actor.root.position.z);
       }
       actor.mixer?.update(dt);
-      actor.prompt.visible = nearbyNpc === actor.npc.id && !activeNpc;
+      actor.prompt.visible = showInteractionPrompts && Boolean(actor.model) && nearbyNpc === actor.npc.id && !activeNpc;
       const difference = Math.atan2(Math.sin(desired - actor.root.rotation.y), Math.cos(desired - actor.root.rotation.y));
       actor.root.rotation.y += difference * Math.min(1, dt * 4);
     }
@@ -234,5 +315,12 @@ export function createRecordStoreNpcActors(scene, loader, clickable, disposeLoad
     loadPromise ||= pending.reduce((previous, loadActor) => previous.then(() => alive ? loadActor() : undefined), Promise.resolve());
     return loadPromise;
   };
-  return { actors, ready: deferLoad ? null : load(), load, getPosition, update, dispose: () => { alive = false; danceTemplatePromise?.then((asset) => disposeLoaded([asset.scene])).catch(() => {}); } };
+  return { actors, ready: deferLoad ? null : load(), load, getPosition, hasModel, update, dispose: () => {
+    alive = false;
+    for (const actor of actors.values()) {
+      actor.mixer?.stopAllAction();
+      if (actor.model) actor.mixer?.uncacheRoot(actor.model);
+    }
+    danceTemplatePromise?.then((asset) => disposeLoaded([asset.scene])).catch(() => {});
+  } };
 }

@@ -54,7 +54,7 @@ export default function RecordStoreConversation({ npc, node, lastChoice, onChoos
   return <div className={`record-store-conversation-overlay ${overlayClassName}`} data-line-id={lineId} data-sequence={sequenceId}>
     <section ref={dialogRef} tabIndex={-1} className="record-store-conversation" role="dialog" aria-modal="true" aria-label={`Conversación con ${npc.name}`}>
       <div className="record-store-conversation-head">
-        <span className="record-store-conversation-avatar" aria-hidden="true">{npc.avatar || (npc.id === "tito" ? "TS" : npc.id === "rulo" ? "RD" : npc.id === "roxy" ? "RX" : npc.id === "freddy" ? "FR" : npc.id === "skeleton-holy" ? "HF" : "UF")}</span>
+        <span className="record-store-conversation-avatar" aria-hidden="true">{npc.avatar || (npc.id === "tito" ? "TS" : npc.id === "rulo" ? "RD" : npc.id === "roxy" ? "RX" : npc.id === "freddy" ? "BO" : npc.id === "jason" ? "BE" : npc.id === "skeleton-holy" ? "HF" : "UF")}</span>
         <div><small>{node.kicker || `${npc.role} · 1999`}</small><h3><MessageCircle size={18} /> {npc.name}</h3></div>
         <button type="button" className="record-store-conversation-close" onClick={onClose} aria-label="Cerrar conversación"><X size={20} /></button>
       </div>

@@ -1,0 +1,185 @@
+﻿.neonkart .nk-intro{--intro-pink:#ff58ad;--intro-yellow:#ffe83e;--intro-green:#8aec42;background:#080b16;overflow:hidden;padding:clamp(24px,4vw,72px);isolation:isolate}
+.nk-intro-art{position:absolute;inset:-3%;z-index:-3;transform:translate(var(--intro-x,0px),var(--intro-y,0px));transition:transform .7s ease-out;pointer-events:none}
+.nk-intro-art>div{width:100%;height:100%;background:var(--menu-back) center/cover no-repeat;animation:nk-intro-drift 28s ease-in-out infinite alternate;will-change:transform}
+.neonkart .nk-intro>.nk-overlay-scrim{z-index:-2;background:linear-gradient(90deg,#070b16ed,#080c16c9 27%,#0b10274d 60%,#080b161c),linear-gradient(0deg,#050915eb,transparent 26%,transparent 72%,#05091570);pointer-events:none}
+.nk-intro-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 0 0,#ff58ad17,transparent 45%),radial-gradient(ellipse at 85% 100%,#8aec4212,transparent 45%)}
+.nk-intro-atmosphere>i{position:absolute;left:calc(4% + var(--particle)*6%);bottom:-8%;width:3px;height:calc(2px + var(--particle)*.5px);border-radius:3px;background:var(--intro-pink);box-shadow:0 0 12px currentColor;color:var(--intro-pink);opacity:0;animation:nk-intro-particle calc(7s + var(--particle)*.37s) linear infinite;animation-delay:calc(var(--particle)*-.79s)}
+.nk-intro-atmosphere>i:nth-child(3n){color:var(--intro-yellow);background:var(--intro-yellow)}
+.nk-intro-atmosphere>i:nth-child(3n+1){color:var(--intro-green);background:var(--intro-green)}
+.nk-intro-speedlines{position:absolute;left:-10%;right:-10%;height:2px;bottom:10%;transform:rotate(-13deg);background:linear-gradient(90deg,transparent 4%,#ff58ad75 24%,transparent 44%,#ffe83e7a 62%,transparent 74%,#8aec4255 90%,transparent);background-size:200% 100%;box-shadow:0 12px #ff58ad09,0 -11px #ffe83e08;animation:nk-intro-stream 6s linear infinite}
+.nk-intro-panel{position:relative;width:min(548px,47vw);padding:27px 30px 24px;border:1px solid #ff58ad59;border-top:3px solid var(--intro-pink);border-bottom-color:#8aec4266;border-radius:4px 24px 4px 24px;background:linear-gradient(125deg,#131020f2,#0b101beb);box-shadow:0 24px 70px #0008,-8px 0 42px #ff58ad0b,8px 0 44px #8aec420b;animation:nk-intro-reveal .65s ease-out}
+.nk-intro-panel::before{content:"";position:absolute;top:16px;right:17px;width:37px;height:37px;border-right:2px solid var(--intro-green);border-top:2px solid var(--intro-green);border-radius:0 13px 0 0;opacity:.55;pointer-events:none}
+.nk-intro-panel::after{content:"";position:absolute;bottom:0;left:26px;right:26px;height:2px;background:linear-gradient(90deg,var(--intro-pink),var(--intro-yellow),var(--intro-green));box-shadow:0 0 16px #8aec4233}
+.nk-intro-top{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:9px;font-weight:800;letter-spacing:.16em;color:#baafc5;padding-right:24px}
+.nk-intro-top>span{display:flex;align-items:center;gap:6px}.nk-intro-top i{width:4px;height:4px;background:var(--intro-pink);box-shadow:0 0 10px var(--intro-pink);transform:rotate(45deg)}
+.nk-intro-top b{font-size:8px;color:var(--intro-yellow);white-space:nowrap}
+.nk-intro-logo{display:block;width:min(315px,88%);height:118px;object-fit:contain;object-position:left center;margin:14px 0 11px;filter:drop-shadow(0 6px 18px #ff58ad28);animation:nk-intro-logo 4s ease-in-out infinite alternate}
+.nk-intro-kicker{font-size:9px;letter-spacing:.23em;font-weight:800;color:var(--intro-green);margin-bottom:8px}
+.nk-intro-panel h1{margin:0;font:900 clamp(36px,3.7vw,65px)/.95 "Barlow Condensed",Bahnschrift,sans-serif;letter-spacing:.015em;color:#f9f6ff;max-width:470px}
+.nk-intro-panel h1>span{display:flex;align-items:center;gap:20px;color:var(--intro-yellow);margin-top:5px}
+.nk-intro-checkers{width:80px;height:22px;background:repeating-conic-gradient(#ff58ad88 0% 25%,transparent 0% 50%) 50%/11px 11px;transform:skew(-18deg);mask-image:linear-gradient(90deg,#000,transparent);opacity:.8}
+.nk-intro-race-info>p{font-size:14px;line-height:1.45;font-weight:500;color:#bab9cc;max-width:450px;margin:16px 0}
+.nk-intro-stats{display:grid;grid-template-columns:.85fr .85fr 1.25fr;margin:0 0 15px;padding:12px 0;border-block:1px solid #cbc4dd21}
+.nk-intro-stats>div{padding-right:14px}.nk-intro-stats>div+div{padding-left:20px;border-left:1px solid #cbc4dd21}
+.nk-intro-stats dd{margin:0;color:var(--intro-pink);font:800 28px/1 "Barlow Condensed",Bahnschrift,sans-serif;font-variant-numeric:tabular-nums}
+.nk-intro-stats>div:nth-child(2) dd{color:var(--intro-yellow)}.nk-intro-stats>div:nth-child(3) dd{color:var(--intro-green)}
+.nk-intro-stats dt{font-size:8px;font-weight:800;letter-spacing:.16em;color:#b6adc4;margin-top:4px}
+.nk-intro-features{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.nk-intro-features span{font-size:8px;letter-spacing:.08em;font-weight:800;border:1px solid #e8daff26;border-radius:3px;padding:5px 7px;color:#d4c7e1;background:#ff58ad09}
+.neonkart .nk-intro-start{position:relative;overflow:hidden;justify-content:flex-start;gap:11px;border:1px solid #fff5b0;border-radius:3px;height:52px;background:linear-gradient(105deg,#ffe53b,#ddf348);color:#17151b;font-size:19px;letter-spacing:.055em;box-shadow:0 6px 27px #ffe83e23,inset 0 1px #fff9}
+.nk-intro-start svg{width:20px;height:20px;flex:none}.nk-intro-start>span{margin-left:auto}
+.nk-intro-start:not(:disabled)::after{content:"";position:absolute;inset:-50% auto -50% -60%;width:35%;transform:skew(-22deg);background:linear-gradient(90deg,transparent,#ffffff70,transparent);animation:nk-intro-button 5s ease-in-out infinite;pointer-events:none}
+.nk-intro-loading{display:flex;align-items:center;gap:9px;margin-top:11px;font-size:8px;font-weight:800;letter-spacing:.09em;color:#a49eaf}
+.nk-intro-loading>i{position:relative;width:54px;height:3px;background:#3a2a3f;overflow:hidden}.nk-intro-loading>i::after{content:"";display:block;width:var(--loaded);height:100%;background:var(--intro-pink);transition:width .4s}
+.nk-intro-loading.is-ready{color:var(--intro-green)}.nk-intro-loading.is-ready>i::after{background:var(--intro-green)}
+.nk-intro-controls{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:20px;font-size:10px;color:#b2adbf}.nk-intro-controls span{white-space:nowrap}.nk-intro-controls kbd{display:inline-block;border:1px solid #ff58ad40;border-bottom:2px solid #ff58ad55;padding:2px 4px;border-radius:3px;color:#f6dfef;background:#ff58ad0b;font:700 8px ui-monospace,monospace}
+.nk-intro-touch-note{display:none;font-size:9px;color:#c6b5ca;margin-top:13px;letter-spacing:.04em}
+.nk-intro-circuit{position:absolute;bottom:12%;right:4%;display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--intro-pink);padding:15px 22px;background:linear-gradient(90deg,#0a0c19d9,#0a0c1950);transform:skewY(-3deg);pointer-events:none}
+.nk-intro-circuit>span{font-size:9px;letter-spacing:.23em;font-weight:800;color:var(--intro-green)}.nk-intro-circuit strong{font:900 38px/1 "Barlow Condensed",sans-serif;color:#fff5b1;letter-spacing:.03em}.nk-intro-circuit small{font-size:8px;letter-spacing:.15em;font-weight:700;color:#d1c0d6}.nk-intro-circuit>i{height:2px;margin-top:5px;background:linear-gradient(90deg,var(--intro-pink),var(--intro-yellow),var(--intro-green));transform-origin:left;animation:nk-intro-signal 4s ease-in-out infinite alternate}
+.nk-intro-footer{position:absolute;bottom:22px;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:8px;letter-spacing:.19em;font-weight:700;color:#b2a2b9;pointer-events:none}.nk-intro-footer b{color:var(--intro-yellow);letter-spacing:.3em;font-size:9px}
+@keyframes nk-intro-drift{from{transform:scale(1.015) translate(0,0)}to{transform:scale(1.055) translate(-.6%,.25%)}}
+@keyframes nk-intro-logo{from{transform:translateY(0);filter:drop-shadow(0 5px 15px #ff58ad30)}to{transform:translateY(-3px);filter:drop-shadow(0 7px 20px #8aec422b)}}
+@keyframes nk-intro-particle{0%{transform:translate(0,0);opacity:0}18%{opacity:.6}80%{opacity:.3}100%{transform:translate(80px,-85vh);opacity:0}}
+@keyframes nk-intro-stream{to{background-position:200% 0}}
+@keyframes nk-intro-button{0%,65%{left:-60%}100%{left:150%}}
+@keyframes nk-intro-signal{from{transform:scaleX(.6);opacity:.5}to{transform:scaleX(1);opacity:1}}
+@keyframes nk-intro-reveal{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@media(pointer:coarse){.nk-intro-controls{display:none}.nk-intro-touch-note{display:block}}
+@media(max-width:1100px){.neonkart .nk-intro{padding:25px}.nk-intro-panel{width:min(470px,66vw);padding:22px}.nk-intro-top{font-size:7px;letter-spacing:.1em}.nk-intro-top b{font-size:7px}.nk-intro-logo{height:89px;margin:10px 0}.nk-intro-panel h1{font-size:43px}.nk-intro-race-info>p{font-size:12px}.nk-intro-circuit{right:3%;padding:10px 13px}.nk-intro-circuit strong{font-size:28px}.nk-intro-circuit small{font-size:7px}.nk-intro-footer{font-size:7px}.nk-intro-footer b{display:none}}
+@media(max-width:620px){.neonkart .nk-intro-start{font-size:16px;padding:0 12px;gap:7px;white-space:nowrap}.nk-intro-start>span{font-size:23px}.neonkart .nk-intro{padding:16px;justify-content:center}.nk-intro-panel{width:min(440px,100%);padding:23px}.nk-intro-panel h1{font-size:44px}.nk-intro-logo{height:105px}.nk-intro-circuit,.nk-intro-footer{display:none}.nk-intro-race-info>p{margin:13px 0}.nk-intro-checkers{height:18px}.nk-intro-controls{font-size:9px;gap:8px}.nk-intro-stats{margin-bottom:12px}}
+@media(max-height:540px) and (min-width:621px){.neonkart .nk-intro{padding:16px 23px}.nk-intro-panel{width:min(650px,85vw);padding:17px 22px 15px}.nk-intro-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:24px;align-items:center}.nk-intro-top{font-size:7px;letter-spacing:.12em}.nk-intro-logo{width:215px;height:80px;margin:8px 0}.nk-intro-kicker{font-size:7px;margin:0 0 7px}.nk-intro-panel h1{font-size:34px}.nk-intro-panel h1>span{margin-top:4px}.nk-intro-checkers{width:58px;height:15px}.nk-intro-race-info>p{font-size:11px;margin:12px 0 9px;line-height:1.35}.nk-intro-stats{padding:8px 0;margin-bottom:9px}.nk-intro-stats dd{font-size:23px}.nk-intro-stats dt{font-size:7px;letter-spacing:.08em}.nk-intro-stats>div+div{padding-left:12px}.nk-intro-features{gap:4px;margin-bottom:10px}.nk-intro-features span{font-size:7px;padding:3px 4px}.neonkart .nk-intro-start{height:40px;font-size:14px;padding:0 10px;gap:7px}.nk-intro-start svg{width:16px}.nk-intro-loading{font-size:7px;margin-top:8px;gap:6px}.nk-intro-loading>i{width:30px}.nk-intro-controls,.nk-intro-touch-note{margin-top:12px;font-size:9px}.nk-intro-circuit,.nk-intro-footer{display:none}}
+@media(max-height:700px) and (min-height:541px){.nk-intro-logo{height:85px;margin:10px 0}.nk-intro-panel{padding-top:21px;padding-bottom:18px}.nk-intro-panel h1{font-size:44px}.nk-intro-race-info>p{font-size:12px;margin:12px 0}.nk-intro-stats{padding:9px 0;margin-bottom:12px}.nk-intro-controls{margin-top:14px}.nk-intro-footer{bottom:12px}}
+@media(prefers-reduced-motion:reduce){.nk-intro-art{transform:none;transition:none}.nk-intro-art>div,.nk-intro-panel,.nk-intro-logo,.nk-intro-atmosphere>i,.nk-intro-speedlines,.nk-intro-start:not(:disabled)::after,.nk-intro-circuit>i{animation:none}.nk-intro-atmosphere>i{display:none}}
+
+.nk-space .nk-intro{--intro-pink:#d278ff;--intro-yellow:#d8b7ff;--intro-green:#7aeaff}.nk-space .nk-intro-panel{border-color:#b87aff88;border-top-color:#d28bff;border-bottom-color:#7aeaff77;background:linear-gradient(125deg,#17112cf0,#0a1126eb)}.nk-space .nk-intro-circuit{border-left-color:#bf80ff}.nk-space .nk-intro-circuit strong{color:#e6d3ff}.nk-space .nk-intro-art>div{filter:saturate(1.12) brightness(1.12)}
+
+
+
+/* Real circuit photos make each course recognizable before the race starts. */
+.neonkart .nk-intro .nk-circuit-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:1px 0 11px}
+.nk-intro .nk-circuit-select .nk-circuit-city{--preview-accent:#d68cff}
+.nk-intro .nk-circuit-select .nk-circuit-infernal{--preview-accent:#ff8c5f}
+.nk-intro .nk-circuit-select .nk-circuit-space{--preview-accent:#ae9bff}
+.neonkart .nk-intro .nk-circuit-select button{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-width:0;height:77px;overflow:hidden;padding:8px 9px;border:1px solid #b4c1d277;border-radius:8px;background:#0a1020;color:#fff;text-align:left;box-shadow:inset 0 1px #fff2,0 7px 18px #0008;transition:transform .2s,border-color .2s,box-shadow .2s}
+.neonkart .nk-intro .nk-circuit-select button::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#07101c7a 0%,transparent 36%,#050913d9 100%);pointer-events:none}
+.neonkart .nk-intro .nk-circuit-select button img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.09);transition:transform .35s,filter .35s}
+.neonkart .nk-intro .nk-circuit-select button span{font:800 8px/1.1 ui-monospace,monospace;letter-spacing:.12em;color:#e9e9f4;text-shadow:0 1px 6px #000}
+.neonkart .nk-intro .nk-circuit-select button b{display:block;position:relative;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:#fff;text-shadow:0 2px 8px #000,0 0 12px #000}
+.neonkart .nk-intro .nk-circuit-select button:hover{transform:translateY(-3px);border-color:var(--preview-accent)}
+.neonkart .nk-intro .nk-circuit-select button:hover img{transform:scale(1.08);filter:saturate(1.2) contrast(1.12)}
+.neonkart .nk-intro .nk-circuit-select button.is-selected{border-color:var(--preview-accent);box-shadow:0 0 0 1px var(--preview-accent),0 0 22px color-mix(in srgb,var(--preview-accent) 32%,transparent),inset 0 -4px var(--preview-accent)}
+.neonkart .nk-intro .nk-circuit-select button.is-selected span{color:var(--preview-accent)}
+.neonkart .nk-intro .nk-circuit-select button:focus-visible{outline:2px solid var(--preview-accent);outline-offset:3px}
+@media(max-width:620px){.neonkart .nk-intro .nk-circuit-select button{height:68px;padding:6px}.neonkart .nk-intro .nk-circuit-select button b{font-size:10px;letter-spacing:0}.neonkart .nk-intro .nk-circuit-select button span{font-size:7px}}
+@media(max-height:540px) and (min-width:621px){.neonkart .nk-intro .nk-circuit-select button{height:56px}.neonkart .nk-intro .nk-circuit-select button b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.neonkart .nk-intro .nk-circuit-select button,.neonkart .nk-intro .nk-circuit-select button img{transition:none}}
+
+
+
+.neonkart .nk-intro .nk-circuit-select .nk-circuit-name-compact{display:none}
+@media(max-height:540px) and (min-width:621px){
+  .neonkart .nk-intro .nk-circuit-select button b{font-size:10px;letter-spacing:0}
+  .neonkart .nk-intro .nk-circuit-select .nk-circuit-name-full{display:none}
+  .neonkart .nk-intro .nk-circuit-select .nk-circuit-name-compact{display:inline}
+}
+
+.nk-cemetery .nk-intro{--intro-pink:#d7ba89;--intro-yellow:#f1dca9;--intro-green:#abc9ba}
+.nk-cemetery .nk-intro-panel{border-color:#c8ae7e88;border-top-color:#dfc89f;background:linear-gradient(125deg,#24221ef0,#111922e9)}
+.nk-cemetery .nk-intro-circuit{border-left-color:#ddc395}
+.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nk-intro .nk-circuit-select .nk-circuit-cemetery{--preview-accent:#dfc89f}
+@media(max-width:620px){.neonkart .nk-intro .nk-circuit-select button{padding:5px}.neonkart .nk-intro .nk-circuit-select button b{font-size:9px}}
+
+.nk-glacier .nk-intro{--intro-pink:#78cbe5;--intro-yellow:#e6f9ff;--intro-green:#7ee7f0}
+.nk-glacier .nk-intro-panel{border-color:#a3e5f4a8;border-top-color:#d0faff;background:linear-gradient(125deg,#10253ae9,#0a2030e8)}
+.nk-glacier .nk-intro-circuit{border-left-color:#a4f2ff}.nk-glacier .nk-intro-circuit strong{color:#e1faff}
+.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nk-intro .nk-circuit-select .nk-circuit-glacier{--preview-accent:#9ceeff}
+@media(max-width:620px){.neonkart .nk-intro .nk-circuit-select button{padding:4px}.neonkart .nk-intro .nk-circuit-select button b{font-size:8px}}
+
+.nk-iguazu .nk-intro{--intro-pink:#70e7be;--intro-yellow:#f7d784;--intro-green:#b5ef86}
+.nk-iguazu .nk-intro-panel{border-color:#a5efc69c;border-top-color:#a9f5d0;background:linear-gradient(125deg,#0c2522ed,#0b1a24e7)}
+.nk-iguazu .nk-intro-circuit{border-left-color:#81f3bf}.nk-iguazu .nk-intro-circuit strong{color:#e7ffde}
+.nk-intro .nk-circuit-select .nk-circuit-iguazu{--preview-accent:#84f0b9}
+.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(3,minmax(0,1fr))}
+.neonkart .nk-intro .nk-circuit-select button{height:64px}
+@media(max-height:540px) and (min-width:621px){.neonkart .nk-intro .nk-circuit-select button{height:48px}}
+@media(max-width:620px){.neonkart .nk-intro .nk-circuit-select button{height:57px}}
+
+/* Six photo cards stay visible at common laptop and mobile landscape heights. */
+@media(max-height:820px) and (min-width:621px){
+  .neonkart .nk-intro{padding-block:14px}
+  .nk-intro-panel{padding-top:15px;padding-bottom:12px}
+  .nk-intro-logo{height:72px;margin:6px 0}
+  .nk-intro-panel h1{font-size:clamp(32px,3.1vw,46px)}
+  .nk-intro-race-info>p{font-size:11px;line-height:1.3;margin:8px 0}
+  .nk-intro-stats{padding:6px 0;margin-bottom:7px}
+  .nk-intro-stats dd{font-size:22px}
+  .nk-intro-features{gap:4px;margin-bottom:8px}
+  .nk-intro-features span{font-size:7px;padding:3px 4px}
+  .neonkart .nk-intro .nk-circuit-select{gap:5px;margin-bottom:7px}
+  .neonkart .nk-intro .nk-circuit-select button{height:51px;padding:5px 7px}
+  .neonkart .nk-intro-start{height:39px;font-size:15px}
+  .nk-intro-loading{margin-top:5px}
+  .nk-intro-controls{margin-top:9px}
+}
+@media(max-height:600px){.nk-intro-panel{max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:620px){.nk-intro-panel{max-height:calc(100dvh - 28px);overflow-y:auto;scrollbar-width:thin}}
+
+.nk-caminito .nk-intro{--intro-pink:#60b9ed;--intro-yellow:#ffdd62;--intro-green:#78d4ac}
+.nk-caminito .nk-intro-panel{border-color:#e1bb6c9c;border-top-color:#59b7f0;background:linear-gradient(125deg,#132d45ee,#0a1930eb)}
+.nk-caminito .nk-intro-circuit{border-left-color:#f3c44c}.nk-caminito .nk-intro-circuit strong{color:#ffe58b}
+.nk-intro .nk-circuit-select .nk-circuit-caminito{--preview-accent:#ffcd56}
+
+
+/* Eight circuits form a balanced four-by-two grid. */
+.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(4,minmax(0,1fr))}
+.neonkart .nk-intro .nk-circuit-select button:last-child{grid-column:auto}
+.nk-floralis .nk-intro{--intro-pink:#a8d9db;--intro-yellow:#e8d6a0;--intro-green:#a3e7c7}
+.nk-floralis .nk-intro-panel{border-color:#c8d4c0a8;border-top-color:#acd9dd;background:linear-gradient(125deg,#172f3ce9,#10212dea)}
+.nk-floralis .nk-intro-circuit{border-left-color:#abe3d5}.nk-floralis .nk-intro-circuit strong{color:#e3f4ed}
+.nk-intro .nk-circuit-select .nk-circuit-floralis{--preview-accent:#a3e4db}
+
+/* Seven circuits fit in two rows on compact screens, keeping Start in view. */
+@media(max-height:540px) and (min-width:621px){
+  .neonkart .nk-intro-panel{width:min(780px,94vw);padding:12px 16px 10px}
+  .nk-intro-layout{grid-template-columns:.74fr 1.26fr;gap:15px}
+  .nk-intro-logo{height:65px;margin:5px 0}
+  .nk-intro-panel h1{font-size:30px}
+  .nk-intro-race-info>p{font-size:10px;margin:6px 0}
+  .neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:6px}
+  .neonkart .nk-intro .nk-circuit-select button{height:43px;padding:4px}
+  .neonkart .nk-intro .nk-circuit-select button:last-child{grid-column:auto}
+  .nk-intro-controls{display:none}
+}
+@media(max-width:620px){
+  .neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .neonkart .nk-intro .nk-circuit-select button{height:52px}
+  .neonkart .nk-intro .nk-circuit-select button:last-child{grid-column:auto}
+}
+
+/* Siete Lagos uses the photo gallery and the green-blue palette of the landscape. */
+.nk-seven-lakes .nk-intro{--intro-pink:#84d6cd;--intro-yellow:#f1d68a;--intro-green:#b7e4a2}
+.nk-seven-lakes .nk-intro-panel{border-color:#afd9b5a8;border-top-color:#b8edd9;background:linear-gradient(125deg,#142d32ed,#11232bea)}
+.nk-seven-lakes .nk-intro-circuit{border-left-color:#9fd7c2}.nk-seven-lakes .nk-intro-circuit strong{color:#e0f4dc}
+.nk-intro .nk-circuit-select .nk-circuit-sevenLakes{--preview-accent:#a5e6c9}
+.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(3,minmax(0,1fr))}
+.neonkart .nk-intro .nk-circuit-select button{height:55px}
+@media(max-height:540px) and (min-width:621px){.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(3,minmax(0,1fr))}.neonkart .nk-intro .nk-circuit-select button{height:43px}}
+@media(max-width:620px){.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(3,minmax(0,1fr))}.neonkart .nk-intro .nk-circuit-select button{height:49px}}
+
+/* Puerto Madero: ten photographic previews in two rows on desktop. */
+.nk-puerto-madero .nk-intro{--intro-pink:#83d8ea;--intro-yellow:#f7d88e;--intro-green:#a1ece6}
+.nk-puerto-madero .nk-intro-panel{border-color:#9bdbe6ab;border-top-color:#b8eaf4;background:linear-gradient(125deg,#102a3bea,#0b202cec)}
+.nk-puerto-madero .nk-intro-circuit{border-left-color:#85d9e9}.nk-puerto-madero .nk-intro-circuit strong{color:#e0f8ff}
+.nk-intro .nk-circuit-select .nk-circuit-puertoMadero{--preview-accent:#8de9f0}
+.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(5,minmax(0,1fr))}
+.neonkart .nk-intro .nk-circuit-select button{height:68px}
+@media(max-height:820px) and (min-width:621px){.neonkart .nk-intro .nk-circuit-select button{height:53px}}
+@media(max-height:540px) and (min-width:621px){.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(5,minmax(0,1fr))}.neonkart .nk-intro .nk-circuit-select button{height:44px}}
+@media(max-width:620px){.neonkart .nk-intro .nk-circuit-select{grid-template-columns:repeat(5,minmax(0,1fr))}.neonkart .nk-intro .nk-circuit-select button{height:49px}}
+
+/* Puerto Madryn: Atlantic blue, warm limestone and clear coastal photography. */
+.nk-puerto-madryn .nk-intro{--intro-pink:#7dd6e5;--intro-yellow:#f0d49b;--intro-green:#9ce4ca}
+.nk-puerto-madryn .nk-intro-panel{border-color:#a8d9dabc;border-top-color:#d5ecdc;background:linear-gradient(125deg,#102d3dea,#0c2531e9)}
+.nk-puerto-madryn .nk-intro-circuit{border-left-color:#74d6df}.nk-puerto-madryn .nk-intro-circuit strong{color:#e8faf7}
+.nk-intro .nk-circuit-select .nk-circuit-puertoMadryn{--preview-accent:#89e0d8}

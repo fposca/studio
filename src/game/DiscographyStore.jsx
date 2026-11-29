@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { receiveCombatDamage } from "./combatHeartsLogic.js";
-import { ArrowLeft, Backpack, ChevronLeft, Coins, Disc3, Film, Headphones, MapPinned, Minimize2, Music2, Pin, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Backpack, BookOpen, ChevronLeft, Coins, Disc3, Film, Headphones, MapPinned, Minimize2, Music2, Pin, Play, Volume2, VolumeX } from "lucide-react";
+import GameToolbar from "./GameToolbar.jsx";
 import InteractionPrompt from "./InteractionPrompt.jsx";
 import NeonUniverseMap from "./NeonUniverseMap.jsx";
 import UniverseInventory from "./UniverseInventory.jsx";
@@ -45,10 +46,16 @@ import { CATHEDRAL_LAYOUT } from "./cathedralLayout.js";
 import { normalizeThroneProgress, advanceThrone, throneObjective, THRONE_CONDUCTORS, THRONE_MAX_HEALTH } from "./throneQuest.js";
 import { THRONE_LAYOUT } from "./throneLayout.js";
 import { normalizeBuenosAiresProgress, advanceBuenosAires, buenosAiresObjective } from "./buenosAiresQuest.js";
-import { normalizeChapter15Progress, advanceChapter15, CHAPTER15_EVIDENCE } from "./chapter15Quest.js";
+import { normalizeChapter15Progress, advanceChapter15, chapter15DiaryTask, CHAPTER15_EVIDENCE } from "./chapter15Quest.js";
 import { CHAPTER15_DIALOGUES } from "./chapter15Dialogues.js";
+import { CHAPTER16_DIALOGUES, chapter16VoiceUrl } from "./chapter16Dialogues.js";
+import { createChapter16Music } from "./chapter16Music.js";
+import { advanceChapter16, normalizeChapter16Progress } from "./chapter16Quest.js";
+import { Chapter16Hud, Chapter16Dialogue, Chapter16Notice, Chapter16Ending, Chapter16Diary } from "./Chapter16Ui.jsx";
+import { CHAPTER16_EPILOGUE_DIALOGUES, chapter16EpilogueSongUrl } from "./chapter16Epilogue.js";
+import { EpilogueHud, EpilogueDialogue, EpilogueFinale, Chapter16FinalCredits } from "./Chapter16Epilogue.jsx";
 import { createChapter15Audio, CHAPTER15_AUDIO_MUTE_KEY } from "./chapter15Audio.js";
-import { Chapter15Mission, Chapter15Dialogue, Chapter15Console, Chapter15Diary } from "./Chapter15Ui.jsx";
+import { Chapter15Mission, Chapter15Dialogue, Chapter15Console, Chapter15Diary, Chapter15Actions, Chapter15DiaryGuide, Chapter15Notice } from "./Chapter15Ui.jsx";
 import { BUENOS_AIRES_SYNCHRONIZATION_DIALOGUE, cityDialogueLines } from "./buenosAiresDialogues.js";
 import { VIGILANTE_CHECKPOINT, VIGILANTE_MAX_HEALTH, vigilanteShielded } from "./buenosAiresVigilanteCombat.js";
 import { BUENOS_AIRES_LAYOUT } from "./buenosAiresLayout.js";
@@ -100,6 +107,7 @@ import "./buenosAires.css";
 import "./chapter15.css";
 import "./discographyStore.css";
 import "./storeInvasion.css";
+import "./gameHud.css";
 
 const LazyRecordStoreScene = lazy(() => import("./RecordStoreScene.jsx"));
 function RecordStoreScene(props) {
@@ -271,16 +279,36 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
   const [cityProgress,setCityProgress]=useState(()=>normalizeBuenosAiresProgress(initialSession?.cityProgress,Boolean(initialSession?.throneProgress?.completed)));
   const cityProgressRef=useRef(cityProgress);cityProgressRef.current=cityProgress;
   const [chapter15Progress,setChapter15Progress]=useState(()=>normalizeChapter15Progress(initialSession?.chapter15Progress,Boolean(initialSession?.cityProgress?.completed)));
+  const [chapter16Progress,setChapter16Progress]=useState(()=>normalizeChapter16Progress(initialSession?.chapter16Progress,Boolean(initialSession?.chapter15Progress?.completed)));
+  const chapter16ProgressRef=useRef(chapter16Progress);chapter16ProgressRef.current=chapter16Progress;
+  const chapter16PlayerRef=useRef(initialSession?.positions?.["chapter16-heart"] ?? null);
+  const [chapter16Panel,setChapter16Panel]=useState(()=>initialSession?.scene==="chapter16-heart" && !initialSession?.chapter16Progress?.introSeen ? {kind:"intro",index:0} : null);
+  const [chapter16Notice,setChapter16Notice]=useState(null);
+  const [chapter16DiaryOpen,setChapter16DiaryOpen]=useState(false);
+  const [chapter16EndingOpen,setChapter16EndingOpen]=useState(false);
+  const [chapter16Closing,setChapter16Closing]=useState(false);
+  const [chapter16CameraSkip,setChapter16CameraSkip]=useState(0);
+  const epiloguePlayerRef=useRef(initialSession?.positions?.["epilogue-store"] ?? null);
+  const [epiloguePanel,setEpiloguePanel]=useState(()=>initialSession?.scene==="epilogue-store" && !initialSession?.chapter16Progress?.epilogueSeen ? {kind:"arrival",index:0} : null);
+  const [epilogueFinale,setEpilogueFinale]=useState(false);
+  const [epilogueCreditsOpen,setEpilogueCreditsOpen]=useState(false);
+  const chapter16MusicRef=useRef(null);
   const chapter15ProgressRef=useRef(chapter15Progress);chapter15ProgressRef.current=chapter15Progress;
   const [chapter15Panel,setChapter15Panel]=useState(()=>initialSession?.scene==="chapter15-studio"&&!initialSession?.chapter15Progress?.arrived?{kind:"arrival",index:0}:null);
   const [chapter15Notice,setChapter15Notice]=useState(null);
+  const [chapter15ReadyScene, setChapter15ReadyScene] = useState(null);
+  const [chapter15Guide, setChapter15Guide] = useState(null);
+  const diaryTask = chapter15DiaryTask(chapter15Progress);
+  const [chapter15RevealReady,setChapter15RevealReady]=useState(false);
+  const [chapter15InvokeReady,setChapter15InvokeReady]=useState(false);
+
   const chapter15AudioRef=useRef(null);
   const [chapter15AudioMuted,setChapter15AudioMuted]=useState(() => {
     try { return localStorage.getItem(CHAPTER15_AUDIO_MUTE_KEY) === "true"; } catch { return false; }
   });
   useEffect(() => {
     if (!activeScene.startsWith("chapter15-")) return undefined;
-    const audio=createChapter15Audio({ ambient: activeScene === "chapter15-studio" });
+    const audio=createChapter15Audio({ ambient: true });
     chapter15AudioRef.current=audio;
     return () => { audio.dispose(); if (chapter15AudioRef.current === audio) chapter15AudioRef.current=null; };
   }, [activeScene]);
@@ -350,6 +378,17 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
   const [parthenonBossStatus, setParthenonBossStatus] = useState({ phase: "idle", health: 6, maxHealth: 6, petrification: 0, phaseNumber: 1 });
   const parthenonBossApiRef = useRef(null);
   const [combatHearts, setCombatHearts] = useState(initialSession?.combatHearts ?? 3);
+  useEffect(() => {
+    if (activeScene !== "chapter16-heart") return undefined;
+    const music = createChapter16Music(); chapter16MusicRef.current = music; music.unlock();
+    return () => { music.dispose(); if (chapter16MusicRef.current === music) chapter16MusicRef.current = null; };
+  }, [activeScene]);
+  useEffect(() => {
+    if (activeScene !== "chapter16-heart") return;
+    chapter16MusicRef.current?.setStage(chapter16Progress.defeated ? "contained" : chapter16Progress.anomalyAwake ? "resolution" : chapter16Progress.bossIntroduced ? "combat" : "exploration",
+      paused || mapOpen || inventoryOpen || Boolean(chapter16Panel) || combatHearts === 0);
+  }, [activeScene, chapter16Progress.defeated, chapter16Progress.anomalyAwake, chapter16Progress.bossIntroduced, paused, mapOpen, inventoryOpen, chapter16Panel, combatHearts]);
+
   const combatHeartsRef = useRef(combatHearts);
   combatHeartsRef.current = combatHearts;
   const [damageTick, setDamageTick] = useState(0);
@@ -431,8 +470,8 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
   const currentTrack = listening ? tracks[trackIndex] : null;
   const listenerStatus = !currentTrack ? "STANDBY" : ({ playing: "ON AIR", paused: "PAUSA", stopped: "STOP", ready: "LISTO", native: "VIDEO" })[listenerPlayback] || "CARGANDO";
   const roxyPlaying = jukeboxOpen ? jukeboxPlaying : Boolean(outsideVideo?.playing);
-  const inventoryItems = useMemo(() => getUniverseInventory({ masterTape, clubQuest, storyProgress, credits, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, cityProgress, chapter15Progress }),
-    [masterTape, clubQuest, storyProgress, credits, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, cityProgress, chapter15Progress]);
+  const inventoryItems = useMemo(() => getUniverseInventory({ masterTape, clubQuest, storyProgress, credits, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, cityProgress, chapter15Progress, chapter16Progress }),
+    [masterTape, clubQuest, storyProgress, credits, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, cityProgress, chapter15Progress, chapter16Progress]);
   const storeInvaded = Boolean(matrixProgress.archiveRead && (matrixProgress.returnedHome || activeScene === "store"));
   const storeAltered = arcadeProgress.recordStoreFutureVisionSeen || storeInvaded;
   const dialogueContext = { masterTape, clubQuest, credits,
@@ -470,6 +509,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
     ...(throneProgress.completed ? ["buenos-aires-2049"] : []),
      ...(cityProgress.completed ? ["chapter15-studio"] : []),
      ...(chapter15Progress.tapeTaken ? ["chapter15-store"] : []),
+     ...(chapter15Progress.chapter16Unlocked ? ["chapter16-heart"] : []),
   ])];
   const clubNoticePanel = clubNotice && <div className="club-unlock-notice" role="status">
     <strong>{clubNotice}</strong><button type="button" onClick={() => setClubNotice(null)} aria-label="Cerrar aviso del club">×</button>
@@ -833,6 +873,76 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
     if (event === "shield-node" && next.shieldNodes.length > before.shieldNodes.length)
       setThroneMessage(next.shieldActive ? "Foco dimensional destruido: " + next.shieldNodes.length + "/3." : "ESCUDO FRACTURADO. El Soberano vuelve a ser vulnerable.");
   }
+  function commitChapter16(event, sceneOverride = null) {
+    const next = advanceChapter16(chapter16ProgressRef.current, event, chapter15ProgressRef.current.completed);
+    chapter16ProgressRef.current = next; setChapter16Progress(next);
+    if (gameSnapshotRef.current) onAutosave?.({ ...gameSnapshotRef.current(), chapter16Progress: next, scene: sceneOverride || activeScene });
+    return next;
+  }
+  function handleChapter16Event(event) {
+    if (event === "visual-contained") { finishChapter16Closure(); return; }
+    const before = chapter16ProgressRef.current;
+    if (event === "ch16-path") {
+      if (!before.visionActive) { setChapter16Notice("Activá Visión de Frecuencia con C: las rutas falsas se desvanecen."); return; }
+      commitChapter16("path-see"); setChapter16Notice("CAMINO VERDADERO REVELADO / Seguí el puente central de energía."); return;
+    }
+    if (event === "ch16-tape") { commitChapter16("tape-take"); setChapter16Notice("CINTA ORIGINAL RECUPERADA / Guardada en el inventario."); return; }
+    if (event === "ch16-device") { commitChapter16("chamber-enter"); setChapter16Notice("CINTA INSERTADA / Reproducí las tres formas de la secuencia."); return; }
+    if (event.startsWith("ch16-pattern-")) event = "pattern:" + event.slice(13);
+    if (event.startsWith("ch16-final-")) event = "final:" + event.slice(11);
+    if (event === "shield-miss") { setChapter16Notice(before.visionActive ? "El resonador oscila fuera de fase. Esperá la onda luminosa y volvé a lanzar." : "Activá Visión de Frecuencia para ver la ventana del resonador."); return; }
+    const next = commitChapter16(event);
+    if (event === "boss-intro" && !before.bossIntroduced) setChapter16Panel({kind:"encounter",index:0});
+    if (event === "orb-rulo" && before.bossHealth > 6 && next.bossHealth === 6) setChapter16Panel({kind:"shield",index:0});
+    if (event === "orb-rulo" && !before.anomalyAwake && next.anomalyAwake) setChapter16Panel({kind:"anomaly",index:0});
+    if (event === "shield-break" && !before.shieldBroken && next.shieldBroken) setChapter16Notice("ESCUDO FRACTURADO / Rulo vuelve a ser vulnerable.");
+    if (event.startsWith("pattern:")) setChapter16Notice(next.patternKnown ? "PATRÓN ORIGINAL RECUPERADO / RESONANCIA DE NEONBOY IDENTIFICADA" : next.patternInput.length ? `PULSO ${next.patternInput.length}/3 / Continuá con la siguiente forma.` : "Patron incorrecto. Observá las formas e intenta de nuevo.");
+    if (event.startsWith("final:")) setChapter16Notice(next.finalReady ? "INTERFERENCIA ESTABLE / Apunta al núcleo y lanza el Orbe Neon." : next.finalInput.length ? `MELODÍA FINAL ${next.finalInput.length}/3` : "La secuencia se reinició. Podés reintentar sin repetir el combate.");
+    if (event === "core-hit" && !before.defeated && next.defeated) setChapter16Panel({kind:"defeat",index:0});
+  }
+  function advanceEpilogueDialogue() {
+    if (!epiloguePanel) return;
+    const lines = CHAPTER16_EPILOGUE_DIALOGUES[epiloguePanel.kind];
+    if (epiloguePanel.index < lines.length - 1) { setEpiloguePanel({...epiloguePanel,index:epiloguePanel.index+1}); return; }
+    const kind = epiloguePanel.kind; setEpiloguePanel(null);
+    if (kind === "arrival") commitChapter16("epilogue-enter");
+    if (["tito","roxy","hugo"].includes(kind)) commitChapter16("epilogue-talk:"+kind);
+    if (kind === "farewell") { commitChapter16("epilogue-farewell"); setChapter16Notice("CONEXIÓN ESTABLE / La Desconectada regresó a 2049."); }
+    if (kind === "song") { commitChapter16("epilogue-song"); setEpilogueFinale(true); }
+  }
+  function interactEpilogue(target) {
+    if (epiloguePanel || epilogueFinale || epilogueCreditsOpen) return;
+    if (target === "epilogue-portal" || target === "desconectada") { if (chapter16ProgressRef.current.epilogueTalked.length === 3 && !chapter16ProgressRef.current.farewellSeen) setEpiloguePanel({kind:"farewell",index:0}); else if (!chapter16ProgressRef.current.farewellSeen) setChapter16Notice("La Desconectada espera a que termines de hablar con los demás."); return; }
+    if (target === "jukebox") {
+      if (!chapter16ProgressRef.current.farewellSeen) { setChapter16Notice("Primero hablá con los demás y despedite de la Desconectada."); return; }
+      setEpiloguePanel({kind:"song",index:0}); return;
+    }
+    if (["tito","roxy","hugo"].includes(target)) setEpiloguePanel({kind:target,index:0});
+  }
+  useEffect(() => {
+    if (!epilogueFinale || activeScene !== "epilogue-store") return undefined;
+    const audio = chapter16EpilogueSongUrl ? new Audio(chapter16EpilogueSongUrl) : null;
+    if (audio) { audio.volume = .58; void audio.play().catch(() => {}); }
+    const timer = window.setTimeout(() => { setEpilogueFinale(false); setEpilogueCreditsOpen(true); }, 7200);
+    return () => { window.clearTimeout(timer); audio?.pause(); };
+  }, [epilogueFinale, activeScene]);
+  function finishChapter16Closure() { setChapter16Closing(false); setChapter16EndingOpen(true); }
+  function advanceChapter16Dialogue() {
+    if (!chapter16Panel) return;
+    const lines = CHAPTER16_DIALOGUES[chapter16Panel.kind];
+    if (chapter16Panel.index < lines.length - 1) { setChapter16Panel({...chapter16Panel,index:chapter16Panel.index+1}); return; }
+    const kind = chapter16Panel.kind; setChapter16Panel(null);
+    if (kind === "intro") commitChapter16("intro-seen");
+    if (kind === "defeat") { commitChapter16("complete"); setChapter16Closing(true); }
+  }
+  useEffect(() => {
+    const line = CHAPTER16_DIALOGUES[chapter16Panel?.kind]?.[chapter16Panel?.index];
+    const url = line && chapter16VoiceUrl(line.audioId);
+    if (!url || activeScene !== "chapter16-heart") return undefined;
+    const audio = new Audio(url); audio.volume = .8; void audio.play().catch(() => {});
+    return () => audio.pause();
+  }, [chapter16Panel?.kind, chapter16Panel?.index, activeScene]);
+  useEffect(() => { if (!chapter16Notice) return undefined; const timer=window.setTimeout(()=>setChapter16Notice(null),4200); return ()=>window.clearTimeout(timer); },[chapter16Notice]);
   function commitChapter15(event, sceneOverride = null) {
     const before = chapter15ProgressRef.current;
     const next = advanceChapter15(before, event, cityProgressRef.current.completed);
@@ -842,24 +952,71 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       onAutosave?.({ ...gameSnapshotRef.current(), cityProgress: cityProgressRef.current, chapter15Progress: next, scene: sceneOverride || activeScene });
     return next;
   }
+  useEffect(() => { setChapter15ReadyScene(null); setChapter15Guide(null); }, [activeScene]);
+  useEffect(() => {
+    if (activeScene !== "chapter15-store" || chapter15ReadyScene !== activeScene || !diaryTask ||
+        chapter15Panel || paused || mapOpen || inventoryOpen || chapter15Progress.diaryHintsSeen.includes(diaryTask.id)) return;
+    const timer = window.setTimeout(() => {
+      setChapter15Notice(null);
+      setChapter15Guide(diaryTask);
+      commitChapter15("diary-hint:" + diaryTask.id);
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [activeScene, chapter15ReadyScene, diaryTask?.id, chapter15Progress.diaryHintsSeen, chapter15Panel, paused, mapOpen, inventoryOpen]);
+  function openChapter15Diary() {
+    const task = chapter15DiaryTask(chapter15ProgressRef.current);
+    if (task) commitChapter15("diary-hint:" + task.id);
+    setChapter15Guide(null); setChapter15Notice(null);
+    setChapter15Panel({ kind: "diary" });
+  }
   function chapter15SceneReady(inStudio) {
+    setChapter15ReadyScene(inStudio ? "chapter15-studio" : "chapter15-store");
     // Includes saves made before this conversation existed. Persist on showing,
     // so closing it, re-entering, or reloading never repeats the arrival.
     const progress = chapter15ProgressRef.current;
-    if (inStudio || !progress.storeEntered || progress.storeArrivalSeen) return;
+    if (inStudio || !progress.storeEntered) return;
+    if (progress.storeArrivalSeen) {
+      if (progress.ruloEscaped && !progress.completed) setChapter15Panel({ kind: "ruloFinal", index: 0 });
+      else if (progress.portalInvoking && !progress.ruloDeparture) {
+        setChapter15InvokeReady(false);
+        setChapter15Panel({ kind: "ruloFarewell", index: 0 });
+      }
+      else if (progress.revelationStarted && !progress.revelationFinished) {
+        setChapter15RevealReady(false);
+        setChapter15Panel({ kind: "ruloReveal", index: 0 });
+      }
+      return;
+    }
     commitChapter15("store-arrival-seen", "chapter15-store");
     setChapter15Notice(null);
     setChapter15Panel({ kind: "storeArrival", index: 0 });
   }
   function advanceChapter15Dialogue() {
     if (!chapter15Panel || !CHAPTER15_DIALOGUES[chapter15Panel.kind]) return;
+    if (chapter15Panel.kind === "ruloReveal" && chapter15Panel.index === 0 && !chapter15RevealReady) return;
+    if (chapter15Panel.kind === "ruloFarewell" && chapter15Panel.index === 0 && !chapter15InvokeReady) return;
     const lines = CHAPTER15_DIALOGUES[chapter15Panel.kind];
     if (chapter15Panel.index < lines.length - 1) {
       setChapter15Panel({ ...chapter15Panel, index: chapter15Panel.index + 1 }); return;
     }
     if (chapter15Panel.kind === "hugo") commitChapter15("hugo-talk");
     if (["tito", "roxy", "rulo"].includes(chapter15Panel.kind)) commitChapter15("talk:" + chapter15Panel.kind);
-    if (chapter15Panel.kind === "compare") commitChapter15("compare");
+    if (chapter15Panel.kind === "compare") { commitChapter15("compare"); setChapter15Panel({ kind: "diary" }); return; }
+    if (chapter15Panel.kind === "titoClear") commitChapter15("tito-clear");
+    if (chapter15Panel.kind === "roxyClear") commitChapter15("roxy-clear");
+    if (chapter15Panel.kind === "tapeProof") { commitChapter15("tape-proof"); setChapter15Panel({ kind: "diary" }); return; }
+    if (chapter15Panel.kind === "ruloConfront") {
+      commitChapter15("confront-start"); commitChapter15("reveal-start");
+      setChapter15RevealReady(false);
+      setChapter15Panel({ kind: "ruloReveal", index: 0 }); return;
+    }
+    if (chapter15Panel.kind === "ruloReveal") {
+      commitChapter15("reveal-finish");
+      setChapter15Panel({ kind: "ruloReactions", index: 0 }); return;
+    }
+    if (chapter15Panel.kind === "ruloReactions") { setChapter15Notice("La rockola responde a la señal. Acercate y examiná su cristal."); }
+    if (chapter15Panel.kind === "ruloFarewell") { commitChapter15("rulo-depart"); setChapter15Panel(null); return; }
+    if (chapter15Panel.kind === "ruloFinal") { commitChapter15("chapter-complete"); setChapter15Panel({ kind: "ending" }); return; }
     setChapter15Panel(null);
   }
   function examineChapter15(id) {
@@ -897,7 +1054,19 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
     if (!chapter15ProgressRef.current.evidence.includes(id)) {
       setChapter15Notice("Antes de preguntarle, busc\u00e1 una evidencia cerca de " + id.toUpperCase() + "."); return;
     }
-    setChapter15Notice(null); setChapter15Panel({ kind: id, index: 0 });
+    const progress = chapter15ProgressRef.current;
+    if (id === "rulo" && progress.ruloEscaped) { setChapter15Notice("Rulo ya cruzó la última puerta."); return; }
+    let kind = id;
+    if (progress.compared) {
+      if (id === "tito") kind = "titoClear";
+      if (id === "roxy") kind = "roxyClear";
+      if (id === "rulo") {
+        if (!progress.tapeProofSeen) { setChapter15Panel({ kind: "diary" }); return; }
+        kind = progress.revelationStarted && !progress.revelationFinished ? "ruloReveal" :
+          progress.revelationFinished ? "ruloReactions" : "ruloConfront";
+      }
+    }
+    setChapter15Notice(null); setChapter15Panel({ kind, index: 0 });
   }
   function handleChapter15Mix(event) {
     const before = chapter15ProgressRef.current;
@@ -911,6 +1080,46 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
   function compareChapter15Evidence() {
     if (chapter15ProgressRef.current.evidence.length !== 3 || chapter15ProgressRef.current.talked.length !== 3) return;
     setChapter15Panel({ kind: "compare", index: 0 });
+  }
+  function inspectChapter15TapeProof() {
+    const p = chapter15ProgressRef.current;
+    if (!p.titoCleared || !p.roxyCleared || p.tapeProofSeen) return;
+    setChapter15Panel({ kind: "tapeProof", index: 0 });
+  }
+  function chapter15RuloMoment(moment) {
+    if (moment === "reveal-done") setChapter15RevealReady(true);
+    if (moment === "invoke-gesture" || moment === "invoke-done") {
+      if (!chapter15ProgressRef.current.portalOpen) {
+        commitChapter15("portal-open", "chapter15-store");
+        playChapter15Resonance();
+      }
+      if (moment === "invoke-done") setChapter15InvokeReady(true);
+    }
+  }
+  function skipChapter15Cinematic() {
+    if (chapter15Panel?.kind === "ruloReveal") setChapter15RevealReady(true);
+    if (chapter15Panel?.kind === "ruloFarewell") {
+      if (!chapter15ProgressRef.current.portalOpen) commitChapter15("portal-open", "chapter15-store");
+      setChapter15InvokeReady(true);
+    }
+  }
+  function chapter15RuloEscaped() {
+    if (chapter15ProgressRef.current.ruloEscaped) return;
+    commitChapter15("rulo-escaped", "chapter15-store");
+    setChapter15Panel({ kind: "ruloFinal", index: 0 });
+  }
+  function interactChapter15Jukebox() {
+    playChapter15Resonance();
+    const p = chapter15ProgressRef.current;
+    if (p.completed) { enterScenario("chapter16-heart"); return; }
+    if (p.revelationFinished && !p.ruloDeparture) {
+      if (!p.portalInvoking) commitChapter15("portal-invoke");
+      setChapter15InvokeReady(false);
+      setChapter15Notice(null);
+      setChapter15Panel({ kind: "ruloFarewell", index: 0 });
+      return;
+    }
+    setChapter15Notice(p.portalOpen ? "La última puerta sigue abierta." : "La rockola emite una resonancia que la cinta alterada parece reconocer.");
   }
   function commitCity(event) {
     const next = advanceBuenosAires(cityProgressRef.current, event, Boolean(throneProgressRef.current.completed));
@@ -1477,6 +1686,12 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       storePlayerRef.current={x:0,z:storeInvasionProgressRef.current.transmissionOff?-5.5:-2,yaw:Math.PI,viewYaw:0};
       setInvasionPanel(null);setInvasionCrateHeld(false);setCombatRetryKey(key=>key+1);return;
     }
+    if(activeScene==="chapter16-heart"){
+      commitChapter16(chapter16ProgressRef.current.anomalyAwake ? "retry-final" : "retry");
+      chapter16PlayerRef.current={x:0,z:-17.1,yaw:Math.PI,viewYaw:0};
+      setChapter16Panel(null);setChapter16DiaryOpen(false);setChapter16Notice("CHECKPOINT / ARENA FINAL. La cinta y el patrón se conservaron.");
+      setCombatRetryKey(key=>key+1);return;
+    }
     if(activeScene==="buenos-aires-2049"){
       commitCity("vigilante-retry"); cityPlayerRef.current={...VIGILANTE_CHECKPOINT};
       setCityDialogue(null);setCityNotice(null);setCityInterference(false);setCityCombatHint(null);
@@ -1778,8 +1993,8 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
 
   gameSnapshotRef.current = () => ({
     scene: activeScene === "frequency" ? "arcade" : activeScene, credits: creditsRef.current, selectedId, activeGroup,
-    storyProgress, studioProgress, masterTape, clubQuest, rikyProgress, friendsProgress, arcadeProgress, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, storeInvasionProgress, chapter10Progress, underworldProgress, cathedralProgress, throneProgress, cityProgress, chapter15Progress, combatHearts, mapUnlocks: unlockedScenarios,
-    positions: { "buenos-aires-2049": cityPlayerRef.current, "chapter15-studio": chapter15StudioPlayerRef.current, "chapter15-store": chapter15StorePlayerRef.current, store: storePlayerRef.current, studio: studioPlayerRef.current, club: clubPlayerRef.current, arcade: arcadePlayerRef.current, rooftop: rooftopPlayerRef.current, "lost-ship": lostShipPlayerRef.current, parthenon: parthenonPlayerRef.current, matrix: matrixPlayerRef.current, underworld: underworldPlayerRef.current, cathedral: cathedralPlayerRef.current, "abyss-throne": thronePlayerRef.current },
+    storyProgress, studioProgress, masterTape, clubQuest, rikyProgress, friendsProgress, arcadeProgress, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, storeInvasionProgress, chapter10Progress, underworldProgress, cathedralProgress, throneProgress, cityProgress, chapter15Progress, chapter16Progress, combatHearts, mapUnlocks: unlockedScenarios,
+    positions: { "epilogue-store": epiloguePlayerRef.current, "buenos-aires-2049": cityPlayerRef.current, "chapter15-studio": chapter15StudioPlayerRef.current, "chapter15-store": chapter15StorePlayerRef.current, "chapter16-heart": chapter16PlayerRef.current, store: storePlayerRef.current, studio: studioPlayerRef.current, club: clubPlayerRef.current, arcade: arcadePlayerRef.current, rooftop: rooftopPlayerRef.current, "lost-ship": lostShipPlayerRef.current, parthenon: parthenonPlayerRef.current, matrix: matrixPlayerRef.current, underworld: underworldPlayerRef.current, cathedral: cathedralPlayerRef.current, "abyss-throne": thronePlayerRef.current },
   });
   function advanceStoreStep(event) {
     const next = advanceStoreInvestigation(arcadeProgressRef.current, event);
@@ -1807,7 +2022,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
     if (!onAutosave) return undefined;
     const timer = window.setTimeout(() => onAutosave(gameSnapshotRef.current?.()), 700);
     return () => window.clearTimeout(timer);
-  }, [onAutosave, activeScene, credits, selectedId, activeGroup, storyProgress, studioProgress, masterTape, clubQuest, rikyProgress, friendsProgress, arcadeProgress, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, storeInvasionProgress, chapter10Progress, underworldProgress, cathedralProgress, throneProgress, cityProgress, chapter15Progress, combatHearts, mapUnlocks]);
+  }, [onAutosave, activeScene, credits, selectedId, activeGroup, storyProgress, studioProgress, masterTape, clubQuest, rikyProgress, friendsProgress, arcadeProgress, rooftopProgress, lostShipProgress, parthenonProgress, matrixProgress, storeInvasionProgress, chapter10Progress, underworldProgress, cathedralProgress, throneProgress, cityProgress, chapter15Progress, chapter16Progress, combatHearts, mapUnlocks]);
   useEffect(() => () => onAutosave?.(gameSnapshotRef.current?.()), [onAutosave]);
   useEffect(() => {
     if (!onAutosave) return undefined;
@@ -1972,12 +2187,28 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
   useEffect(() => {
 
     const onKeyDown = (event) => {
+      if (activeScene === "chapter16-heart" && (event.code === "KeyJ" || event.code === "Escape" && chapter16DiaryOpen) && !event.repeat && !paused && !mapOpen && !inventoryOpen && !chapter16Panel) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        setChapter16DiaryOpen(open => event.code === "KeyJ" ? !open : false);
+        return;
+      }
+      if (activeScene.startsWith("chapter15-") && event.code === "KeyJ" && !event.repeat &&
+          !paused && !mapOpen && !inventoryOpen && (!chapter15Panel || chapter15Panel.kind === "diary") &&
+          !/^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName || "") && !event.target?.isContentEditable) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (chapter15Panel) setChapter15Panel(null); else openChapter15Diary();
+        return;
+      }
       if (activeScene.startsWith("chapter15-") && chapter15Panel && event.code === "KeyE" && !event.repeat) {
         if (CHAPTER15_DIALOGUES[chapter15Panel.kind]) { event.preventDefault(); event.stopImmediatePropagation(); advanceChapter15Dialogue(); }
         return;
       }
       if (activeScene.startsWith("chapter15-") && chapter15Panel && event.code === "Escape") {
-        event.preventDefault(); event.stopImmediatePropagation(); setChapter15Panel(null); return;
+        event.preventDefault(); event.stopImmediatePropagation();
+        if ((chapter15Panel.kind === "ruloReveal" && !chapter15RevealReady) ||
+            (chapter15Panel.kind === "ruloFarewell" && !chapter15InvokeReady)) skipChapter15Cinematic();
+        else if (chapter15Panel.kind !== "ruloFinal") setChapter15Panel(null);
+        return;
       }
       if (combatHearts === 0 && (activeScene === "lost-ship" || activeScene === "parthenon" || activeScene === "matrix" || activeScene === "underworld" || activeScene === "abyss-throne" || activeScene === "buenos-aires-2049" || (activeScene === "store" && storeInvaded))) return;
       if (activeScene === "frequency" && event.key === "Escape" && !paused) {
@@ -2052,7 +2283,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [onClose, standalone, jukeboxOpen, activeVideoIndex, conversation, archiveOpen, sessionsOpen, studioWorkbench, studioAnalyzerOpen, studioAnomalyPhase, clubMessage, arcadeMessage, studioMessage, mapOpen, inventoryOpen, activeScene, paused, onPause, concertPhase, gameOpen, frequencyPhase, rooftopPuzzle, lostShipPanel, parthenonPanel, invasionPanel, chapter10Sequence, chapter15Panel, storeInvaded, combatHearts, underworldDialogue, underworldMessage, cathedralDialogue, cathedralFinalOpen, cathedralMessage]);
+  }, [onClose, standalone, jukeboxOpen, activeVideoIndex, conversation, archiveOpen, sessionsOpen, studioWorkbench, studioAnalyzerOpen, studioAnomalyPhase, clubMessage, arcadeMessage, studioMessage, mapOpen, inventoryOpen, activeScene, paused, onPause, concertPhase, gameOpen, frequencyPhase, rooftopPuzzle, lostShipPanel, parthenonPanel, invasionPanel, chapter10Sequence, chapter15Panel, chapter16Panel, chapter16DiaryOpen, storeInvaded, combatHearts, underworldDialogue, underworldMessage, cathedralDialogue, cathedralFinalOpen, cathedralMessage]);
   useEffect(() => {
     if (studioAnomalyPhase !== "active" || activeScene !== "studio") return;
     let frame = 0;
@@ -2459,7 +2690,23 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
     if (activeScene === "rooftop") setRooftopPhase("idle");
     setThroneMessage(null);setThroneDialogue(null);setThroneFinalOpen(false);setCityNotice(null);setCityDialogue(null);
     setConversation(null);
-    if (destination === "chapter15-studio" || destination === "chapter15-store") {
+    if (destination === "epilogue-store") {
+      if (!chapter16ProgressRef.current.completed) { closeMap(); return; }
+      const first = !chapter16ProgressRef.current.epilogueSeen;
+      epiloguePlayerRef.current ||= {x:0,z:11.1,yaw:Math.PI,viewYaw:0};
+      commitChapter16("complete", "epilogue-store");
+      setEpiloguePanel(first ? {kind:"arrival",index:0} : null); setEpilogueFinale(false); setEpilogueCreditsOpen(false);
+      setChapter16Notice(null); setNearby(null); setFirstPerson(false); setJumping(false);
+      setActiveScene("epilogue-store");
+    } else if (destination === "chapter16-heart") {
+      if (!chapter15ProgressRef.current.completed) { closeMap(); return; }
+      const first = !chapter16ProgressRef.current.started;
+      commitChapter16("start", "chapter16-heart");
+      chapter16PlayerRef.current = first ? {x:0,z:18.2,yaw:Math.PI,viewYaw:0} : chapter16PlayerRef.current;
+      setChapter16Panel(first || !chapter16ProgressRef.current.introSeen ? {kind:"intro",index:0} : null);
+      setChapter16Notice(null); setChapter16DiaryOpen(false); setNearby(null); setFirstPerson(false); setJumping(false);
+      setActiveScene("chapter16-heart");
+    } else if (destination === "chapter15-studio" || destination === "chapter15-store") {
       if (!cityProgressRef.current.completed || (destination === "chapter15-store" && !chapter15ProgressRef.current.tapeTaken)) { closeMap(); return; }
       const first = destination === "chapter15-studio" && !chapter15ProgressRef.current.arrived;
       commitChapter15(destination === "chapter15-studio" ? "arrive" : "store-enter", destination);
@@ -2804,7 +3051,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
           voice.play().catch(() => {});
         }
       }
-      setEncounterMessage(responds ? "Jason no habla. Por fin deja escapar su sonido inquietante." : `Jason te ignora. Insistí un poco más (${jasonAttemptsRef.current}/4).`);
+      setEncounterMessage(responds ? "Belfegor no habla. Por fin deja escapar su sonido inquietante." : `Belfegor te ignora. Insistí un poco más (${jasonAttemptsRef.current}/4).`);
       clearTimeout(encounterTimerRef.current);
       encounterTimerRef.current = setTimeout(() => setEncounterMessage(null), 3300);
       return;
@@ -3029,7 +3276,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       interactionLocked={paused || frequencyPhase !== "explore"} paused={paused}
       playerSnapshotRef={frequencyPlayerRef} />
     <header className="studio-header"><div><span>SEÑAL INESTABLE / 09</span>
-      <h2>FREQUENCY 09</h2><p>Un lugar que no debería existir.</p></div></header>
+      <h2>FREQUENCY 09</h2><p>Un lugar que no debería existir.</p></div><GameToolbar onPause={onPause} /></header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; E: examinar &nbsp;|&nbsp; Esc: pausa</div>
     {frequencyPhase === "explore" && <UniverseMissionCard className="frequency-objective"
       title="Señal fragmentada" objective="Examiná las pantallas y seguí hasta el fondo."
@@ -3051,27 +3298,80 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
 
   const underworldResetDialog = underworldResetOpen && <div className="underworld-reset-backdrop"><section className="underworld-reset-card" role="dialog" aria-modal="true" aria-labelledby="underworld-reset-title"><small>CAPÍTULO 11 · PUENTE DE LAS ALMAS</small><h2 id="underworld-reset-title">¿Reiniciar el nivel?</h2><p>Volverás al inicio del puente. Se borrarán las pistas, pruebas y combates del capítulo 11. Los capítulos 12 y 13 también se reiniciarán porque dependen del puente; los capítulos anteriores conservarán su progreso.</p><div className="underworld-reset-actions"><button type="button" onClick={() => setUnderworldResetOpen(false)}>Cancelar</button><button type="button" onClick={restartUnderworldLevel}>Sí, reiniciar</button></div></section></div>;
   const cathedralResetDialog = cathedralResetOpen && <div className="underworld-reset-backdrop"><section className="underworld-reset-card" role="dialog" aria-modal="true" aria-labelledby="cathedral-reset-title"><small>CAPÍTULO 12 · CATEDRAL DE LOS CONDENADOS</small><h2 id="cathedral-reset-title">¿Reiniciar el capítulo 12?</h2><p>Volverás a la entrada de la Catedral. Se borrarán los sellos, recuerdos y la sintonización del altar de este capítulo. El capítulo 13 también se reiniciará porque depende de la Catedral. El capítulo 11 y los anteriores conservarán su progreso.</p><div className="underworld-reset-actions"><button type="button" autoFocus onClick={() => setCathedralResetOpen(false)}>Cancelar</button><button type="button" onClick={restartCathedralLevel}>Sí, reiniciar cap. 12</button></div></section></div>;
+  if (activeScene === "chapter16-heart") {
+    const locked = paused || mapOpen || inventoryOpen || Boolean(chapter16Panel) || chapter16DiaryOpen || chapter16Closing || chapter16EndingOpen || combatHearts===0;
+    return <div ref={storeRef} className="neon-record-store neon-recording-studio neon-chapter16" data-frequency-vision={chapter16Progress.visionActive ? "active" : "inactive"} role={standalone ? "region" : "dialog"} aria-modal={standalone ? undefined : "true"} aria-label="Capítulo 16, La Última Frecuencia">
+      <RecordStoreScene key={"chapter16-"+combatRetryKey} scenario="chapter16-heart" chapter16AudioPaused={paused || mapOpen || inventoryOpen || chapter16DiaryOpen || chapter16EndingOpen} albums={DISCOGRAPHY_ALBUMS}
+        chapter16Presentation={{ cue: chapter16Closing ? "containment" : chapter16Panel?.kind, skip: chapter16CameraSkip, contained: chapter16EndingOpen, paused: paused || mapOpen || inventoryOpen || chapter16DiaryOpen }}
+        chapter16Progress={chapter16Progress} onChapter16Event={handleChapter16Event} onCombatDamage={onCombatDamage}
+        onNearby={setNearby} onExamine={handleChapter16Event} onViewChange={setFirstPerson} onJumpChange={setJumping}
+        playerSnapshotRef={chapter16PlayerRef} lostShipProgress={lostShipProgress} orbApiRef={orbApiRef} onOrbStatus={setOrbStatus} orbStatus={orbStatus}
+        playerFallen={combatHearts===0} interactionLocked={locked} paused={locked} firstPerson={firstPerson} />
+      <Chapter16Hud onPause={onPause} progress={chapter16Progress} hearts={combatHearts} locked={locked} onInventory={openInventory} onDiary={()=>setChapter16DiaryOpen(true)} onMap={openMap} onVision={()=>handleChapter16Event("vision-toggle")} onEpilogue={()=>enterScenario("epilogue-store")} />
+      <NeonOrbHud progress={lostShipProgress} status={orbStatus} label="ÚLTIMA FRECUENCIA" locked={locked} onFire={()=>orbApiRef.current?.fire()} onRecall={()=>orbApiRef.current?.recall()} />
+      {nearby?.kind==="examine" && !locked && <button type="button" className="chapter15-cue" onClick={()=>handleChapter16Event(nearby.id)}>E &middot; {nearby.label || "Examinar"}</button>}
+      {chapter16Notice && !chapter16Panel && <Chapter16Notice message={chapter16Notice} onClose={()=>setChapter16Notice(null)} />}
+      {chapter16Closing && <div className="ch16-closing-overlay"><div className="ch16-containment" aria-live="polite"><span>TRANSMISIÓN INTERRUMPIDA</span><span>ANOMALÍA CONTENIDA</span><span>DIMENSIONES ESTABILIZADAS</span></div><button type="button" onClick={finishChapter16Closure}>Omitir cierre</button></div>}
+      {chapter16Panel && chapter16Panel.kind !== "intro" && <button type="button" className="ch16-camera-skip" onClick={()=>setChapter16CameraSkip(value=>value+1)}>Omitir cámara</button>}
+      {chapter16Panel && <Chapter16Dialogue panel={chapter16Panel} onNext={advanceChapter16Dialogue} />}
+      {chapter16DiaryOpen && <Chapter16Diary progress={chapter16Progress} onClose={()=>setChapter16DiaryOpen(false)} />}
+      {combatHearts===0 && <div className="parthenon-fallen"><section className="parthenon-fallen-card" role="dialog" aria-modal="true" aria-label="Has caído"><h2>LA SEÑAL TE ALCANZÓ</h2><p>El Camino de los Recuerdos y la cinta se conservan.</p><div className="parthenon-fallen-actions"><button onClick={retryCombat}>Reintentar desde la arena</button></div></section></div>}
+      {chapter16EndingOpen && <Chapter16Ending onContinue={()=>{setChapter16EndingOpen(false);enterScenario("epilogue-store")}} onExplore={()=>setChapter16EndingOpen(false)} />}
+      {mapOpen && <NeonUniverseMap onClose={closeMap} onEnter={enterScenario} unlockedScenarios={unlockedScenarios} />}
+      {inventoryPanel}{inventoryToast}<footer className="studio-footer"><span>CORAZÓN DE LA ANOMALÍA</span><span>{firstPerson ? "PRIMERA PERSONA" : "TERCERA PERSONA"}</span><span>{chapter16Progress.completed ? "TRANSMISIÓN INTERRUMPIDA" : "FRECUENCIA PROHIBIDA"}</span></footer>
+    </div>;
+  }
+  if (activeScene === "epilogue-store") {
+    const locked = paused || inventoryOpen || Boolean(epiloguePanel) || chapter16DiaryOpen || epilogueFinale || epilogueCreditsOpen;
+    return <div ref={storeRef} className="neon-record-store neon-recording-studio neon-chapter16-epilogue" role={standalone ? "region" : "dialog"} aria-modal={standalone ? undefined : "true"} aria-label="Epílogo, disquería de Tito en 1999">
+      <RecordStoreScene scenario="epilogue-store" albums={DISCOGRAPHY_ALBUMS} chapter16Progress={chapter16Progress} epilogueFinale={epilogueFinale}
+        playerSnapshotRef={epiloguePlayerRef} onNearby={setNearby} onNpcInteract={interactEpilogue} onOpenJukebox={()=>interactEpilogue("jukebox")}
+        onExamine={interactEpilogue} onSelect={()=>{}} onTakeCoins={()=>0} onViewChange={setFirstPerson} onJumpChange={setJumping}
+        interactionLocked={locked} paused={locked} firstPerson={firstPerson} activeNpc={epiloguePanel?.kind || null} credits={10} />
+      <EpilogueHud progress={chapter16Progress} nearby={nearby} locked={locked} onInventory={openInventory} onDiary={()=>setChapter16DiaryOpen(true)} onPause={onPause}
+        onInteract={()=>interactEpilogue(nearby?.kind === "npc" ? nearby.id : nearby?.kind === "jukebox" ? "jukebox" : nearby?.id)} onCredits={()=>setEpilogueCreditsOpen(true)} />
+      {chapter16Notice && !epiloguePanel && <Chapter16Notice message={chapter16Notice} onClose={()=>setChapter16Notice(null)} />}
+      {epiloguePanel && <EpilogueDialogue panel={epiloguePanel} onNext={advanceEpilogueDialogue} />}
+      {chapter16DiaryOpen && <Chapter16Diary progress={chapter16Progress} onClose={()=>setChapter16DiaryOpen(false)} />}
+      {epilogueFinale && <EpilogueFinale stage="ending" onCredits={()=>{setEpilogueFinale(false);setEpilogueCreditsOpen(true)}} onSkip={()=>{setEpilogueFinale(false);onClose?.()}} />}
+      {epilogueCreditsOpen && <Chapter16FinalCredits onMenu={()=>{setEpilogueCreditsOpen(false);onClose?.()}} onClose={()=>setEpilogueCreditsOpen(false)} />}
+      {inventoryPanel}{inventoryToast}<footer className="studio-footer"><span>DISQUERÍA DE TITO · 1999</span><span>LÍNEA TEMPORAL ESTABILIZADA</span><span>{chapter16Progress.songPlayed ? "HISTORIA PRINCIPAL FINALIZADA" : "EPÍLOGO"}</span></footer>
+    </div>;
+  }
   if (activeScene === "chapter15-studio" || activeScene === "chapter15-store") {
     const inStudio = activeScene === "chapter15-studio";
+    const dialogueLine = CHAPTER15_DIALOGUES[chapter15Panel?.kind]?.[chapter15Panel?.index];
+    const chapter15RuloCue = chapter15Progress.ruloDeparture && !chapter15Progress.ruloEscaped ? "walk"
+      : chapter15Panel?.kind === "ruloFarewell" && !chapter15InvokeReady ? "invoke"
+      : chapter15Panel?.kind === "ruloReveal" && chapter15Panel.index === 0 && !chapter15RevealReady ? "reveal"
+      : ["rulo", "ruloConfront"].includes(chapter15Panel?.kind) && dialogueLine?.speaker === "RULO" ? "talk"
+      : ["ruloReveal", "ruloReactions", "ruloFarewell"].includes(chapter15Panel?.kind) && dialogueLine?.speaker === "RULO" ? "speech"
+      : "idle";
     const chapter15Locked = paused || mapOpen || inventoryOpen || Boolean(chapter15Panel);
+    const visibleGuide = !chapter15Locked && chapter15Guide?.id === diaryTask?.id ? chapter15Guide : null;
     return <div ref={storeRef} className="neon-record-store neon-recording-studio neon-chapter15"
+      data-diary-guidance={visibleGuide ? "visible" : "idle"}
       data-frequency-vision={chapter15Progress.visionActive ? "active" : "inactive"}
       role={standalone ? "region" : "dialog"} aria-modal={standalone ? undefined : "true"} aria-label="Capítulo 15, El origen de la señal">
       <RecordStoreScene scenario={activeScene} chapter15 chapter15Progress={chapter15Progress}
-        onSceneReady={() => chapter15SceneReady(inStudio)}
+        onSceneReady={() => chapter15SceneReady(inStudio)} onChapter15RuloEscaped={chapter15RuloEscaped}
+        onChapter15RuloMoment={chapter15RuloMoment} chapter15RuloCue={chapter15RuloCue}
+        chapter15DiaryFocus={visibleGuide?.id || null}
         albums={DISCOGRAPHY_ALBUMS} onNearby={setNearby} onExamine={examineChapter15}
         onHugoInteract={() => { setChapter15Notice(null); setChapter15Panel({ kind: "hugo", index: 0 }); }}
         onNpcInteract={talkChapter15Npc} onSelect={() => setChapter15Notice("Algunas portadas tienen fechas que todavía no existen. Buscá las pistas marcadas por la señal.")}
-        onOpenJukebox={() => { playChapter15Resonance(); setChapter15Notice("La rockola emite una resonancia que la cinta alterada parece reconocer."); }}
+        onOpenJukebox={interactChapter15Jukebox}
         onTakeCoins={() => 0} onChapter15Vision={() => commitChapter15("vision-toggle")}
         onViewChange={setFirstPerson} onJumpChange={setJumping} interactionLocked={chapter15Locked}
-        paused={chapter15Locked} firstPerson={firstPerson} activeNpc={chapter15Panel?.kind || null}
+        paused={chapter15Locked} chapter15Cinematic={Boolean(CHAPTER15_DIALOGUES[chapter15Panel?.kind])}
+        firstPerson={firstPerson} activeNpc={chapter15Panel?.kind?.startsWith("tito") ? "tito" : chapter15Panel?.kind?.startsWith("roxy") ? "roxy" : chapter15Panel?.kind?.startsWith("rulo") ? "rulo" : chapter15Panel?.kind || null}
         playerSnapshotRef={inStudio ? chapter15StudioPlayerRef : chapter15StorePlayerRef}
         studioTransformsRef={studioTransformsRef} studioAssetApiRef={inStudio ? studioAssetApiRef : undefined} />
       <header className="studio-header"><div><span>NEONBOY UNIVERSE / CAPÍTULO 15</span><h2>EL ORIGEN DE LA SEÑAL</h2><p>{inStudio ? "NEON RECORDING STUDIO · BUENOS AIRES — 1999" : "DISQUERÍA DE TITO · BUENOS AIRES — 1999"}</p></div>
-        <div className="studio-header-actions">{inventoryButton}<button type="button" onClick={() => setChapter15Panel({ kind: "diary" })}>DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button></div></header>
-      <div className="studio-control-hint">WASD: caminar | Arrastrar: mirar | E: hablar / examinar | C: visión | I: inventario | M: mapa</div>
-      <Chapter15Mission progress={chapter15Progress} />
+        <Chapter15Actions onPause={onPause} diaryTask={diaryTask} onDiary={openChapter15Diary} onInventory={openInventory} onMap={openMap} locked={chapter15Locked} /></header>
+      <div className="studio-control-hint">WASD: caminar | Arrastrar: mirar | E: hablar / examinar | C: visión | I: inventario | J: diario | M: mapa</div>
+      <Chapter15Mission progress={chapter15Progress} diaryTask={diaryTask} onDiary={openChapter15Diary} />
+      {visibleGuide && <Chapter15DiaryGuide task={visibleGuide} onOpen={openChapter15Diary} onDismiss={() => setChapter15Guide(null)} />}
       <div className="chapter15-senses">
       <button type="button" className={"chapter15-vision" + (chapter15Progress.visionActive ? " is-active" : "")}
         aria-pressed={chapter15Progress.visionActive} disabled={chapter15Locked} onClick={() => commitChapter15("vision-toggle")}>◈ VISIÓN DE FRECUENCIA · {chapter15Progress.visionActive ? "ACTIVA" : "INACTIVA"}</button>
@@ -3080,11 +3380,15 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
         {chapter15AudioMuted ? <VolumeX size={15} /> : <Volume2 size={15} />} Ambiente {chapter15AudioMuted ? "apagado" : "activado"}
       </button>}
       </div>
-      {nearby && !chapter15Locked && <button type="button" className="chapter15-cue" onClick={() => nearby.kind === "hugo" ? setChapter15Panel({ kind: "hugo", index: 0 }) : nearby.kind === "npc" ? talkChapter15Npc(nearby.id) : nearby.kind === "examine" ? examineChapter15(nearby.id) : setChapter15Notice("El disco parece normal hasta que la frecuencia cambia.")}>E · {nearby.kind === "hugo" ? "Hablar con Hugo" : nearby.kind === "npc" ? "Hablar con " + nearby.id.toUpperCase() : nearby.label || "Examinar"}</button>}
-      {chapter15Notice && !chapter15Panel && <div className="studio-examine-message" role="status"><small>REGISTRO / 1999</small><p>{chapter15Notice}</p><button type="button" onClick={() => setChapter15Notice(null)} aria-label="Cerrar aviso">×</button></div>}
-      {CHAPTER15_DIALOGUES[chapter15Panel?.kind] && <Chapter15Dialogue panel={chapter15Panel} onNext={advanceChapter15Dialogue} onClose={() => setChapter15Panel(null)} />}
+      {nearby && !chapter15Locked && <button type="button" className="chapter15-cue" onClick={() => nearby.kind === "hugo" ? setChapter15Panel({ kind: "hugo", index: 0 }) : nearby.kind === "npc" ? talkChapter15Npc(nearby.id) : nearby.kind === "examine" ? examineChapter15(nearby.id) : nearby.kind === "jukebox" ? interactChapter15Jukebox() : setChapter15Notice("El disco parece normal hasta que la frecuencia cambia.")}>E · {nearby.kind === "hugo" ? "Hablar con Hugo" : nearby.kind === "npc" ? "Hablar con " + nearby.id.toUpperCase() : nearby.kind === "jukebox" ? "Examinar rockola" : nearby.label || "Examinar"}</button>}
+      {chapter15Notice && !chapter15Panel && !visibleGuide && <Chapter15Notice message={chapter15Notice} onClose={() => setChapter15Notice(null)} />}
+      {CHAPTER15_DIALOGUES[chapter15Panel?.kind] && <Chapter15Dialogue panel={chapter15Panel} onNext={advanceChapter15Dialogue} onClose={() => setChapter15Panel(null)}
+        cinematicPending={(chapter15Panel.kind === "ruloReveal" && chapter15Panel.index === 0 && !chapter15RevealReady) ||
+          (chapter15Panel.kind === "ruloFarewell" && chapter15Panel.index === 0 && !chapter15InvokeReady)}
+        onSkip={skipChapter15Cinematic} />}
       {chapter15Panel?.kind === "console" && <Chapter15Console progress={chapter15Progress} onAction={handleChapter15Mix} onClose={() => setChapter15Panel(null)} />}
-      {chapter15Panel?.kind === "diary" && <Chapter15Diary progress={chapter15Progress} onCompare={compareChapter15Evidence} onClose={() => setChapter15Panel(null)} />}
+      {chapter15Panel?.kind === "diary" && <Chapter15Diary progress={chapter15Progress} onCompare={compareChapter15Evidence} onTapeProof={inspectChapter15TapeProof} onClose={() => setChapter15Panel(null)} />}
+      {chapter15Panel?.kind === "ending" && <div className="chapter15-panel-backdrop"><section className="chapter15-diary chapter15-ending" role="dialog" aria-modal="true" aria-label="Capítulo 15 completado"><small>CAPÍTULO 15 COMPLETADO</small><h2>EL ORIGEN DE LA SEÑAL</h2><p>RESPONSABLE IDENTIFICADO: RULO</p><p>ÚLTIMA PUERTA DETECTADA · DESTINO: EL CORAZÓN DE LA ANOMALÍA</p><strong>CAPÍTULO 16 · LA ÚLTIMA FRECUENCIA</strong><button type="button" onClick={() => { setChapter15Panel(null); enterScenario("chapter16-heart"); }}>Atravesar la última puerta</button><button type="button" onClick={() => setChapter15Panel(null)}>Continuar explorando</button></section></div>}
       {inStudio && chapter15Progress.tapeTaken && <button className="chapter15-next" type="button" onClick={() => enterScenario("chapter15-store")}>Ir a la disquería de Tito →</button>}
       {mapOpen && <NeonUniverseMap onClose={closeMap} onEnter={enterScenario} unlockedScenarios={unlockedScenarios} />}
       {inventoryPanel}{inventoryToast}
@@ -3106,7 +3410,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       cityDialogueSpeaker={cityDialogue ? cityDialogueLines(cityDialogue)[cityDialogue.index]?.speaker : citySequenceLine !== null ? BUENOS_AIRES_SYNCHRONIZATION_DIALOGUE[citySequenceLine].speaker : null}
       orbApiRef={orbApiRef} onOrbStatus={setOrbStatus} orbStatus={orbStatus} />
     <header className="studio-header"><div><span>NEONBOY UNIVERSE / CAP&Iacute;TULO 14</span><h2>BUENOS AIRES 2049</h2><p>LA CIUDAD DE LOS AUSENTES</p></div>
-      <div className="studio-header-actions">{inventoryButton}<button type="button" onClick={() => setCityDiaryOpen(open => !open)}>DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button></div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}<button type="button" onClick={() => setCityDiaryOpen(open => !open)}><BookOpen size={17} /> DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button></GameToolbar></header>
     <div className="studio-control-hint">WASD: caminar | Arrastrar: mirar | V: vista | C: visi&oacute;n | E: examinar | F/Click: Orbe Ne&oacute;n | R: recuperar | M: mapa</div>
     <UniverseMissionCard className="underworld-mission city-mission" title={cityProgress.completed ? "FUGA DE LA RED" : cityProgress.fuegoStarted && !cityProgress.fuegoPowered ? "EL ÚLTIMO FUEGO" : cityProgress.escapeUnlocked ? "ESCAPÁ DE BUENOS AIRES 2049" : cityProgress.vigilanteDefeated ? "EL ÚLTIMO FUEGO" : cityProgress.vigilanteStarted ? "VIGILANTE DE LA RED" : cityProgress.synchronizationSeen ? "LA RED TE ENCONTR\u00d3" : cityProgress.disconnectedMet ? "INVESTIG\u00c1 LOS TRES TRANSMISORES DE LA RED" : "NADIE ESCUCHA"} kind="signal"
       objective={buenosAiresObjective(cityProgress)} complete={cityProgress.completed}
@@ -3190,8 +3494,8 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       throneProgress={throneProgress} onThroneEvent={handleThroneEvent} onCombatDamage={onCombatDamage} playerFallen={combatHearts === 0}
       orbApiRef={orbApiRef} onOrbStatus={setOrbStatus} orbStatus={orbStatus} />
     <header className="studio-header"><div><span>NEONBOY UNIVERSE / CAPÍTULO 13</span><h2>EL TRONO DEL ABISMO</h2><p>La señal original aguarda entre memoria, voluntad y libertad</p></div>
-      <div className="studio-header-actions">{inventoryButton}<button type="button" onClick={() => setThroneDiaryOpen(open => !open)}>DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button>
-        {import.meta.env.DEV && <button type="button" onClick={restartThroneForTesting}>↻ Reiniciar cap. 13</button>}</div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}<button type="button" onClick={() => setThroneDiaryOpen(open => !open)}><BookOpen size={17} /> DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button>
+        {import.meta.env.DEV && <button type="button" onClick={restartThroneForTesting}>↻ Reiniciar cap. 13</button>}</GameToolbar></header>
     <div className="studio-control-hint">WASD: caminar | Arrastrar: mirar | C: visión | E: examinar | F/Click: Orbe Neón | R: recuperar | M: mapa</div>
     <UniverseMissionCard className="underworld-mission throne-mission" title="CAPÍTULO 13 / EL TRONO DEL ABISMO" kind="signal"
       objective={throneObjective(throneProgress)} complete={throneProgress.completed}
@@ -3260,7 +3564,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
           <span><kbd>WASD</kbd> Caminar</span><span>Arrastrar · Mirar</span><span><kbd>E</kbd> Examinar</span>
           <span><kbd>V</kbd> Vista</span><span><kbd>F</kbd> Orbe</span><span><kbd>R</kbd> Recuperar</span>
         </div></div>
-      <div className="studio-header-actions">{inventoryButton}<button type="button" onClick={() => setCathedralDiaryOpen((open) => !open)}>DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button><button type="button" className="cathedral-restart-current" aria-label="Reiniciar capitulo 12" onClick={() => setCathedralResetOpen(true)}><span className="cathedral-restart-full">REINICIAR CAP. 12</span><span className="cathedral-restart-compact" aria-hidden="true">↻ CAP. 12</span></button><button type="button" className="cathedral-restart-bridge" onClick={() => setUnderworldResetOpen(true)}>REINICIAR CAP. 11</button>{cathedralProgress.completed && <button type="button" onClick={() => setCathedralFinalOpen(true)}>REGISTRO FINAL</button>}</div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}<button type="button" onClick={() => setCathedralDiaryOpen((open) => !open)}><BookOpen size={17} /> DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button><button type="button" className="cathedral-restart-current" aria-label="Reiniciar capitulo 12" onClick={() => setCathedralResetOpen(true)}><span className="cathedral-restart-full">REINICIAR CAP. 12</span><span className="cathedral-restart-compact" aria-hidden="true">↻ CAP. 12</span></button><button type="button" className="cathedral-restart-bridge" onClick={() => setUnderworldResetOpen(true)}>REINICIAR CAP. 11</button>{cathedralProgress.completed && <button type="button" onClick={() => setCathedralFinalOpen(true)}>REGISTRO FINAL</button>}</GameToolbar></header>
     <UniverseMissionCard className={"underworld-mission cathedral-mission" + (cathedralDiaryOpen ? " is-diary-open" : "")} title="CAPÍTULO 12 / LA PRIMERA VOZ" kind="signal"
       objective={cathedralObjective(cathedralProgress)} complete={cathedralProgress.completed}
       details={[cathedralProgress.archiveOpen ? "ARCHIVO · ABIERTO" : "SELLOS · "+cathedralProgress.seals.length+"/3",
@@ -3335,7 +3639,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       underworldProgress={underworldProgress} onUnderworldEvent={handleUnderworldEvent} onCombatDamage={onCombatDamage}
       orbApiRef={orbApiRef} onOrbStatus={setOrbStatus} orbStatus={orbStatus} />
     <header className="studio-header"><div><span>NEONBOY UNIVERSE / CAPÍTULO 11</span><h2>PUENTE DE LAS ALMAS</h2><p>Primer ingreso al Inframundo</p></div>
-      <div className="studio-header-actions">{inventoryButton}<button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button><button type="button" className="underworld-reset-button" onClick={() => setUnderworldResetOpen(true)}>↻ Reiniciar nivel</button></div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}<button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button><button type="button" className="underworld-reset-button" onClick={() => setUnderworldResetOpen(true)}>↻ Reiniciar nivel</button></GameToolbar></header>
     <div className="studio-control-hint">WASD: caminar | Arrastrar: mirar | C: visión | E: examinar | F/Click: Orbe Neón | R: recuperar | M: mapa</div>
     <UniverseMissionCard className="underworld-mission" title="CAPÍTULO 11 / PUENTE DE LAS ALMAS" kind="signal"
       objective={underworldObjective(underworldProgress)} complete={underworldProgress.completed}
@@ -3385,7 +3689,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       matrixTransformsRef={matrixTransformsRef} matrixAssetApiRef={matrixAssetApiRef} onCombatDamage={onCombatDamage}/>
     <div className="matrix-frequency-overlay" aria-hidden="true"/>
     <header className="studio-header"><div><span>NEONBOY UNIVERSE / DIMENSIONES PERDIDAS</span><h2>LA REALIDAD FRACTURADA</h2><p>PUERTA 03 · memoria, código y corrupción</p></div>
-      <div className="studio-header-actions">{inventoryButton}<button type="button" onClick={()=>setMatrixPanel('journal')}>DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17}/> MAPA</button></div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}<button type="button" onClick={()=>setMatrixPanel('journal')}><BookOpen size={17} /> DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17}/> MAPA</button></GameToolbar></header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; V: vista &nbsp;|&nbsp; C: visión &nbsp;|&nbsp; E: interactuar &nbsp;|&nbsp; F/Click: Orbe &nbsp;|&nbsp; R: recuperar &nbsp;|&nbsp; M: mapa</div>
     <UniverseMissionCard className="lost-ship-mission" title="PUERTA 03 / REALIDAD FRACTURADA" kind="signal" objective={matrixObjective(matrixProgress)} complete={matrixProgress.archiveRead}
       details={[matrixProgress.bridgeOpen&&"PUENTE · ACTIVO",matrixProgress.memoryOpen&&"MEMORIAS · RESTAURADAS",matrixProgress.blocksOpen&&"TALLER · ABIERTO",matrixProgress.securityOpen&&"SEGURIDAD · AUTORIZADA",matrixProgress.bossDefeated&&"NEON EVIL · DERROTADO"]}/>
@@ -3416,7 +3720,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       onParthenonEvent={onParthenonEvent} onParthenonOrbHit={onParthenonOrbHit} onParthenonBossStatus={setParthenonBossStatus} parthenonBossApiRef={parthenonBossApiRef} onCombatDamage={onCombatDamage}
       orbApiRef={orbApiRef} onOrbStatus={setOrbStatus} orbStatus={orbStatus} />
     <header className="studio-header"><div><span>NEONBOY UNIVERSE / DIMENSIONES PERDIDAS</span><h2>EL PARTENÓN MALDITO</h2><p>PUERTA 02 · El templo entre épocas</p></div>
-      <div className="studio-header-actions">{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}>DIARIO</button>}<button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button></div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}><BookOpen size={17} /> DIARIO</button>}<button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button></GameToolbar></header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; V: vista &nbsp;|&nbsp; E: examinar &nbsp;|&nbsp; F/Click: Orbe Neon &nbsp;|&nbsp; R: recuperar &nbsp;|&nbsp; M: mapa</div>
     {!parthenonProgress.altarRead && <UniverseMissionCard className="lost-ship-mission" title="PUERTA 02 / EL PARTENÓN MALDITO" kind="signal"
       objective={parthenonObjective(parthenonProgress)} complete={parthenonProgress.altarRead}
@@ -3459,7 +3763,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       paused={paused || mapOpen || inventoryOpen || Boolean(lostShipPanel) || combatHearts === 0} firstPerson={firstPerson} playerSnapshotRef={lostShipPlayerRef}
       lostShipProgress={lostShipProgress} lostShipEffectRef={lostShipEffectRef} orbApiRef={orbApiRef} onOrbHit={onOrbHit} onOrbStatus={setOrbStatus} orbStatus={orbStatus} onCombatDamage={onCombatDamage} lostShipTransformsRef={lostShipTransformsRef} lostShipAssetApiRef={lostShipAssetApiRef} />
     <header className="studio-header"><div><span>NEONBOY UNIVERSE / DIMENSIONES PERDIDAS</span><h2>LA NAVE PERDIDA</h2><p>PUERTA 01 · entre coordenadas</p></div>
-      <div className="studio-header-actions">{inventoryButton}<button type="button" onClick={() => setLostShipPanel("journal")}>DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button></div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}<button type="button" onClick={() => setLostShipPanel("journal")}><BookOpen size={17} /> DIARIO</button><button type="button" onClick={openMap}><MapPinned size={17} /> MAPA</button></GameToolbar></header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; V: vista &nbsp;|&nbsp; Espacio: saltar &nbsp;|&nbsp; E: examinar &nbsp;|&nbsp; F/Click: orbe &nbsp;|&nbsp; R: recuperar &nbsp;|&nbsp; M: mapa</div>
     <UniverseMissionCard className="lost-ship-mission" title={lostShipProgress.archiveRecovered ? "PUERTA 02 / ORBE NEON" : "PUERTA 01 / LA NAVE PERDIDA"} kind="signal" objective={lostShipObjective(lostShipProgress)} complete={lostShipProgress.orbReceiverActivated}
       details={[lostShipProgress.accessGranted && "ACCESO · CONCEDIDO", lostShipProgress.powerRestored && "REACTOR · ACTIVO", lostShipProgress.navigationRestored && "NAVEGACIÓN · RESTABLECIDA"]} />
@@ -3488,7 +3792,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       rooftopProgress={rooftopProgress} rooftopPhase={rooftopPhase} rooftopPhaseAge={rooftopPhaseAge} />
     <RooftopAtmosphere phase={rooftopPhase} paused={paused || mapOpen} />
     <header className="studio-header"><div><span>NEONBOY UNIVERSE / BUENOS AIRES · 1999</span><h2>LA AZOTEA 1999</h2><p>La transmisión del abismo</p></div>
-      <div className="studio-header-actions">{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}>DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></div></header>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}><BookOpen size={17} /> DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></GameToolbar></header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; V: vista &nbsp;|&nbsp; Espacio: saltar &nbsp;|&nbsp; E: examinar &nbsp;|&nbsp; M: mapa</div>
     {nearby?.kind === "examine" && !rooftopPuzzle && rooftopPhase === "idle" && <InteractionPrompt className="studio-examine-cue">[E] {nearby.id === "mainAntenna" ? (lostShipProgress.signalDecoded ? "Activar enlace dimensional" : "Ajustar antena") : nearby.id === "stairDoor" ? "Volver al mapa" : "Examinar " + nearby.label}</InteractionPrompt>}
     <UniverseMissionCard className="rooftop-mission" title="La transmisión del abismo" kind="signal" objective={rooftopObjective(rooftopProgress)} complete={rooftopProgress.missionCompleted}
@@ -3515,7 +3819,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       playerSnapshotRef={arcadePlayerRef} arcadeTransformsRef={arcadeTransformsRef} arcadeAssetApiRef={arcadeAssetApiRef} />
     <header className="studio-header">
       <div><span>NEONBOY UNIVERSE / BUENOS AIRES · 1999</span><h2>ARCADE 1999</h2><p>Hay algo extraño en las máquinas...</p></div>
-      <div className="studio-header-actions">{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}>DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></div>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}><BookOpen size={17} /> DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></GameToolbar>
     </header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; V: vista &nbsp;|&nbsp; Espacio: saltar &nbsp;|&nbsp; E: examinar &nbsp;|&nbsp; M: mapa &nbsp;|&nbsp; I: inventario</div>
     {nearby?.kind === "examine" && !mapOpen && !inventoryOpen && !conversation && !gameOpen && frequencyPhase === "idle" &&
@@ -3562,7 +3866,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       studioAnomalyRef={studioAnomalyRef} studioChapterSeen={studioProgress.studioAnomalySeen} paused={paused} />
     <header className="studio-header">
       <div><span>NEONBOY UNIVERSE / EST. 1999</span><h2>NEON RECORDING STUDIO</h2><p>Sala de control · Cabina de grabación</p></div>
-      <div className="studio-header-actions">{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}>DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></div>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}><BookOpen size={17} /> DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></GameToolbar>
     </header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; Espacio: saltar &nbsp;|&nbsp; E: examinar / hablar &nbsp;|&nbsp; M: mapa &nbsp;|&nbsp; I: inventario</div>
     {nearby?.kind === "hugo" && !conversation && !mapOpen && !studioWorkbench &&
@@ -3622,7 +3926,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       paused={paused} firstPerson={firstPerson} playerSnapshotRef={clubPlayerRef} clubTransformsRef={clubTransformsRef} clubAssetApiRef={clubAssetApiRef} />
     <header className="studio-header">
       <div><span>NEONBOY UNIVERSE / EN VIVO DESDE 1999</span><h2>CLUB DE ROCK 1999</h2><p>Una noche para tocar fuerte.</p></div>
-      <div className="studio-header-actions">{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}>DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></div>
+      <GameToolbar className="studio-header-actions" onPause={onPause}>{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}><BookOpen size={17} /> DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button></GameToolbar>
     </header>
     <div className="studio-control-hint">WASD: caminar &nbsp;|&nbsp; Arrastrar: mirar &nbsp;|&nbsp; V: vista &nbsp;|&nbsp; Espacio: saltar &nbsp;|&nbsp; E: examinar / hablar &nbsp;|&nbsp; M: mapa &nbsp;|&nbsp; I: inventario</div>
     {nearby?.kind === "club-friends" && concertPhase === "idle" && !conversation && !mapOpen &&
@@ -3681,7 +3985,7 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
   </div>;
 
   const invasionClueIndex=storeInvaded&&nearby?.id?.startsWith("invasion-clue-")?Number(nearby.id.slice(-1)):-1;
-  const nearbyLabel=nearby?.kind === "coins" ? "E · Tomar monedas de la mesa" : nearby?.kind === "npc" ? (nearby.id === "jason" ? "E · Insistir con Jason" : "E · Hablar con " + (STORE_NPCS.find((entry) => entry.id === nearby.id)?.name || "personaje")) : nearby?.kind === "examine" ? "E · Examinar " + nearby.label : "E · Abrir la rockola";
+  const nearbyLabel=nearby?.kind === "coins" ? "E · Tomar monedas de la mesa" : nearby?.kind === "npc" ? (nearby.id === "jason" ? "E · Insistir con Belfegor" : "E · Hablar con " + (STORE_NPCS.find((entry) => entry.id === nearby.id)?.name || "personaje")) : nearby?.kind === "examine" ? "E · Examinar " + nearby.label : "E · Abrir la rockola";
   return <div ref={storeRef} className={"neon-record-store" + (storeAltered ? " is-altered" : "") + (storeInvaded ? " is-invaded" : "") + (listenerMinimized ? " listener-minimized" : " listener-open")} role={standalone ? "region" : "dialog"} aria-modal={standalone ? undefined : "true"} aria-label="Tienda de discos Neonboy">
     <RecordStoreScene key={"store-"+(storeInvaded?combatRetryKey:0)} albums={DISCOGRAPHY_ALBUMS} playerSnapshotRef={storePlayerRef} onSelect={listenToAlbumFromScene} onNearby={setNearby}
       onOpenJukebox={openJukebox} onTakeCoins={takeCoins} onNpcInteract={openConversation} credits={credits} activeNpc={conversation?.npc || null} roxyPlaying={roxyPlaying} dancingSkeleton={dancingSkeleton} onViewChange={setFirstPerson}
@@ -3693,7 +3997,6 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       lostShipProgress={lostShipProgress} orbApiRef={orbApiRef} onOrbStatus={setOrbStatus} orbStatus={orbStatus} onCombatDamage={onCombatDamage}
       interactionLocked={paused || jukeboxOpen || Boolean(conversation) || archiveOpen || sessionsOpen || mapOpen || inventoryOpen || Boolean(storeEvent) || Boolean(storeMessage) || Boolean(invasionPanel) || (storeInvaded && combatHearts===0)} projectionPaused={jukeboxOpen} paused={paused || (storeInvaded && (mapOpen || inventoryOpen || Boolean(invasionPanel) || Boolean(conversation) || jukeboxOpen || Boolean(storeEvent) || combatHearts===0))} firstPerson={firstPerson}
       outsideVideo={outsideVideo} playbackApiRef={scenePlayerRef} />
-    <div className="record-store-controls-hint">{storeInvaded ? "WASD: caminar | V: vista | C: visión | E: interactuar | F/Clic: Orbe Neon | R: recuperar | I: inventario" : firstPerson ? "WASD: caminar | Clic en escena: mirar con mouse | V: vista | Espacio: saltar | E: interactuar | I: inventario" : "WASD: caminar | Arrastrar: mirar | V: vista | Espacio: saltar | E: interactuar | I: inventario"}</div>
     {nearbyAlbum ? <div className="record-store-album-cue" role="status" aria-live="polite">
       <span className="record-store-album-cue-kicker">DISCO EN EXHIBICIÓN</span>
       <strong>{nearbyAlbum.name}</strong>
@@ -3716,7 +4019,6 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
       {storeMessage.lines.map((line) => <p key={line}>{line}</p>)}
       <button type="button" onClick={() => setStoreMessage(null)}>Continuar</button>
     </div>}
-    <div className="record-store-arcade-hud"><span><Coins size={16} /> {credits}/10 monedas</span><button type="button" onClick={openJukebox}><Film size={17} /> Abrir rockola</button>{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}>DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button>{masterTape.phase === "complete" && <button type="button" className="neon-sessions-trigger" onClick={() => setSessionsOpen(true)}>NEON SESSIONS</button>}</div>
     <div className="record-store-status-stack">
       <div className="record-store-view-status" role="status">{firstPerson ? "PRIMERA PERSONA" : "TERCERA PERSONA"}{jumping ? " · SALTANDO" : ""}</div>
       {storeInvaded ? <UniverseMissionCard className="store-invasion-mission" title={chapter10Progress.coreAnalyzed ? "Capítulo 10 / La frecuencia del Abismo" : "La señal del Archivista"} kind="signal" description={storeInvasionProgress.coreNeutralized ? "Señal local desactivada / Corrupción global activa" : "Buenos Aires 1999 / Tienda invadida"} objective={chapter10Progress.coreAnalyzed ? chapter10Objective(chapter10Progress) : storeInvasionObjective(storeInvasionProgress)} details={[`Focos ${[storeInvasionProgress.jukeboxOff,storeInvasionProgress.archiveOff,storeInvasionProgress.transmissionOff].filter(Boolean).length}/3`,storeInvasionProgress.ghostDefeated&&"Aparición disipada",storeInvasionProgress.transmissionOff&&!storeInvasionProgress.bossDefeated&&"Escudos "+storeInvasionProgress.generators.filter(Boolean).length+"/2",storeInvasionProgress.generators.every(Boolean)&&!storeInvasionProgress.bossDefeated&&"Entidad "+storeInvasionProgress.bossHealth+"/5",storeInvasionProgress.bossDefeated&&"Entidad derrotada"]}/>
@@ -3743,8 +4045,11 @@ export default function DiscographyStore({ onClose, standalone = false, initialS
     {inventoryToast}
 
     <header className="record-store-header">
-      <div className="record-store-brand"><span>NEONBOY MUSIC · DESDE HALLOWEEN</span><h2>LA TIENDA DE LOS DISCOS</h2><p>Entrá y recorré la discografía como en una disquería de los 90.</p></div>
-      {onClose && <button ref={closeRef} type="button" onClick={onClose}><ArrowLeft size={17} /> {standalone ? "Ir a Juego" : "Volver al menú"}</button>}
+      <div className="record-store-brand"><span>NEONBOY MUSIC · DESDE HALLOWEEN</span><h2>LA TIENDA DE LOS DISCOS</h2><p>Entrá y recorré la discografía como en una disquería de los 90.</p>
+    <div className="record-store-controls-hint">{storeInvaded ? "WASD: caminar | V: vista | C: visión | E: interactuar | F/Clic: Orbe Neon | R: recuperar | I: inventario" : firstPerson ? "WASD: caminar | Clic en escena: mirar con mouse | V: vista | Espacio: saltar | E: interactuar | I: inventario" : "WASD: caminar | Arrastrar: mirar | V: vista | Espacio: saltar | E: interactuar | I: inventario"}</div>
+      </div>
+    <GameToolbar className="record-store-arcade-hud" onPause={onPause}><span><Coins size={16} /> {credits}/10 monedas</span><button type="button" onClick={openJukebox}><Film size={17} /> Abrir rockola</button>{inventoryButton}{storeInvaded&&<button type="button" onClick={()=>setInvasionPanel("diary")}><BookOpen size={17} /> DIARIO</button>}<button type="button" onClick={openMap} aria-keyshortcuts="M"><MapPinned size={17} /> MAPA</button>{masterTape.phase === "complete" && <button type="button" className="neon-sessions-trigger" onClick={() => setSessionsOpen(true)}>NEON SESSIONS</button>}</GameToolbar>
+      {onClose && !standalone && <button ref={closeRef} type="button" onClick={onClose}><ArrowLeft size={17} /> Volver al menú</button>}
     </header>
 
     <div className="record-store-content">

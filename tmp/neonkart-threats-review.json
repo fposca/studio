@@ -1,0 +1,95 @@
+[
+  {
+    "loaded": {
+      "police": true,
+      "witches": [
+        {
+          "loaded": true,
+          "clips": [
+            "Confident_Strut",
+            "Charged_Spell_Cast",
+            "Jump_and_Slam_Back_Down"
+          ]
+        },
+        {
+          "loaded": true,
+          "clips": [
+            "Confident_Strut",
+            "Charged_Spell_Cast",
+            "Jump_and_Slam_Back_Down"
+          ]
+        },
+        {
+          "loaded": true,
+          "clips": [
+            "Confident_Strut",
+            "Charged_Spell_Cast",
+            "Jump_and_Slam_Back_Down"
+          ]
+        }
+      ]
+    },
+    "witch": {
+      "windup": "cast",
+      "charges": 1,
+      "health": 3
+    },
+    "spell": {
+      "launched": 1,
+      "slow": 4.5,
+      "health": 3,
+      "speed": 13.8,
+      "acceleratingSpeed": 14.26,
+      "pauseFrozen": true
+    },
+    "pursuit": {
+      "active": true,
+      "health": 3,
+      "visible": true,
+      "lights": [
+        0,
+        165
+      ]
+    },
+    "siren": 0.15521125495433807,
+    "quiet": 0.0006947957444936037,
+    "bullets": {
+      "fired": 1,
+      "health": 2,
+      "red": 0.7275
+    },
+    "rams": {
+      "incoming": {
+        "health": 2,
+        "cop": 3
+      },
+      "first": 2,
+      "persistent": 2,
+      "second": 1,
+      "third": 0,
+      "fall": "fall",
+      "score": 300,
+      "health": 3,
+      "gone": true,
+      "cooldown": 23.9
+    },
+    "weapons": {
+      "hp": [
+        2,
+        1,
+        0
+      ],
+      "score": 300,
+      "fall": "fall"
+    },
+    "reset": {
+      "police": false,
+      "slow": 0,
+      "bullets": 0,
+      "spells": 0,
+      "splats": 0
+    },
+    "errors": [],
+    "warnings": []
+  }
+]
