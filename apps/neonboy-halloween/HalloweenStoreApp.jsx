@@ -15,6 +15,7 @@ import { GRAPHICS_MODES, GRAPHICS_PROFILES, readGraphicsSettings, saveGraphicsSe
 import HalloweenConversation from "./HalloweenConversation.jsx";
 import { advanceBelfegorAttempt } from "./halloweenBelfegorLogic.js";
 import HalloweenFullscreenButton from "./HalloweenFullscreenButton.jsx";
+import HalloweenAppSettings from "./HalloweenAppSettings.jsx";
 import HalloweenRealityKey from "./HalloweenRealityKey.jsx";
 import { advanceRealityChest, EMPTY_REALITY_CHEST } from "./halloweenRealityChestLogic.js";
 import HalloweenYouTubePlayer from "./HalloweenYouTubePlayer.jsx";
@@ -74,7 +75,7 @@ const DEMON_LINES = {
 
 
 
-export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExit, onRetry }) {
+export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExit, onRetry, replayTutorial = false, preferences, onPreferencesChange }) {
   const [visionClock, setVisionClock] = useState(() => ({ phase: initialSave?.chest?.collected ? "ready" : "locked", remaining: 0, activation: 0 }));
   const visionClockRef = useRef(visionClock);
   visionClockRef.current = visionClock;
@@ -160,7 +161,7 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
   const [nearby, setNearby] = useState(null);
   const [panel, setPanel] = useState(null);
   const [guideMinimized, setGuideMinimized] = useState(false);
-  const [guideReveal, setGuideReveal] = useState(() => initialSave?.guideSeen?.includes("welcome") ? null : { id: 1, kind: "welcome", skip: false });
+  const [guideReveal, setGuideReveal] = useState(() => initialSave?.guideSeen?.includes("welcome") && !replayTutorial ? null : { id: 1, kind: "welcome", skip: false });
   const [tourStep, setTourStep] = useState(0);
   const tourProgressRef = useRef(null);
   const revealIdRef = useRef(1);
@@ -243,7 +244,10 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
   const [voicePlaying, setVoicePlaying] = useState(false);
   const [musicPlayback, setMusicPlayback] = useState({ key: null, playing: null });
   const [pageVisible, setPageVisible] = useState(() => !document.hidden);
-  const [reduceFlashing, setReduceFlashing] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reduceFlashing = preferences.reduceFlashing;
+  const musicVolume = preferences.musicVolume;
+  const effectsVolume = preferences.effectsVolume;
+  useEffect(() => { sfxRef.current?.setVolume(effectsVolume); if (specialAudioRef.current) specialAudioRef.current.volume = effectsVolume; }, [effectsVolume]);
   const [graphicsSettings, setGraphicsSettings] = useState(readGraphicsSettings);
   const [performanceStats, setPerformanceStats] = useState(null);
   useEffect(() => { saveGraphicsSettings(graphicsSettings); }, [graphicsSettings]);
@@ -350,9 +354,9 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
       audio.volume = 0;
       return;
     }
-    audio.volume = dialogueActive ? FREEZER_DIALOGUE_VOLUME : FREEZER_VOLUME;
+    audio.volume = (dialogueActive ? FREEZER_DIALOGUE_VOLUME : FREEZER_VOLUME) * musicVolume;
     if (audio.paused) Promise.resolve(audio.play()).catch(() => {});
-  }, [freezerShouldPlay, dialogueActive]);
+  }, [freezerShouldPlay, dialogueActive, musicVolume]);
 
   useEffect(() => {
     // Prepare the media element before the TV interaction so play() runs inside
@@ -373,6 +377,7 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
       vhsVideoRef.current = null;
     };
   }, []);
+  useEffect(() => { if (vhsVideoRef.current) vhsVideoRef.current.volume = musicVolume; }, [musicVolume]);
 
   useEffect(() => {
     const video = vhsVideoRef.current;
@@ -422,6 +427,7 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
   const playNpcSound = (url, onBlocked) => {
     stopNpcSound();
     const voice = new Audio(url);
+    voice.volume = effectsVolume;
     voice.preload = "auto";
     specialAudioRef.current = voice;
     voice.addEventListener("playing", () => { if (specialAudioRef.current === voice) setVoicePlaying(true); });
@@ -770,6 +776,17 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
     if (url) playNpcSound(url);
     else stopNpcSound();
   };
+  useEffect(() => {
+    const onAndroidBack = () => {
+      if (panelRef.current) close();
+      else if (guideReveal) skipGuideReveal();
+      else if (gameOverRef.current) onExit();
+      else if (sequenceRef.current || ["spawning", "intro", "quiz", "quiz-result", "outcome", "dying"].includes(judgePhaseRef.current)) return;
+      else setPanel("save");
+    };
+    window.addEventListener("neonboy:android-back", onAndroidBack);
+    return () => window.removeEventListener("neonboy:android-back", onAndroidBack);
+  });
   const close = () => {
     if (panelRef.current === "phone") {
       window.clearTimeout(phoneTimerRef.current);
@@ -1222,7 +1239,7 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
         heroCombatQueuedRef.current = true;
         queueHeroVoice(resolveCombatCue(HERO_AUDIO_URLS));
       }
-    }} onDemonHit={onDemonHit} onDemonTaunt={() => sfxRef.current?.play("demon-taunt")} onDemonShieldHit={() => sfxRef.current?.play("demon-shield")} onPlayerDamage={onPlayerDamage} judgePhase={judgePhase} onJudgeHit={onJudgeHit} onJudgeEvent={onJudgeEvent} onJudgeDeathComplete={onJudgeDeathComplete} credits={credits} onSelectAlbum={openAlbum} onInteract={onInteract} onNearby={setNearby} onReady={setReady} onProgress={setLoading} onViewChange={setFirstPerson} lightingEvent={lightingEvent} reduceFlashing={reduceFlashing} onAmbientOpportunity={setNearPair} touchRun={touchRun} touchMoveRef={touchMoveRef} onOrbStatus={setOrbStatus} vhsCollected={vhsCollected} anniversaryUnlocked={anniversaryUnlocked} phoneRinging={phoneRinging} onSecretDiscovered={onSecretDiscovered} onMirrorWhisper={onMirrorWhisper} secretVinylUnlocked={secretVinylUnlocked} onContextChange={setContextLost} graphicsMode={graphicsSettings.mode} onPerformance={setPerformanceStats} overlayOpen={Boolean(panel)} guideReveal={guideReveal} onGuideRevealDone={finishGuideReveal} onGuideRevealStep={setTourStep} tourProgressRef={tourProgressRef} guideReady={ready === true}
+    }} onDemonHit={onDemonHit} onDemonTaunt={() => sfxRef.current?.play("demon-taunt")} onDemonShieldHit={() => sfxRef.current?.play("demon-shield")} onPlayerDamage={onPlayerDamage} judgePhase={judgePhase} onJudgeHit={onJudgeHit} onJudgeEvent={onJudgeEvent} onJudgeDeathComplete={onJudgeDeathComplete} credits={credits} onSelectAlbum={openAlbum} onInteract={onInteract} onNearby={setNearby} onReady={setReady} onProgress={setLoading} onViewChange={setFirstPerson} lightingEvent={lightingEvent} reduceFlashing={reduceFlashing} onAmbientOpportunity={setNearPair} touchRun={touchRun} touchMoveRef={touchMoveRef} onOrbStatus={setOrbStatus} effectsVolume={effectsVolume} vhsCollected={vhsCollected} anniversaryUnlocked={anniversaryUnlocked} phoneRinging={phoneRinging} onSecretDiscovered={onSecretDiscovered} onMirrorWhisper={onMirrorWhisper} secretVinylUnlocked={secretVinylUnlocked} onContextChange={setContextLost} graphicsMode={graphicsSettings.mode} onPerformance={setPerformanceStats} overlayOpen={Boolean(panel)} guideReveal={guideReveal} onGuideRevealDone={finishGuideReveal} onGuideRevealStep={setTourStep} tourProgressRef={tourProgressRef} guideReady={ready === true}
       guideTarget={guideVisible ? guide.target : null} guideMarkerRef={guideMarkerRef} />
     <div className="halloween-vignette" aria-hidden="true" />
     <div className={`halloween-damage-overlay${damageActive ? " is-active" : ""}`} aria-hidden="true" />
@@ -1331,7 +1348,7 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
             </div>
             <div className="halloween-album-grid" aria-label="Discografía">{visibleAlbums.map((album) => <button type="button" key={album.id} className={album.id === selected.id ? "is-selected" : ""} onClick={() => { setSelectedId(album.id); setTrackIndex(null); }} aria-pressed={album.id === selected.id}><img src={matrixCover(album)} alt="" /><span>{album.name}</span></button>)}</div>
           </div>
-          <div className="halloween-album-detail"><img src={matrixCover(selected)} alt={`Portada de ${selected.name}`} /><div><small>NEONBOY / {selected.group === "band" ? "9TH REVELATION" : "INSTRUMENTAL"}</small><h3>{selected.name}</h3><p>Elegí un tema para escucharlo.</p></div><div className="halloween-track-list">{selected.tracks.map((track, index) => <button key={`${track.name}-${index}`} className={trackIndex === index ? "is-active" : ""} onClick={() => { setTrackIndex(index); markSongPlayed(track.videoId); }}><span>{String(index + 1).padStart(2, "0")}</span><Play size={14} />{track.name}</button>)}</div>{activeTrack && <div className="halloween-video"><HalloweenYouTubePlayer key={activeTrack.videoId} videoId={activeTrack.videoId} title={`${selected.name} - ${activeTrack.name}`} onPlaybackChange={(playing) => setMusicPlayback({ key: `album:${activeTrack.videoId}`, playing })} /><a href={activeTrack.url} target="_blank" rel="noopener noreferrer">Abrir en YouTube <ExternalLink size={13} /></a></div>}</div>
+          <div className="halloween-album-detail"><img src={matrixCover(selected)} alt={`Portada de ${selected.name}`} /><div><small>NEONBOY / {selected.group === "band" ? "9TH REVELATION" : "INSTRUMENTAL"}</small><h3>{selected.name}</h3><p>Elegí un tema para escucharlo.</p></div><div className="halloween-track-list">{selected.tracks.map((track, index) => <button key={`${track.name}-${index}`} className={trackIndex === index ? "is-active" : ""} onClick={() => { setTrackIndex(index); markSongPlayed(track.videoId); }}><span>{String(index + 1).padStart(2, "0")}</span><Play size={14} />{track.name}</button>)}</div>{activeTrack && <div className="halloween-video"><HalloweenYouTubePlayer key={activeTrack.videoId} volume={musicVolume} videoId={activeTrack.videoId} title={`${selected.name} - ${activeTrack.name}`} onPlaybackChange={(playing) => setMusicPlayback({ key: `album:${activeTrack.videoId}`, playing })} /><a href={activeTrack.url} target="_blank" rel="noopener noreferrer">Abrir en YouTube <ExternalLink size={13} /></a></div>}</div>
         </div>}
         {panel === "people" && <div className="halloween-people-grid">{STORE_NPCS.map((person) => <button key={person.id} onClick={() => openNpc(person.id)}><span className="halloween-person-icon"><MessageCircle size={20} /></span><strong>{conversations[person.id]?.name || person.name}</strong><small>{discoveredSecrets.has(`npc-dialogue:${person.id}`) ? "CHARLA REGISTRADA" : conversations[person.id]?.role || person.role}</small><span>{person.id === "freddy" ? "Escuchar risa" : person.id === "jason" ? "Acercarse" : "Conversar"} →</span></button>)}</div>}
         {panel === "npc" && npc && <HalloweenConversation
@@ -1350,9 +1367,10 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
               title={ambientEnabled ? "Silenciar Freezer" : "Activar Freezer"}>
               {ambientEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />} <span>AMBIENTE</span>
             </button>
-            <button type="button" onClick={() => setReduceFlashing((value) => !value)} aria-pressed={!reduceFlashing} title="Accesibilidad: desactivar parpadeos"><ScanEye size={17} /><span>DESTELLOS {reduceFlashing ? "OFF" : "ON"}</span></button>
+            <button type="button" onClick={() => onPreferencesChange((value) => ({ ...value, reduceFlashing: !value.reduceFlashing }))} aria-pressed={!reduceFlashing} title="Accesibilidad: desactivar parpadeos"><ScanEye size={17} /><span>DESTELLOS {reduceFlashing ? "OFF" : "ON"}</span></button>
             <HalloweenFullscreenButton />
           </div>
+          <HalloweenAppSettings preferences={preferences} onChange={onPreferencesChange} onTutorial={() => startGuideReveal("welcome")} />
           <h3 className="halloween-settings-heading">CALIDAD GRÁFICA</h3>
           <p>Elegí el nivel visual. En Automática, el juego mide los fotogramas y ajusta la calidad gradualmente.</p>
           <div className="halloween-graphics-modes" role="group" aria-label="Calidad gráfica">
@@ -1426,7 +1444,7 @@ export default function HalloweenStoreApp({ initialSave, saveSlot, onSave, onExi
           <div className="halloween-vinyl-actions"><button type="button" onClick={close}>SEGUIR EXPLORANDO</button><button type="button" onClick={goToMenu}>VOLVER AL INICIO</button></div>
         </div>}
         {panel === "jukebox" && <div className="halloween-jukebox">
-          <div className="halloween-jukebox-screen">{video ? <><HalloweenYouTubePlayer key={video.videoId} videoId={video.videoId} title={video.title} onPlaybackChange={(playing) => setMusicPlayback({ key: `jukebox:${video.videoId}`, playing })} /><strong>{video.title}</strong><a href={video.url} target="_blank" rel="noopener noreferrer">Abrir en YouTube <ExternalLink size={13} /></a></> : <div className="halloween-jukebox-idle"><Disc3 size={68} /><strong>NEONBOY VISION</strong><span>Insertá una ficha para empezar.</span></div>}</div>
+          <div className="halloween-jukebox-screen">{video ? <><HalloweenYouTubePlayer key={video.videoId} volume={musicVolume} videoId={video.videoId} title={video.title} onPlaybackChange={(playing) => setMusicPlayback({ key: `jukebox:${video.videoId}`, playing })} /><strong>{video.title}</strong><a href={video.url} target="_blank" rel="noopener noreferrer">Abrir en YouTube <ExternalLink size={13} /></a></> : <div className="halloween-jukebox-idle"><Disc3 size={68} /><strong>NEONBOY VISION</strong><span>Insertá una ficha para empezar.</span></div>}</div>
           <div className="halloween-jukebox-side">
             <div className="halloween-jukebox-wallet"><Coins size={22} /><strong>{credits} / 10 <small>FICHAS</small></strong><button type="button" onClick={takeCoins} disabled={credits === 10}>Tomar fichas</button></div>
             <p className="halloween-jukebox-message" role="status">{jukeboxMessage}</p>

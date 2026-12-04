@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#0791a6"/><stop offset=".48" stop-color="#07526c"/><stop offset="1" stop-color="#071c35"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#457080"/><stop offset="1" stop-color="#162a42"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#a5f9ed" stop-opacity=".5"/><stop offset="1" stop-color="#9decef" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <path fill="url(#sea)" d="M0 0h1280v720H0z"/>
+  <ellipse cx="780" cy="20" rx="500" ry="430" fill="url(#light)"/>
+  <g fill="#b0f8ea" opacity=".16"><path d="M180 0h110L80 590zM450 0h85L350 570zM775 0h95L700 580zM1070 0h120l-125 590z"/></g>
+  <path fill="#0d394c" d="M0 520Q200 450 375 500t370-25q250-25 535 10v235H0z"/>
+  <path fill="#153e55" d="M0 585q220-95 420-20t415-42q190-80 445-5v202H0z"/>
+  <path fill="url(#road)" stroke="#72e2df" stroke-width="5" d="M585 411h105l350 309H234z"/>
+  <path stroke="#b5e9db" stroke-width="7" stroke-dasharray="43 30" d="M638 426v295" opacity=".72"/>
+  <g fill="none" stroke="#69e8e2" stroke-width="7" opacity=".7"><path d="M571 409V333h131v76"/><path d="M570 349h132"/></g>
+  <g fill="#ef9f83"><path d="M1170 565q-55-42-85 7 48-8 64 21zM1090 620q-52-78-82-1 53-15 67 33zM131 590q-62-69-95 4 54-4 79 35z"/></g>
+  <g fill="#78c39e"><path d="M105 605q-25-74 18-139-15 88 6 150zM154 616q-2-98 53-132-35 77-33 140zM1120 617q-25-90 44-153-31 91-19 162z"/></g>
+  <g fill="#123a56"><path d="M788 335q80-72 205-24l52-41-4 52 53 36-56 15-17 47-45-30q-115 33-188-55"/></g>
+  <g fill="#8de8dc" opacity=".56"><circle cx="126" cy="332" r="7"/><circle cx="146" cy="298" r="4"/><circle cx="166" cy="265" r="3"/><circle cx="1130" cy="210" r="6"/><circle cx="1110" cy="173" r="4"/></g>
+  <circle cx="824" cy="322" r="6" fill="#ffb66f"/>
+  <path d="M0 660h1280" stroke="#a5e7d4" stroke-opacity=".18" stroke-width="100" filter="url(#soft)"/>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "generator": "Built-in image_gen",
+  "usage": "NeonKart / Valle de la Luna terrain materials",
+  "textures": [
+    {
+      "name": "sand",
+      "color": "sand-v2.webp",
+      "normal": "sand-normal-v2.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless tileable PBR base-color texture for a real-time 3D desert racing game. Generate a square, straight-down orthographic macro photograph of pale beige windblown mineral sand from Ischigualasto, Argentina. Fine irregular ripples flowing diagonally, subtle cream and taupe variations, tiny dark mineral grains and a few pinhead pebbles. The photographed area is approximately two meters square. Natural unevenness, extremely detailed grain, physically realistic. Flat diffuse overcast illumination, no directional shadows, no perspective, no horizon, no vignette, no objects, no text. Uniform texture edge to edge, seamless tileable at all four edges. Avoid large stones, footprints, and a repetitive comb pattern."
+    },
+    {
+      "name": "gravel",
+      "color": "gravel-v2.webp",
+      "normal": "gravel-normal-v2.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless tileable PBR base-color texture for a real-time 3D racing game. Square straight-down orthographic surface photograph of a dry compacted gravel road in the Argentine desert, approximately three meters square. Fine gray-beige crushed mineral aggregate, embedded angular stones from 5mm to 3cm, dusty earth filling spaces, irregular compacted patches and subtle hairline cracks. Medium muted warm gray, clearly darker than pale desert sand. Photoreal fine detail, matte, evenly lit with diffuse light, no baked directional shadows. Seamless tileable four edges, no horizon, no perspective, no vignette, no road markings, no long tire tracks, no vegetation, no words."
+    },
+    {
+      "name": "sandstone",
+      "color": "sandstone-v2.webp",
+      "normal": "sandstone-normal-v2.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless tileable PBR base-color texture for a real-time 3D desert game. Square orthographic close-up photograph of eroded sedimentary sandstone from Ischigualasto in San Juan, Argentina, approximately four meters square. Muted warm ochre and dusty terracotta stone with thin wavy horizontal sedimentary laminae, pale mineral seams, small irregular fissures and vertical rain erosion streaks crossing the layers. Sophisticated natural rock detail, subtle weathering and desaturated color. Even diffuse illumination without cast shadows. Flat texture fills the entire frame, seamless tileable four edges, no sky, no landscape perspective, no boulders sticking out, no objects, no labels, no watermark. Avoid brickwork and regular geometric stripes."
+    }
+  ]
+}

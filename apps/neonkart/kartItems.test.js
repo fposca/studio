@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CRATE_HEIGHT, KartItemInventory, crateHitTime, segmentSphereHit, blastHits } from "./kartItemRules.js";
+import { CRATE_HEIGHT, KartItemInventory, crateStations, crateHitTime, segmentSphereHit, blastHits } from "./kartItemRules.js";
 import { sampleTrack, canDrive, setActiveTrack } from "./track.js";
 
 test("driving through a road box collects it without jumping, even at speed", () => {
@@ -64,14 +64,21 @@ test("fast projectiles hit targets between frames, and reject targets behind or 
 
 test("all supply lanes rest on a drivable road in every circuit", () => {
   try {
-    for (const circuit of ["city", "infernal", "space"]) {
+    for (const circuit of ["casaRosada", "city", "infernal", "space"]) {
       setActiveTrack(circuit);
-      for (const progress of [.035,.17,.33,.49,.64,.83]) for (const lane of [-3.8,0,3.8]) {
+      for (const { progress, lane } of crateStations(circuit)) {
         const {position} = sampleTrack(progress,lane);
         assert.ok(canDrive(position.x,position.z), circuit + " box at " + progress + "/" + lane + " is off-road");
       }
     }
   } finally { setActiveTrack("city"); }
+});
+
+test("Casa Rosada supplies weapons before its roadblock", () => {
+  const spots = crateStations("casaRosada");
+  assert.equal(spots.length, 15);
+  assert.deepEqual([...new Set(spots.filter(spot => spot.progress < .39).map(spot => spot.reward))], ["shrapnel", "bazooka"]);
+  assert.ok(spots.filter(spot => spot.progress < .39).every(spot => spot.reward && spot.progress > .075));
 });
 
 test("weapon pickups accumulate by type and keep the previous arsenal", () => {

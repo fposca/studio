@@ -66,7 +66,8 @@ export class KartRoadMines {
     for(let i=this.mines.length-1;i>=0;i--) {
       const mine=this.mines[i];let trigger=null,first=Infinity;
       for(const actor of actors) {
-        const at=mineTriggerTime(mine,actor.from,actor.to,dt);
+        // Chasing enemies can reach a dropped mine before the owner's escape grace ends.
+        const at=mineTriggerTime(mine,actor.from,actor.to,dt,actor.radius,actor.id==='player'?MINE_ARM_SECONDS:0);
         if(at!==null&&at<first){trigger=actor;first=at;}
       }
       const previousAge=mine.age;mine.age+=dt;

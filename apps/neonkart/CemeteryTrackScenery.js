@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createCemeteryNight } from './CemeteryNight.js';
 import { createRecoletaArchitecture } from './RecoletaArchitecture.js';
 import { sampleTrack, TRACK_LENGTH, TRACK_WIDTH } from './track.js';
 
@@ -32,9 +33,10 @@ export function createCemeteryTrackScenery(scene) {
   };
   const stoneMap = load(new URL('./assets/recoleta-stone-v1.webp', import.meta.url));
   const floorMap = load(new URL('./assets/recoleta-pavers-v1.webp', import.meta.url));
-  const sky = load(new URL('./assets/iguazuSky.webp', import.meta.url)); sky.mapping = THREE.EquirectangularReflectionMapping;
-  scene.background = sky; scene.environment = sky; scene.environmentIntensity = .35;
-  scene.fog = new THREE.Fog(0xc8ccc8, 220, 410);
+  const sky = load(new URL('./assets/cemetery/sky-cemetery-v2.webp', import.meta.url));
+  sky.mapping = THREE.EquirectangularReflectionMapping;
+  scene.background = new THREE.Color(0x192737); scene.environment = sky; scene.environmentIntensity = .28;
+  scene.fog = new THREE.FogExp2(0x192737, .0072);
   const mat = m => (materials.add(m), m);
   const stone = mat(new THREE.MeshStandardMaterial({ map: stoneMap, bumpMap: stoneMap, bumpScale: .04,
     color: 0xc4c0af, roughness: .86, side: THREE.DoubleSide }));
@@ -75,15 +77,16 @@ export function createCemeteryTrackScenery(scene) {
   }
   for(const b of [marks,kerbs,drains]) {b.instanceMatrix.needsUpdate=true;b.receiveShadow=true;b.computeBoundingSphere();}
   const architecture = createRecoletaArchitecture(root, stoneMap);
-  const sun = new THREE.DirectionalLight(0xfff0d6, 2.65); scene.add(sun,sun.target); lights.push(sun);
-  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00025;sun.shadow.normalBias=.035;
-  Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,near:1,far:230});sun.shadow.camera.updateProjectionMatrix();
-  const hemi = new THREE.HemisphereLight(0xe4f0ff,0x8b7960,.9);scene.add(hemi);lights.push(hemi);
+  const night = createCemeteryNight(scene, sky, architecture.lanterns);
+  const moonlight = new THREE.DirectionalLight(0xa7c9ff, 1.15); moonlight.name = 'Recoleta / luz de luna'; scene.add(moonlight,moonlight.target); lights.push(moonlight);
+  moonlight.castShadow=true;moonlight.shadow.mapSize.set(1024,1024);moonlight.shadow.bias=-.00025;moonlight.shadow.normalBias=.035;
+  Object.assign(moonlight.shadow.camera,{left:-50,right:50,top:50,bottom:-50,near:1,far:230});moonlight.shadow.camera.updateProjectionMatrix();
+  const hemi = new THREE.HemisphereLight(0x7999ca,0x192333,.38);scene.add(hemi);lights.push(hemi);
   return {root,cameraSolids:architecture.solids,colliders:[],buildings:[],ready:Promise.all(pending).then(()=>{if(alive)groundMap.needsUpdate=true;}),
-    update(time,racing,position,countdown=null){architecture.update(time,racing,countdown);
-      if(position){sun.position.set(position.x-70,100,position.z+45);sun.target.position.copy(position);sun.target.updateMatrixWorld();}
+    update(time,racing,position,countdown=null){architecture.update(time,racing,countdown);night.update(time,position);
+      if(position){moonlight.position.set(position.x-22,60,position.z-110);moonlight.target.position.copy(position);moonlight.target.updateMatrixWorld();}
     },
-    dispose(){alive=false;architecture.dispose();root.removeFromParent();lights.forEach(l=>l.removeFromParent());sun.target.removeFromParent();sun.shadow.dispose();Object.assign(scene,previous);
+    dispose(){alive=false;night.dispose();architecture.dispose();root.removeFromParent();lights.forEach(l=>l.removeFromParent());moonlight.target.removeFromParent();moonlight.shadow.dispose();Object.assign(scene,previous);
       root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of [].concat(o.material))materials.add(m);if(o.isInstancedMesh)o.dispose();});
       geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());
     }

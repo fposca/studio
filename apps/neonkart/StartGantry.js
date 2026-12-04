@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { paintRallyLedSign } from './RallyLedSign.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { sampleTrack, TRACK_WIDTH } from './track.js';
 
@@ -14,33 +15,23 @@ function metalTexture() {
   const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
   texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
-function panelTexture(infernal,space=false,cemetery=false,glacier=false,iguazu=false,sevenLakes=false) {
+function panelTexture(infernal,space=false,cemetery=false,glacier=false,iguazu=false,sevenLakes=false,tutorial=false,casaRosada=false) {
   const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=256;
-  const c=canvas.getContext('2d'),accent=sevenLakes?'#bdeac9':iguazu?'#9ef8d2':glacier?'#a4f5ff':cemetery?'#a9e6c9':space?'#d1a3ff':infernal?'#ffb86b':'#83f1e9',dim=sevenLakes?'#527c71':iguazu?'#518976':glacier?'#508ca9':cemetery?'#557d70':space?'#754eaa':infernal?'#9e6542':'#417c85';
-  const bg=c.createLinearGradient(0,0,2048,256);bg.addColorStop(0,infernal?'#281b1c':'#132d39');bg.addColorStop(.4,'#07131d');bg.addColorStop(1,infernal?'#281511':'#18212f');c.fillStyle=bg;c.fillRect(0,0,2048,256);
-  c.strokeStyle=dim+'55';c.lineWidth=1;
-  for(let x=24;x<2048;x+=32){c.beginPath();c.moveTo(x,16);c.lineTo(x,240);c.stroke();}
-  for(let y=16;y<256;y+=32){c.beginPath();c.moveTo(20,y);c.lineTo(2028,y);c.stroke();}
-  const outline=(inset)=>{c.beginPath();c.moveTo(inset+25,inset);c.lineTo(2048-inset,inset);c.lineTo(2048-inset,231-inset);c.lineTo(2023-inset,256-inset);c.lineTo(inset,256-inset);c.lineTo(inset,inset+25);c.closePath();};
-  c.strokeStyle=accent;c.lineWidth=3;outline(12);c.stroke();c.strokeStyle=dim;c.lineWidth=1;outline(24);c.stroke();
-  c.fillStyle=accent;c.fillRect(36,60,5,138);c.fillRect(2010,60,3,138);
-  c.textAlign='left';c.fillStyle=accent;c.font='bold 23px Arial';c.fillText('CIRCUITO',68,65);c.font='900 104px Arial';c.fillText(sevenLakes?'09':iguazu?'06':glacier?'05':cemetery?'04':space?'03':infernal?'02':'01',62,165);
-  c.font='bold 22px Arial';c.fillStyle='#bac9ce';c.fillText('GRAND PRIX',68,211);
-  c.strokeStyle=dim;c.beginPath();c.moveTo(295,42);c.lineTo(295,213);c.moveTo(1728,42);c.lineTo(1728,213);c.stroke();
-  c.textAlign='center';c.font='bold 19px Arial';c.fillStyle=accent;c.fillText('NEONBOY RACING DIVISION',1024,48);
-  c.font='900 italic 127px Arial';c.fillStyle='#f6f2e8';c.shadowBlur=10;c.shadowColor=accent+'77';c.fillText('NEONKART',1024,169);c.shadowBlur=0;
-  c.font='bold 27px Arial';c.fillStyle=accent;c.fillText(sevenLakes?'RUTA DE LOS SIETE LAGOS  /  BARILOCHE':iguazu?'CATARATAS DEL IGUAZU  /  LARGADA + META':glacier?'GLACIAR ARGENTINO  /  LARGADA + META':cemetery?'RECOLETA  /  LARGADA + META':space?'ORBITA FINAL  /  LARGADA + META':infernal?'INFRAMUNDO  /  LARGADA + META':'9 DE JULIO  /  LARGADA + META',1024,216);
-  for(let row=0;row<3;row++)for(let col=0;col<6;col++){c.fillStyle=(row+col)%2?'#111b22':'#d8e4df';c.fillRect(1782+col*29,54+row*29,27,27);}
-  c.font='900 30px Arial';c.fillStyle=accent;c.fillText('03 VUELTAS',1870,187);c.font='bold 18px Arial';c.fillStyle='#9cbbc5';c.fillText('CONTROL DE CARRERA',1870,219);
-  c.fillStyle='#00000020';for(let y=0;y<256;y+=4)c.fillRect(0,y,2048,1);
+  const accent=sevenLakes?'#bdeac9':iguazu?'#9ef8d2':glacier?'#a4f5ff':cemetery?'#a9e6c9':space?'#d1a3ff':infernal?'#ffb86b':'#83f1e9';
+  const title=casaRosada?'CASA ROSADA':tutorial?'ESCUELA NEON':sevenLakes?'SIETE LAGOS':iguazu?'IGUAZU':glacier?'GLACIAR':cemetery?'RECOLETA':space?'ORBITA FINAL':infernal?'INFRAMUNDO':'9 DE JULIO';
+  const number=casaRosada?'01':tutorial?'00':sevenLakes?'08':iguazu?'05':glacier?'04':cemetery?'03':space?'13':infernal?'14':'02';
+  paintRallyLedSign(canvas.getContext('2d'),canvas.width,canvas.height,{
+    title,number,accent,subtitle:tutorial?'PRACTICA / PRIMEROS PASOS':'LARGADA / META',
+    series:tutorial?'ESCUELA DE PILOTOS':'GRAND PRIX'
+  });
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;return texture;
 }
-function towerTexture(infernal,space=false,cemetery=false,glacier=false,iguazu=false,sevenLakes=false) {
+function towerTexture(infernal,space=false,cemetery=false,glacier=false,iguazu=false,sevenLakes=false,tutorial=false,casaRosada=false) {
   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=512;const c=canvas.getContext('2d');
   c.fillStyle='#111d27';c.fillRect(0,0,256,512);c.strokeStyle=space?'#b48bde':infernal?'#c58955':'#6fc6d2';c.lineWidth=3;c.strokeRect(10,10,236,492);
   c.fillStyle='#a5b6be';c.font='bold 20px Arial';c.textAlign='center';c.fillText('NEONKART',128,51);
-  c.fillStyle=space?'#d1a3ff':infernal?'#ffba78':'#9ff4ea';c.font='900 104px Arial';c.fillText(sevenLakes?'09':iguazu?'06':glacier?'05':cemetery?'04':space?'03':infernal?'02':'01',128,173);
-  c.font='bold 23px Arial';c.fillText('START',128,213);c.fillText('/ FINISH',128,245);
+  c.fillStyle=space?'#d1a3ff':infernal?'#ffba78':'#9ff4ea';c.font='900 104px Arial';c.fillText(casaRosada?'01':tutorial?'00':sevenLakes?'08':iguazu?'05':glacier?'04':cemetery?'03':space?'13':infernal?'14':'02',128,173);
+  c.font='bold 23px Arial';c.fillText(tutorial?'ESCUELA':'START',128,213);c.fillText(tutorial?'NEON':'/ FINISH',128,245);
   c.strokeStyle='#607989';c.beginPath();c.moveTo(38,273);c.lineTo(218,273);c.stroke();
   for(let i=0;i<7;i++){c.fillStyle=i%3?'#41505e':'#9eb0b8';c.fillRect(40,300+i*15,176-(i%3)*26,5);}
   c.fillStyle='#e1b170';c.font='bold 17px Arial';c.fillText('TIMING / ONLINE',128,453);
@@ -60,11 +51,11 @@ function batchDetails(root) {
     meshes.forEach((mesh,index)=>{batch.setMatrixAt(index,new THREE.Matrix4().multiplyMatrices(inverse,mesh.matrixWorld));mesh.removeFromParent();});batch.instanceMatrix.needsUpdate=true;root.add(batch);
   }
 }
-export function createStartGantry(parent,{infernal=false,space=false,cemetery=false,glacier=false,iguazu=false,sevenLakes=false}={}) {
+export function createStartGantry(parent,{infernal=false,space=false,cemetery=false,glacier=false,iguazu=false,sevenLakes=false,tutorial=false,casaRosada=false}={}) {
   const root=new THREE.Group();root.name=space?'NeonKart / portal orbital':infernal?'NeonKart / portal de largada infernal':'NeonKart / arco de largada';
   const start=sampleTrack(0);root.position.copy(start.position);root.rotation.y=start.heading;parent.add(root);
   const width=TRACK_WIDTH,post=width/2+1.3,span=post*2,cy=infernal?6.75:6.7,screenW=span-1.4,screenH=screenW/8;
-  const map=metalTexture(),panel=panelTexture(infernal,space,cemetery,glacier,iguazu,sevenLakes),tower=towerTexture(infernal,space,cemetery,glacier,iguazu,sevenLakes);
+  const map=metalTexture(),panel=panelTexture(infernal,space,cemetery,glacier,iguazu,sevenLakes,tutorial,casaRosada),tower=towerTexture(infernal,space,cemetery,glacier,iguazu,sevenLakes,tutorial,casaRosada);
   const metal=new THREE.MeshStandardMaterial({color:0xb1bdc4,map,bumpMap:map,bumpScale:.045,metalness:.72,roughness:.36});
   const armor=new THREE.MeshStandardMaterial({color:infernal?0x625c59:0x607688,map,bumpMap:map,bumpScale:.07,metalness:.62,roughness:.47,emissive:0x16191d,emissiveIntensity:.18});
   const dark=new THREE.MeshStandardMaterial({color:0x0d1721,roughness:.67,metalness:.35});

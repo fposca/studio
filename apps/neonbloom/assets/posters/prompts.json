@@ -1,0 +1,24 @@
+{
+  "generator": "Built-in image_gen.imagegen",
+  "purpose": "NeonBloom / NeonBurguer wall advertising",
+  "assets": [
+    {
+      "id": "burger",
+      "prompt": "Use case: ads-marketing. Create ONE finished landscape 8:5 print advertisement texture for the walls of the fictional late-night NEONBURGUER diner in the 3D game NeonBloom. Straight-on flat artwork, edge-to-edge, no wall, frame or mockup, 1600x1000 composition. Premium gritty food photography meets art-directed underground gig poster. Hero close-up of a mouthwatering double smash burger on the RIGHT: glossy sesame brioche with fine pores, charred beef edges, melted cheddar, pickles, tiny steam wisps, waxed branded wrapping. Dark petrol/navy background, warm golden rim light and restrained hot-pink accent. Bold very legible oversized condensed cream typography on the LEFT, strong editorial hierarchy, generous spacing. Exact text only: small 'NEONBURGUER', huge two lines 'DOBLE' 'NEÓN', supporting 'FUEGO. QUESO. CAOS.', small footer 'EL COMBO DE MEDIANOCHE'. Add subtle visible uncoated paper fibers, fine photographic grain, distressed ink edges, restrained halftone shadow detail, tiny registration marks. Professionally designed print campaign, appetizing photoreal food, not a flat vector burger, no extra words, no price, no cars, no interface, no watermark. Keep all lettering within a 7 percent safe margin.",
+      "source": "C:\\Users\\posca\\.codex\\generated_images\\01a13a5d-5211-73e3-9323-8cdeeec5aa5b\\exec-17b75810-9999-41bf-8377-84fa04292f16.png",
+      "file": "burger-v1.webp"
+    },
+    {
+      "id": "recharge",
+      "prompt": "Use case: ads-marketing. Create ONE finished landscape 8:5 advertisement texture for the fictional late-night NEONBURGUER diner in NeonBloom. Flat straight-on edge-to-edge printed poster artwork, no wall or frame. Design a premium energetic midnight food-and-drink campaign. RIGHT half: spectacular photoreal chilled brushed-aluminum beverage can in dark petrol packaging with a simple lightning motif, droplets of condensation, ice shards and an elegant cyan light streak circling it, with a small realistic paper cup of espresso and coffee beans at its base. LEFT half: huge meticulously typeset cream condensed sans-serif headline in two or three lines. Exact text only: small brand 'NEONBURGUER', large 'RECARGÁ' 'TU NOCHE', smaller 'CAFÉ + ENERGÍA', footer 'ABIERTO HASTA EL FINAL'. Deep midnight teal palette with electric turquoise and small pale gold accents, asymmetric magazine-quality composition, editorial studio lighting, textured black offset-print paper, fine screenprint grain and ink variation with tactile worn edges, tasteful halftone details. No cars, weapons, UI or extra copy, no watermark. Text should be completely legible at a distance, 7 percent safe margins.",
+      "source": "C:\\Users\\posca\\.codex\\generated_images\\01a13a5d-5211-73e3-9323-8cdeeec5aa5b\\exec-8ccd3150-0a80-4c92-b1dd-26523cd1121a.png",
+      "file": "recharge-v1.webp"
+    },
+    {
+      "id": "zombies",
+      "prompt": "Use case: ads-marketing. Create ONE finished landscape 8:5 poster texture for a fictional NEONBURGUER restaurant in the game NEONBLOOM. Flat full-bleed artwork, no perspective, frame, room or mockup. Premium collectible horror-action gig poster, detailed cinematic 3D illustrated character on the RIGHT: a mysterious small black hooded vinyl mascot with glossy black leather hood and featureless black face displaying two hot-pink neon X eyes and a pink neon curved smile; standing alone, no vehicle. Faint looming zombie silhouettes and neon diner window fragments in background, atmospheric magenta smoke, no gore. LEFT half strong large ivory condensed type, intentional professional hierarchy. Exact text only: small 'NEONBURGUER / AFTER HOURS', huge two lines 'NOCHE' 'DE ZOMBIS', smaller 'NEONBLOOM', footer 'SOBREVIVÍ AL TURNO'. Inky black plum and hot-pink palette with restrained cyan accents. Rich lithographic paper texture, fine analog grain, distressed screenprint ink, halftone shadows, tiny graphic registration details, slight natural paper wear but polished readable layout. No cars, no kart, no extra writing, no watermark. Keep all text within 7 percent safe margins.",
+      "source": "C:\\Users\\posca\\.codex\\generated_images\\01a13a5d-5211-73e3-9323-8cdeeec5aa5b\\exec-571988d8-22a2-4584-b617-e2a35b725b13.png",
+      "file": "zombies-v1.webp"
+    }
+  ]
+}

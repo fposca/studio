@@ -52,6 +52,7 @@ export const SFX = Object.freeze({
 });
 export function createHalloweenSfx() {
   const cache = new Map(), active = new Set(), last = new Map();
+  let masterVolume = 1;
   function get(id) {
     if (!sources[id]) return null;
     if (!cache.has(id)) {
@@ -72,6 +73,10 @@ export function createHalloweenSfx() {
     active.delete(id);
   }
   return {
+    setVolume(value) {
+      masterVolume = Math.max(0, Math.min(1, Number.isFinite(value) ? value : 1));
+      for (const [id, audio] of cache) audio.volume = SFX[id].volume * masterVolume;
+    },
     play(id, { loop = false, force = false } = {}) {
       const meta = SFX[id], audio = get(id);
       if (!meta || !audio) return null;
@@ -85,7 +90,7 @@ export function createHalloweenSfx() {
       }
       last.set(id, now);
       audio.loop = loop;
-      audio.volume = meta.volume;
+      audio.volume = meta.volume * masterVolume;
       audio.currentTime = 0;
       active.add(id);
       Promise.resolve(audio.play()).catch(() => active.delete(id));

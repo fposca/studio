@@ -1,0 +1,21 @@
+{
+  "name": "neonboy-official-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio oficial independiente de NeonBoy para neonboy.com.ar",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4180 --strictPort",
+    "package": "python scripts/package.py",
+    "test:smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "@playwright/test": "1.64.0"
+  }
+}

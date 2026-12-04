@@ -5,30 +5,21 @@ import { groundHazardHit, flyingHazardHit } from './infernalHazardRules.js';
 // Ghosts sweep across the road; grave hands emerge after their warning ring.
 // Both have a visible safe interval and can be avoided by changing lane or jumping.
 export class CemeteryHazards {
+  static modelUrl = new URL('./models/web/fantasma-cementerio.glb', import.meta.url).href;
   constructor(scene, effects, { onPlayer, onRival, onSound }) {
     this.root = new THREE.Group(); this.root.name = 'NeonKart / peligros del cementerio'; scene.add(this.root);
     this.effects = effects; this.onPlayer = onPlayer; this.onRival = onRival; this.onSound = onSound;
-    this.geometries = []; this.materials = [];
+    this.geometries = []; this.materials = []; this.textures = new Set();
     const geo = g => (this.geometries.push(g), g), mat = m => (this.materials.push(m), m);
-    const ghost = mat(new THREE.MeshBasicMaterial({ color: 0xc8f5e7, transparent: true, opacity: .63, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
-    const core = mat(new THREE.MeshBasicMaterial({ color: 0x7fe6cb, transparent: true, opacity: .38, depthWrite: false, blending: THREE.AdditiveBlending }));
-    const eye = mat(new THREE.MeshBasicMaterial({ color: 0xaaffdd, toneMapped: false }));
     const hand = mat(new THREE.MeshStandardMaterial({ color: 0x4c654f, roughness: 1 }));
     const marker = mat(new THREE.MeshBasicMaterial({ color: 0xa5f2ce, transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide }));
     const warning = mat(new THREE.MeshBasicMaterial({ color: 0xc7a2fb, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide }));
-    const bodyGeo = geo(new THREE.SphereGeometry(1, 14, 10));
-    const skirtGeo = geo(new THREE.ConeGeometry(1.1, 2.4, 14, 1, true));
-    const eyeGeo = geo(new THREE.SphereGeometry(.12, 8, 6));
     const ringGeo = geo(new THREE.RingGeometry(2.55, 2.9, 32));
     const fingerGeo = geo(new THREE.CylinderGeometry(.08, .17, 1.5, 6));
-    this.ghosts = [.115, .32, .54, .735, .91].map((progress, index) => {
+    this.ghosts = [.115, .32, .43, .54, .735, .91].map((progress, index) => {
       const path = sampleTrack(progress), root = new THREE.Group(); this.root.add(root);
-      const head = new THREE.Mesh(bodyGeo, ghost); head.scale.set(.72, .95, .68); head.position.y = .48; root.add(head);
-      const robe = new THREE.Mesh(skirtGeo, ghost); robe.position.y = -.75; root.add(robe);
-      const glow = new THREE.Mesh(bodyGeo, core); glow.scale.set(1.35, 1.45, 1.25); glow.position.y = -.15; root.add(glow);
-      for (const side of [-1, 1]) { const e = new THREE.Mesh(eyeGeo, eye); e.position.set(side * .27, .6, -.59); root.add(e); }
       const ground = new THREE.Mesh(ringGeo, marker); ground.rotation.x = -Math.PI / 2; ground.position.y = -1.8; root.add(ground);
-      return { path, root, ground, index, previous: new THREE.Vector3(), position: new THREE.Vector3(), cooldown: 0 };
+      return { path, root, ground, index, previous: new THREE.Vector3(), position: new THREE.Vector3(), cooldown: 0, visual: null, animationElapsed: 0 };
     });
     this.hands = [.21, .415, .625, .825].map((progress, index) => {
       const point = sampleTrack(progress, index % 2 ? 4.5 : -4.5).position;
@@ -44,10 +35,41 @@ export class CemeteryHazards {
     this.light = new THREE.PointLight(0x9ee9c9, 0, 23, 2); scene.add(this.light);
     this.reset();
   }
+  attachGhost(source, attachModel) {
+    if (this.ghosts.some(ghost => ghost.visual)) return;
+    const materials = new Map(), geometries = new Set();
+    for (const ghost of this.ghosts) {
+      const visual = attachModel(ghost.root, source, 3.6, 3.8, Math.PI);
+      visual.orientation.position.y = -visual.height / 2;
+      visual.model.traverse(object => {
+        if (!object.isMesh) return;
+        object.castShadow = false; object.receiveShadow = false; object.frustumCulled = false;
+        geometries.add(object.geometry);
+        const tint = original => {
+          if (!materials.has(original)) {
+            const material = original.clone();
+            // Keep the authored texture legible, with a restrained spectral tint.
+            material.transparent = true; material.opacity = .9; material.depthWrite = false;
+            material.emissive?.setHex(0x17392e); material.emissiveIntensity = .3;
+            materials.set(original, material);
+            for (const value of Object.values(material)) if (value?.isTexture) this.textures.add(value);
+          }
+          return materials.get(original);
+        };
+        object.material = Array.isArray(object.material) ? object.material.map(tint) : tint(object.material);
+      });
+      ghost.visual = visual; visual.mixer?.setTime(ghost.index * .37);
+    }
+    this.geometries.push(...geometries);
+    this.materials.push(...materials.keys(), ...materials.values());
+  }
   reset() {
     this.time = 0; this.light.intensity = 0;
     for (const hazard of [...this.ghosts, ...this.hands]) hazard.cooldown = 0;
-    for (const ghost of this.ghosts) ghost.root.visible = false;
+    for (const ghost of this.ghosts) {
+      ghost.root.visible = false; ghost.animationElapsed = 0;
+      ghost.visual?.mixer?.setTime(ghost.index * .37);
+    }
     for (const hand of this.hands) { hand.fingers.visible = false; hand.ring.visible = true; hand.active = false; }
   }
   hit(actor, kind, position) {
@@ -60,8 +82,8 @@ export class CemeteryHazards {
     const player = actors.find(a => a.id === 'player');
     for (const apparition of this.ghosts) {
       apparition.cooldown = Math.max(0, apparition.cooldown - dt);
-      const phase = (this.time + apparition.index * 1.9) % 7.2;
-      if (phase >= 3) { apparition.root.visible = false; continue; }
+      const phase = (this.time + apparition.index * 1.07) % 6.4;
+      if (!apparition.visual || phase >= 3) { apparition.root.visible = false; continue; }
       const side = apparition.index % 2 ? 1 : -1;
       const at = t => new THREE.Vector3(
         apparition.path.position.x + apparition.path.tangent.z * side * (-TRACK_WIDTH / 2 - 4 + (TRACK_WIDTH + 8) * t),
@@ -70,6 +92,12 @@ export class CemeteryHazards {
       apparition.previous.copy(at(Math.max(0, phase - dt) / 3));
       apparition.position.copy(at(phase / 3)); apparition.root.position.copy(apparition.position);
       apparition.root.visible = true; apparition.ground.rotation.z += dt * .8;
+      apparition.ground.position.y = .035 - apparition.position.y;
+      apparition.root.rotation.y = Math.atan2(apparition.path.tangent.x, apparition.path.tangent.z) + Math.sin(this.time * 1.2 + apparition.index) * .15;
+      apparition.animationElapsed += dt;
+      if (!player || apparition.position.distanceToSquared(player.to) < 10000 || apparition.animationElapsed >= .16) {
+        apparition.visual.mixer?.setTime(phase + apparition.index * .37); apparition.animationElapsed = 0;
+      }
       if (!apparition.cooldown) for (const actor of actors) if (flyingHazardHit(apparition.previous, apparition.position, actor, 2.4)) {
         if (this.hit(actor, 'ghost', apparition.position.clone())) {
           this.effects?.impact?.(apparition.position, 'water'); this.onSound('spaceCharge', apparition.position);
@@ -97,6 +125,12 @@ export class CemeteryHazards {
     if (nearest) this.light.position.copy(nearest.position);
   }
   dispose() {
+    for (const ghost of this.ghosts) {
+      const visual = ghost.visual;
+      visual?.mixer?.stopAllAction(); if (visual?.mixer) visual.mixer.uncacheRoot(visual.model);
+      visual?.model.traverse(object => { if (object.isSkinnedMesh) object.skeleton.dispose(); });
+    }
+    this.textures.forEach(texture => texture.dispose());
     this.light.removeFromParent(); this.root.removeFromParent();
     for (const geometry of this.geometries) geometry.dispose();
     for (const material of this.materials) material.dispose();

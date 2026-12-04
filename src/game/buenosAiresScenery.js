@@ -18,7 +18,7 @@ import {
   BUENOS_AIRES_PEDESTRIAN_ROUTES, OBELISK, OBELISK_FIELD, OBELISK_APPROACH, canStandInBuenosAires,
 } from "./buenosAiresLayout.js";
 
-export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high", staticOnly = false, openAvenueEnds = false, avenueWidth = 61 } = {}) {
+export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high", staticOnly = false, openAvenueEnds = false, avenueWidth = 61, medianTrees = true, includeGarden = false } = {}) {
   const avenueExtra = Math.max(0, avenueWidth - 61) / 2;
   const sidewalkWidth = 8 - avenueExtra, sidewalkCentre = 34.6 + avenueExtra / 2;
   const root = new THREE.Group(); root.name = "Buenos Aires 2049 / 9 de Julio nocturna"; scene.add(root);
@@ -171,7 +171,7 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high", stat
     addBox(4.7, .13, depth, 0, .01, z, mats.curb);
     ground(4.25, depth - .5, 0, z, .083, mats.grass);
   }
-  for (const z of [-68, -53, 62]) {
+  for (const z of medianTrees ? [-68, -53, 62] : []) {
     colliders.push(part(cylinder, mats.bark, 0, 1.4, z, .15, 2.8, .15));
     for (const [dx, dy, dz, s] of [[0, 3.6, 0, 1.65], [-.7, 3, .3, 1.05], [.6, 3.2, -.2, 1.2]])
       part(foliage, mats.leaves, dx, dy, z + dz, s, s * .9, s);
@@ -217,7 +217,7 @@ export function buildBuenosAires(scene, { onEvent, onDamage, tier = "high", stat
   }
   const forceField = staticOnly ? null : addObeliskForceField(root, { lighting, glowMap });
   if (forceField) colliders.push(forceField.surface);
-  if (!staticOnly) addBuenosAiresGarden(root, { colliders, glowMap, lighting });
+  if (!staticOnly || includeGarden) addBuenosAiresGarden(root, { colliders, glowMap, lighting });
 
   // Varied cornices, shopfronts, window reveals, balconies and roof equipment.
   const facadeSurface = citySurface("facade", 2, 4);

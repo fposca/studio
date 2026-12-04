@@ -1,0 +1,10 @@
+Generated with the built-in image_gen tool, 2026-11-30.
+Assets: underwater-menu-v2.webp (1920px cover), underwater-card-v2.webp (480px cropped thumbnail).
+Source generation: 01a13a5d-5211-73e3-9323-8cdeeec5aa5b.
+
+Use case: stylized-concept.
+Asset type: premium widescreen videogame level selection background, underwater racing level "Abismo Submarino" for NeonKart. Landscape 16:9 composition, high-detail cinematic 3D key art, polished physically based textures, beautiful atmospheric underwater realism.
+Scene: a submerged racing road winds through a deep blue and turquoise rocky reef canyon. Embedded cyan guide lights run along the road; sandy deposits, weathered seabed rocks, waving marine plants, peach coral and small predatory fish. Clearly entirely underwater, with light rays filtering down from the rippled surface high above, suspended particles and realistic rising bubbles.
+Main subject: one impressive anatomically recognizable GREAT WHITE SHARK swimming toward the viewer in three-quarter view in the RIGHT HALF, gray dorsal body, white belly, small black eyes, five gill slits, powerful tail, dorsal fin, open jaw with sharp triangular teeth. Shark head near x=73%, y=40%, tail trailing toward upper right, all fins contained inside frame. It feels dangerous, dynamic and elegant, not a cartoon mascot. In the lower right seabed, a carnivorous marine plant with an open toothed trap on a flexible stalk adds an accent, subordinate to shark.
+Composition: clear visual hierarchy, generous dark blue low-detail water in the LEFT 38 percent reserved for existing UI menu overlay. Detailed shark and reef in the RIGHT 60 percent, strong readability at thumbnail size. Curving road gives deep perspective, no hard dividing line between halves. Keep bottom 18 percent relatively quiet for vehicle selector overlay. Top right light source and crisp caustic highlights on shark, rich depths and subtle sediment.
+Constraints: NO typography, NO text, NO letters, NO logo, NO watermark, NO UI, NO border. No people, no divers, no vehicles. No blood or gore. Deliver only the full-bleed scene.

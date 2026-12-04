@@ -13,7 +13,7 @@ function canvasMap(canvas, color = true) {
   return map;
 }
 
-export function citySurface(kind, repeatX = 1, repeatY = repeatX) {
+export function citySurface(kind, repeatX = 1, repeatY = repeatX, options = {}) {
   const size = 512, rand = rng(kind.length * 1237);
   const canvas = document.createElement("canvas"); canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d"), pixels = ctx.createImageData(size, size);
@@ -21,7 +21,7 @@ export function citySurface(kind, repeatX = 1, repeatY = repeatX) {
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const i = (y * size + x) * 4;
     const fleck = (rand() - .5) * (kind === "asphalt" ? 55 : 23);
-    const cloud = 7 * Math.sin(x * Math.PI * 8 / size) * Math.cos(y * Math.PI * 6 / size);
+    const cloud = (options.variation ?? 7) * Math.sin(x * Math.PI * 8 / size) * Math.cos(y * Math.PI * 6 / size);
     const v = base + fleck + cloud;
     pixels.data.set(kind === "grass" ? [v * .55, v, v * .5, 255] : [v, v + 1, v + 2, 255], i);
   }
@@ -33,7 +33,7 @@ export function citySurface(kind, repeatX = 1, repeatY = repeatX) {
       ctx.fillRect(rand() * size, rand() * size, 1 + rand() * 2, 1 + rand() * 2);
     }
     ctx.strokeStyle = "rgba(15,20,24,.55)"; ctx.lineWidth = 1.8;
-    for (let n = 0; n < 4; n++) {
+    for (let n = 0; n < (options.cracks ?? 4); n++) {
       let x = 30 + rand() * 420, y = 30 + rand() * 200;
       ctx.beginPath(); ctx.moveTo(x, y);
       for (let j = 0; j < 12; j++) { x += (rand() - .5) * 28; y += 8 + rand() * 12; ctx.lineTo(x, y); }

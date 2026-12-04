@@ -1,0 +1,97 @@
+.nk-school{position:absolute;inset:0;z-index:25;pointer-events:none}
+.nk-school.is-teaching{background:linear-gradient(90deg,#03111f80,transparent 65%)}
+.nk-tutorial{pointer-events:auto;position:absolute;left:24px;bottom:26px;width:min(400px,calc(100% - 48px));max-height:calc(100% - 120px);display:flex;flex-direction:column;box-sizing:border-box;min-width:0;color:#ecfcff;border:1px solid #8eedde80;border-top:3px solid #93f6dd;border-radius:12px;background:linear-gradient(145deg,#102d3cf5,#091522f7);box-shadow:0 18px 55px #0008;overflow:hidden;font-family:system-ui,sans-serif}
+.nk-tutorial-header{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #92d9dc26;font-size:10px;letter-spacing:.12em;color:#95e7dd;font-weight:800;flex-shrink:0}
+.nk-tutorial-header b{font-variant-numeric:tabular-nums;color:white}
+.nk-tutorial-body{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:18px 20px 10px;scrollbar-width:thin;min-height:0}
+.nk-school-chapter{display:block;text-transform:uppercase;color:#f4cf7d;font-size:9px;font-weight:800;letter-spacing:.13em;margin-bottom:8px}
+.nk-tutorial h2{font-size:clamp(20px,2.2vw,27px);line-height:1.12;margin:0 0 12px;overflow-wrap:anywhere;letter-spacing:-.02em}
+.nk-tutorial p{font-size:13px;line-height:1.55;color:#c8dee7;margin:0 0 12px}
+.nk-tutorial .nk-school-controls{padding:11px 12px;border-left:3px solid #90f1df;background:#72e3dc0e;color:#f0fffc;font-size:12px}
+.nk-tutorial footer{padding:10px 20px 14px;flex-shrink:0;background:#08182480}
+.nk-tutorial-progress{display:flex;gap:3px;margin-bottom:12px}
+.nk-tutorial-progress i{height:3px;flex:1;min-width:0;border-radius:2px;background:#52717b60}
+.nk-tutorial-progress .done{background:#87ecd5}.nk-tutorial-progress .current{background:#ffd98a;box-shadow:0 0 8px #ffd98a88}
+.nk-tutorial button{cursor:pointer;touch-action:manipulation;font-family:inherit}
+.nk-school-next{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #adffeb;border-radius:6px;background:#99efdc;color:#092b33;width:100%;min-height:44px;padding:10px 14px;font-size:12px;font-weight:900;letter-spacing:.04em;white-space:normal}
+.nk-school-next:hover{background:#c0ffef}
+.nk-school-review{background:transparent;border:0;color:#9eeedd;font-size:11px;text-decoration:underline;padding:3px 0;text-align:left}
+.nk-school-safe{display:block;font-size:8px;line-height:1.5;color:#a4bac7;letter-spacing:.06em;margin-top:9px}
+.nk-school-camera{position:absolute;left:52%;top:110px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:1px solid #9fe6dc66;border-radius:20px;padding:9px 13px;background:#091a2bcc;color:#bdf8ee;font:800 9px system-ui;letter-spacing:.09em;white-space:nowrap}
+.nk-school-camera i{width:6px;height:6px;background:#97f0d5;border-radius:50%;box-shadow:0 0 9px #9fffe3}
+.nk-school-camera span{color:#fff;border-left:1px solid #a2ddd966;padding-left:10px}
+.nk-school-cards{display:grid;gap:8px}
+.nk-school-cards article{display:flex;align-items:flex-start;gap:12px;padding:10px;border:1px solid #99d1d225;border-radius:7px;background:#16384b6b;min-width:0}
+.nk-school-cards svg{width:30px;height:30px;flex-shrink:0;color:#ffd994}
+.nk-school-cards strong{font-size:12px;color:#e6fbfa}
+.nk-school-cards p{font-size:11px;line-height:1.4;margin:4px 0 0;color:#afcbd7}
+.nk-school-goal{border-top:1px solid #8ddbd433;padding:10px 0 2px}
+.nk-school-goal>span{display:block;color:#86e5d2;font-size:8px;letter-spacing:.15em;margin-bottom:5px}
+.nk-school-goal strong{display:block;font-size:12px}
+.nk-school-goal small{display:block;margin-top:8px;color:#f6d397}
+.nk-school-goal button{padding:8px;margin-top:10px;background:#163c4d;color:#d6fff3;border:1px solid #8ce5d8;border-radius:5px}
+.nk-school.is-practicing .nk-tutorial{width:310px;bottom:auto;top:210px}
+.nk-school.is-practicing .nk-tutorial-body{padding-top:12px}
+.nk-school.is-practicing .nk-tutorial h2{font-size:19px}
+.nk-school.is-practicing .nk-tutorial-header{padding:10px 16px;font-size:9px}
+.nk-school.is-practicing .nk-school-safe{display:none}
+.neonkart.nk-school-held .nk-touch,.neonkart.nk-school-held .nk-joystick,.neonkart.nk-school-held .nk-foot-actions,.neonkart.nk-school-held .nk-foot-crosshair,.neonkart.nk-school-held .nk-foot-status,.neonkart.nk-school-held .nk-item-card,.neonkart.nk-school-held .nk-driver-camera,.neonkart.nk-school-held .nk-camera-help,.neonkart.nk-school-held .nk-tip,.neonkart.nk-school-held .nk-perk-hud,.neonkart.nk-school-held .nk-burger-arrival,.neonkart.nk-school-held .nk-notice{visibility:hidden}
+@media(max-width:700px){
+ .nk-tutorial{left:12px;bottom:14px;width:calc(100% - 24px);max-height:58%}
+ .nk-tutorial-header{padding:10px 14px}.nk-tutorial-body{padding:13px 14px 4px}
+ .nk-tutorial footer{padding:9px 14px 11px}.nk-tutorial h2{font-size:22px}.nk-tutorial p{font-size:12px}
+ .nk-school-camera{top:145px;left:50%;font-size:8px}.nk-school-camera span{display:none}
+ .nk-school.is-practicing .nk-tutorial{top:165px;left:10px;width:235px;max-height:calc(100% - 350px)}
+ .nk-school.is-practicing .nk-tutorial h2{font-size:16px}.nk-school.is-practicing .nk-tutorial p{font-size:11px}
+ .nk-school.is-practicing .nk-tutorial footer{padding-top:4px}.nk-school.is-practicing .nk-tutorial-header{padding:8px 12px}
+}
+@media(max-height:560px) and (min-width:701px){
+ .nk-tutorial{left:12px;bottom:10px;width:350px;max-height:calc(100% - 85px)}
+ .nk-tutorial-header{padding:8px 14px}.nk-tutorial-body{padding:10px 14px 0}.nk-tutorial h2{font-size:20px}
+ .nk-tutorial footer{padding:8px 14px}.nk-school-safe{display:none}
+ .nk-school.is-practicing .nk-tutorial{top:83px;width:260px;max-height:calc(100% - 190px)}
+ .nk-school-camera{top:80px;left:66%}
+}
+@media(prefers-reduced-motion:reduce){.nk-school *{scroll-behavior:auto}}
+
+/* The guide replaces duplicate left-hand HUD cards during class. */
+.neonkart[data-school-step] .nk-foot-status,.neonkart[data-school-step] .nk-tip,.neonkart[data-school-step] .nk-foot-actions{display:none}
+.neonkart[data-school-step="exit"] .nk-foot-actions,.neonkart[data-school-step="enter"] .nk-foot-actions,.neonkart[data-school-step="footFight"] .nk-foot-actions,.neonkart[data-school-step="finish"] .nk-foot-actions{display:flex}
+.neonkart[data-school-step="footFight"] .nk-foot-enter,.neonkart[data-school-step="enter"] .nk-foot-kick{display:none}
+.neonkart.nk-school-held .nk-driver-camera{visibility:hidden!important}
+.neonkart.nk-school-held .nk-side-flame,.neonkart.nk-school-held .nk-speed,.neonkart.nk-school-held .nk-mobile-status{visibility:hidden}
+@media(max-width:620px){
+ .neonkart .nk-end{padding-top:64px;padding-bottom:12px}
+ .neonkart .nk-end .nk-race-panel{max-height:calc(100dvh - 78px)}
+}
+@media(max-width:700px) and (max-height:560px){
+ .nk-tutorial{width:300px;max-height:calc(100% - 85px);bottom:10px;left:10px}
+ .nk-school-camera{left:73%;top:80px}
+ .nk-school.is-practicing .nk-tutorial{top:85px;width:240px;max-height:calc(100% - 180px)}
+}
+
+.nk-school-next:disabled{background:#1b3947;border-color:#72989f55;color:#aac0c8;cursor:default;box-shadow:none}
+.nk-school-practice-time{display:grid;gap:7px;margin:0 0 7px}
+.nk-school-practice-time>span{font-size:10px;line-height:1.4;color:#c6e6e4}
+.nk-school-practice-time progress{display:block;width:100%;height:4px;accent-color:#94f0d6}
+.nk-school.is-practicing .nk-school-next{min-height:36px;padding:8px 10px;font-size:10px}
+.nk-school.is-practicing .nk-tutorial footer{padding-top:6px}
+
+@media(max-height:560px){
+ .nk-school.is-practicing .nk-tutorial-progress,.nk-school.is-practicing .nk-school-practice-time progress{display:none}
+ .nk-school.is-practicing .nk-school-next{min-height:30px;padding:5px 8px}
+ .nk-school.is-practicing .nk-tutorial footer{padding:5px 12px}
+ .nk-school.is-practicing .nk-school-review{font-size:10px;padding:0}
+}
+
+@media(max-width:700px) and (max-height:560px){
+ .nk-school.is-practicing .nk-tutorial-header{padding:4px 12px}
+ .nk-school.is-practicing .nk-tutorial footer{padding:3px 12px}
+ .nk-school.is-practicing .nk-school-next{min-height:28px;padding:4px 8px}
+}
+
+.nk-school-shop-logo{display:block;width:180px;max-width:100%;height:auto;margin:2px 0 13px}
+@media(max-height:560px){.nk-school-shop-logo{width:130px;margin-bottom:8px}}
+
+.nk-school.is-celebrating .nk-tutorial{display:none}
+.nk-school-practice-hint{font-size:10px;color:#bddbd9;margin-bottom:8px}

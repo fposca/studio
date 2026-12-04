@@ -72,14 +72,14 @@ function flowerSpray() {
   return canvasTexture(canvas);
 }
 
-export function createJacarandas(parent, customPlacements = null) {
-  const root = new THREE.Group(); root.name = 'NeonKart / Jacarandas de la 9 de Julio'; parent.add(root);
+export function createJacarandas(parent, customPlacements = null, options = {}) {
+  const root = new THREE.Group(); root.name = options.name || 'NeonKart / Jacarandas de la 9 de Julio'; parent.add(root);
   const random = randomGenerator(19301949), temp = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0);
-  const windTime = { value: 0 }, flowerMap = flowerSpray();
-  const bark = new THREE.MeshStandardMaterial({ name:'Jacaranda / corteza fisurada', color:0xb1a394, ...barkSurface(), roughness:.97 });
-  const flowers = new THREE.MeshStandardMaterial({ name:'Jacaranda / racimos violetas', map:flowerMap,
+  const windTime = { value: 0 }, flowerMap = options.foliageMap || flowerSpray();
+  const bark = new THREE.MeshStandardMaterial({ name:'Jacaranda / corteza fisurada', color:options.barkColor ?? 0xb1a394, ...barkSurface(), roughness:.97 });
+  const flowers = new THREE.MeshStandardMaterial({ name:options.foliageMap ? 'Plaza / follaje verde' : 'Jacaranda / racimos violetas', map:flowerMap,
     color:0xffffff, roughness:.87, alphaTest:.36, alphaToCoverage:true, side:THREE.DoubleSide,
-    emissive:0xb6a4d1, emissiveMap:flowerMap, emissiveIntensity:.16 });
+    emissive:options.foliageMap ? 0x83966c : 0xb6a4d1, emissiveMap:flowerMap, emissiveIntensity:options.foliageMap ? .08 : .16 });
   flowers.onBeforeCompile = shader => {
     shader.uniforms.jacarandaTime = windTime;
     shader.vertexShader = 'uniform float jacarandaTime;\n' + shader.vertexShader;
@@ -95,7 +95,7 @@ export function createJacarandas(parent, customPlacements = null) {
   const stone = new THREE.MeshStandardMaterial({name:'Jacaranda / borde de alcorque',color:0x808582,roughness:.83,metalness:.12});
   const iron = new THREE.MeshStandardMaterial({name:'Jacaranda / reja de arbolado',color:0x273539,roughness:.72,metalness:.6});
   const fallen = flowers.clone(); fallen.name = 'Jacaranda / flores caidas'; fallen.emissiveIntensity=.04;
-  const cylinder = new THREE.CylinderGeometry(.65, 1, 1, 9, 3), plane = new THREE.PlaneGeometry(1, 1), box = new THREE.BoxGeometry(1, 1, 1);
+  const cylinder = new THREE.CylinderGeometry(.65, 1, 1, options.radialSegments || 9, 3), plane = new THREE.PlaneGeometry(1, 1), box = new THREE.BoxGeometry(1, 1, 1);
   const soilGeo = new THREE.CylinderGeometry(1, 1, 1, 20);
   const batches = new Map(), solids = [], trees = [];
   function instance(geometry, material, position, scale, rotation, color) {
@@ -113,12 +113,12 @@ export function createJacarandas(parent, customPlacements = null) {
   const placements = customPlacements || [];
   if (!customPlacements) for (const side of [-1,1]) {
     for (const z of [-67,-49,-12,12,55,72]) placements.push([side*35.6,z,.92+random()*.16]);
-    for (const z of [-115,115]) placements.push([side*43.6,z,.93]);
+    for (const z of [-115,115]) placements.push([side*43.6,side === 1 && z === 115 ? 124 : z,.93]);
     for (const z of [-64,45]) placements.push([side*6.7,z,.83]);
   }
   for (const [index, [x,z,scale]] of placements.entries()) {
     // All planting pits sit outside the drivable ribbon, including the bends.
-    if (nearestTrack(x,z).distance < TRACK_WIDTH/2 + 2) continue;
+    if (options.avoidTrack !== false && nearestTrack(x,z).distance < TRACK_WIDTH/2 + 2) continue;
     const origin = v(x,.12,z), yaw = random()*6.28;
     const at = (a,b,c) => v(x+(a*Math.cos(yaw)-c*Math.sin(yaw))*scale,.12+b*scale,z+(a*Math.sin(yaw)+c*Math.cos(yaw))*scale);
     trees.push({x,z,scale});
@@ -126,39 +126,43 @@ export function createJacarandas(parent, customPlacements = null) {
     for (let i=0;i<trunk.length-1;i++) branch(trunk[i],trunk[i+1],(.32-i*.055)*scale);
     for (let i=0;i<5;i++) {
       const angle=i/5*6.28;
-      branch(at(Math.cos(angle)*.72,.04,Math.sin(angle)*.72),trunk[1],.13*scale);
+      const spread = options.rootSpread ?? .72;
+      const rootTip = options.rootFlareHeight ? at(0,options.rootFlareHeight,0) : trunk[1];
+      branch(at(Math.cos(angle)*spread,.04,Math.sin(angle)*spread),rootTip,.13*scale);
     }
-    for (let b=0;b<7;b++) {
-      const angle=b/7*6.28+random()*.35, extent=2.5+random()*.9;
+    const crownBranches=options.simple?4:7;
+    for (let b=0;b<crownBranches;b++) {
+      const angle=b/crownBranches*6.28+random()*.35, extent=2.5+random()*.9;
       const fork=at(Math.cos(angle)*1.05,4.9+random()*.35,Math.sin(angle)*1.05);
       const tip=at(Math.cos(angle)*extent,5.9+random()*.65,Math.sin(angle)*extent);
       branch(trunk[2+b%2],fork,.16*scale); branch(fork,tip,.09*scale);
-      for (let k=0;k<3;k++) {
+      for (let k=0;k<(options.simple?1:3);k++) {
         const a=angle+(k-1)*.55;
         branch(fork,at(Math.cos(a)*(extent+.1),6.2+random(),Math.sin(a)*(extent+.1)),.038*scale);
       }
     }
     // An uneven umbrella crown with small overlapping sprays, never a solid sphere.
     const lobes = [{x:0,y:7.0,z:0,r:1.35}];
-    for (let i=0;i<9;i++) {
-      const a=i/9*6.28, radius=2.0+random()*.65;
+    const crownLobes=options.simple?5:9;
+    for (let i=0;i<crownLobes;i++) {
+      const a=i/crownLobes*6.28, radius=2.0+random()*.65;
       lobes.push({x:Math.cos(a)*radius,y:6.25+random()*.7,z:Math.sin(a)*radius,r:1.1+random()*.32});
     }
-    for (const lobe of lobes) for (let i=0;i<24;i++) {
+    for (const lobe of lobes) for (let i=0;i<(options.simple?8:24);i++) {
       const a=random()*6.28, h=random()*2-1, radius=lobe.r*Math.cbrt(.2+random()*.8);
       const edge=Math.sqrt(1-h*h);
       const position=at(lobe.x+Math.cos(a)*edge*radius,lobe.y+h*radius*.65,lobe.z+Math.sin(a)*edge*radius);
       const size=(1.05+random()*.7)*scale;
-      const color=new THREE.Color().setHSL(.73+random()*.025,.1+random()*.08,.8+random()*.17);
+      const color=new THREE.Color().setHSL((options.foliageMap ? .26 : .73)+random()*.025,.1+random()*.08,.8+random()*.17);
       instance(plane,flowers,position,v(size,size,1),new THREE.Euler((random()-.5)*2.6,random()*6.28,random()*6.28),color);
     }
     instance(soilGeo,soil,origin,v(1.03,.12,1.03));
-    for (const side of [-1,1]) {
+    if (options.treeGrates !== false) for (const side of [-1,1]) {
       instance(box,stone,v(x+side*1.15,.16,z),v(.16,.24,2.46));
       instance(box,stone,v(x,.16,z+side*1.15),v(2.14,.24,.16));
       for (let i=-4;i<=4;i++) instance(box,iron,v(x+side*.74,.21,z+i*.22),v(.72,.045,.035));
     }
-    for (let i=0;i<16;i++) {
+    for (let i=0;i<(options.fallenLeaves === false ? 0 : 16);i++) {
       const a=random()*6.28, r=1.2+random()*1.55, size=.22+random()*.28;
       instance(plane,fallen,v(x+Math.cos(a)*r,.03+i*.0002,z+Math.sin(a)*r),v(size,size,1),new THREE.Euler(-Math.PI/2,0,random()*6.28));
     }

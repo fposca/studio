@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Disc3, Play, Plus, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowUpRight, Disc3, Play, Plus, RotateCcw, ShieldCheck, SlidersHorizontal, Trash2 } from "lucide-react";
 import HalloweenStartScene from "./HalloweenStartScene.jsx";
 import HalloweenFullscreenButton from "./HalloweenFullscreenButton.jsx";
+import HalloweenAppSettings from "./HalloweenAppSettings.jsx";
 import { getAnniversaryProgress } from "./halloweenSecretsLogic.js";
 import "./halloweenStart.css";
 
@@ -10,9 +11,11 @@ const formatDate = (value) => new Intl.DateTimeFormat("es-AR", {
   day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
 }).format(value);
 
-export default function HalloweenStartScreen({ slots, onLoad, onNew, onDelete, error }) {
+export default function HalloweenStartScreen({ slots, onLoad, onNew, onDelete, error, preferences, onPreferencesChange }) {
   const [confirmSlot, setConfirmSlot] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsRef = useRef(null);
   const confirmationRef = useRef(null);
   const confirmOpen = confirmSlot !== null || confirmDelete;
   const cancelConfirmation = () => { setConfirmSlot(null); setConfirmDelete(false); };
@@ -21,6 +24,11 @@ export default function HalloweenStartScreen({ slots, onLoad, onNew, onDelete, e
     if (confirmOpen && !dialog.open) dialog.showModal();
     else if (!confirmOpen && dialog.open) dialog.close();
   }, [confirmOpen]);
+  useEffect(() => {
+    const dialog = settingsRef.current;
+    if (settingsOpen && !dialog.open) dialog.showModal();
+    else if (!settingsOpen && dialog.open) dialog.close();
+  }, [settingsOpen]);
   const latest = slots.filter(Boolean).sort((a, b) => b.savedAt - a.savedAt)[0];
   const progress = latest?.progress;
   const summary = progress && getAnniversaryProgress({ demonHealth:progress.demonHealth, vhsCollected:progress.vhsCollected,
@@ -37,7 +45,7 @@ export default function HalloweenStartScreen({ slots, onLoad, onNew, onDelete, e
     <div className="halloween-start-content">
       <div className="halloween-start-masthead">
         <img src={logo} alt="NeonBoy" />
-        <div className="halloween-start-masthead-actions"><span className="halloween-start-edition"><i /> HALLOWEEN <b>31 / 10</b></span><HalloweenFullscreenButton className="halloween-fullscreen-start" /></div>
+        <div className="halloween-start-masthead-actions"><span className="halloween-start-edition"><i /> HALLOWEEN <b>31 / 10</b></span><button type="button" className="halloween-start-settings-button" aria-label="Ajustes" onClick={() => setSettingsOpen(true)}><SlidersHorizontal size={17} /> Ajustes</button><HalloweenFullscreenButton className="halloween-fullscreen-start" /></div>
       </div>
       <div className="halloween-start-hero">
         <div className="halloween-start-copy">
@@ -53,7 +61,7 @@ export default function HalloweenStartScreen({ slots, onLoad, onNew, onDelete, e
           <a className="halloween-start-privacy-link" href="https://neonboy.com.ar/privacidad-neonboy-universe/"><ShieldCheck size={15} /> Política de privacidad <ArrowUpRight size={13} /></a>
           <div className="halloween-start-tags" aria-hidden="true"><span>EXPLORÁ</span><i /><span>ESCUCHÁ</span><i /><span>DESCUBRÍ</span></div>
         </div>
-        <HalloweenStartScene />
+        <HalloweenStartScene reduceMotion={preferences.reduceFlashing} />
       </div>
       <section className="halloween-start-save-summary" aria-label="Partida guardada">
         <Disc3 size={21} aria-hidden="true" />
@@ -62,6 +70,14 @@ export default function HalloweenStartScreen({ slots, onLoad, onNew, onDelete, e
       </section>
       {error && <p className="halloween-start-error" role="alert">{error}</p>}
       <footer><span>Guardado local. El encuentro final se reinicia al cargar.</span><div className="halloween-start-footer-actions"><button type="button" className="halloween-start-delete" onClick={() => setConfirmDelete(true)} disabled={!latest}><Trash2 size={13} /> Borrar datos locales</button><strong>NEONBOY MUSIC <b>©</b> 2026</strong></div></footer>
+      <dialog ref={settingsRef} className="halloween-start-settings-dialog" aria-label="Ajustes" onCancel={() => setSettingsOpen(false)} onClose={() => setSettingsOpen(false)}>
+        <header><small>NEONBOY UNIVERSE</small><h2>AJUSTES</h2><button type="button" onClick={() => setSettingsOpen(false)} aria-label="Cerrar ajustes">Cerrar</button></header>
+        <HalloweenAppSettings preferences={preferences} onChange={onPreferencesChange} onTutorial={() => {
+          setSettingsOpen(false);
+          if (latest) onLoad(latest.slot, true);
+          else onNew(0);
+        }} />
+      </dialog>
       <dialog ref={confirmationRef} className="halloween-start-confirm-dialog" aria-labelledby="halloween-start-confirm-title" onCancel={cancelConfirmation} onClose={cancelConfirmation}>
         <div className="halloween-start-confirm-icon">{confirmDelete ? <Trash2 size={23} /> : <RotateCcw size={23} />}</div>
         <small>NEONBOY / TU HISTORIA</small>

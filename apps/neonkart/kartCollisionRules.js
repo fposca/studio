@@ -71,10 +71,10 @@ export function rivalContact(player, rival) {
 export const KART_CONTACT_DISTANCE = 2.75;
 
 // Relative sweep prevents a fast ram from passing through a kart between frames.
-export function kartContactSweep(playerFrom, playerTo, rivalFrom, rivalTo) {
+export function kartContactSweep(playerFrom, playerTo, rivalFrom, rivalTo, radius = KART_CONTACT_DISTANCE) {
   const x = playerFrom.x - rivalFrom.x, z = playerFrom.z - rivalFrom.z;
   const dx = playerTo.x - rivalTo.x - x, dz = playerTo.z - rivalTo.z - z;
-  const c = x * x + z * z - KART_CONTACT_DISTANCE ** 2;
+  const c = x * x + z * z - radius ** 2;
   let time = 0;
   if (c > 0) {
     const a = dx * dx + dz * dz, b = x * dx + z * dz, discriminant = b * b - a * c;
@@ -87,6 +87,30 @@ export function kartContactSweep(playerFrom, playerTo, rivalFrom, rivalTo) {
   if (length < .001) { nx = -dx; nz = -dz; length = Math.hypot(nx, nz); }
   if (length < .001) { nx = 1; nz = 0; length = 1; }
   return { time, nx: nx / length, nz: nz / length };
+}
+
+// Three overlapping circles along each body approximate rounded bumpers and
+// sides. A longer interceptor can be struck at its bumper without making a
+// safe pass beside it collide with an oversized circular hitbox.
+export function vehicleContactSweep(playerFrom, playerTo, vehicleFrom, vehicleTo, {
+  playerHeading, fromHeading, heading, length, width, padding = 0,
+}) {
+  const playerRadius = 2.35 / 2, vehicleRadius = Math.min(width, length) / 2;
+  const playerReach = 3.5 / 2 - playerRadius, vehicleReach = Math.max(0, length / 2 - vehicleRadius);
+  const offset = (point, angle, distance) => ({
+    x: point.x - Math.sin(angle) * distance,
+    z: point.z - Math.cos(angle) * distance,
+  });
+  let first = null;
+  for (const p of [-playerReach, 0, playerReach]) for (const v of [-vehicleReach, 0, vehicleReach]) {
+    const hit = kartContactSweep(
+      offset(playerFrom, playerHeading, p), offset(playerTo, playerHeading, p),
+      offset(vehicleFrom, fromHeading, v), offset(vehicleTo, heading, v),
+      playerRadius + vehicleRadius + padding,
+    );
+    if (hit && (!first || hit.time < first.time)) first = hit;
+  }
+  return first;
 }
 
 export class KartRecoil {

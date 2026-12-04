@@ -5,6 +5,7 @@ import { buildHarborBridge, buildHarborArchitecture } from './PuertoMaderoStruct
 import { buildHarborRoadDetails } from './PuertoMaderoRoad.js';
 import { buildHarborPromenade } from './PuertoMaderoPromenade.js';
 import { createHarborStartGate } from './PuertoMaderoStartGate.js';
+import { createUrbanNightSky } from './UrbanNightSky.js';
 
 function ribbon(offset, width, y, tile = 5, segments = 440) {
   const vertices = [], uv = [], indices = [];
@@ -40,17 +41,9 @@ export function createPuertoMaderoTrackScenery(scene, renderer) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; textures.add(t); return t;
   }
-  const sky = canvas(1024, 512, (c,w,h) => {
-    const g = c.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,'#1763ad'); g.addColorStop(.4,'#58a9d9'); g.addColorStop(.66,'#b5deed'); g.addColorStop(1,'#e1e5d5');
-    c.fillStyle=g; c.fillRect(0,0,w,h);
-    for(let i=0;i<38;i++) { const x=rand()*w,y=120+rand()*115,r=22+rand()*64;
-      const cloud=c.createRadialGradient(x,y,0,x,y,r);cloud.addColorStop(0,'#ffffff85');cloud.addColorStop(1,'#ffffff00');
-      c.fillStyle=cloud;c.fillRect(x-r,y-r,r*2,r*2);
-    }
-  });
-  sky.mapping = THREE.EquirectangularReflectionMapping; scene.background = sky; scene.environment = sky; scene.environmentIntensity = .35;
-  scene.fog = new THREE.Fog(0xb5dce5, 460, 940);
+  const sky = createUrbanNightSky(74, { moonDirection: [-100, 112, 120], harbor: true }); textures.add(sky);
+  scene.background = sky; scene.environment = sky; scene.environmentIntensity = .24;
+  scene.fog = new THREE.Fog(0x18273a, 400, 940);
   const maps = harborSurfaceMaps(canvas, rand);
   const asphaltMap = maps.asphalt, paverMap = maps.paving;
   const groundMap=paverMap.clone();groundMap.repeat.set(150,150);textures.add(groundMap);
@@ -158,16 +151,27 @@ export function createPuertoMaderoTrackScenery(scene, renderer) {
   }
   batches.clear();
   const startGate=createHarborStartGate({root,geo,mat,canvas,maps});
-  const sun=new THREE.DirectionalLight(0xfff1cf,2.65);sun.position.set(-100,150,120);scene.add(sun,sun.target);
+  const sun=new THREE.DirectionalLight(0xc1d5f5,.94);sun.position.set(-100,112,120);scene.add(sun,sun.target);
   sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.04;
   Object.assign(sun.shadow.camera,{left:-65,right:65,top:65,bottom:-65,near:1,far:330});sun.shadow.camera.updateProjectionMatrix();
-  const hemi=new THREE.HemisphereLight(0xd4f3ff,0x587073,.55);scene.add(hemi);
+  const hemi=new THREE.HemisphereLight(0xa9c6eb,0x203346,.42);scene.add(hemi);
+  const quayLights=[];
+  for(let i=0;i<8;i++){
+    const p=sampleTrack((i+.25)/8, i%2 ? -(TRACK_WIDTH/2+4) : TRACK_WIDTH/2+4);
+    const light=new THREE.PointLight(0xffd7a2,40,48,2);
+    light.position.copy(p.position).setY(6);root.add(light);quayLights.push(light);
+  }
+  for(const x of [-58,58]){
+    const light=new THREE.PointLight(0x98dcff,55,90,2);
+    light.position.set(x,17,-86);root.add(light);quayLights.push(light);
+  }
   return {
-    root,ready:harborWater.ready,cameraSolids:[],colliders:[],buildings:[],setQuality(tier){harborWater.setQuality(tier);harborArchitecture.setQuality(tier);promenade.setQuality(tier);},
+    root,ready:harborWater.ready,cameraSolids:[],colliders:[],buildings:[],setQuality(tier){harborWater.setQuality(tier);harborArchitecture.setQuality(tier);promenade.setQuality(tier);
+      for(let i=0;i<quayLights.length;i++)quayLights[i].visible=tier!=='low'||i%2===0;},
     update(time,racing,position,countdown=null){
       harborWater.update(time);harborArchitecture.update(position);promenade.update(position);
       startGate.update(racing,countdown);
-      if(position){sun.position.set(position.x-100,150,position.z+120);sun.target.position.copy(position);sun.target.updateMatrixWorld();}
+      if(position){sun.position.set(position.x-100,112,position.z+120);sun.target.position.copy(position);sun.target.updateMatrixWorld();}
     },
     dispose(){harborWater.dispose();root.removeFromParent();sun.removeFromParent();sun.target.removeFromParent();sun.shadow.dispose();hemi.removeFromParent();
       root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of [].concat(o.material)){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { crossedFoliageGeometry } from './SevenLakesDetails.js';
+import { winterDust } from './SevenLakesWinter.js';
 
 const fract = n => n - Math.floor(n);
 function noise(x, z) {
@@ -66,16 +67,16 @@ export function patagoniaCliffMaterial(rockMap) {
         + texture2D(patagoniaRock, p.xy * .018).rgb * weight.z;
       float grain = terrainNoise(p.xz * .22), patches = terrainNoise(p.xz * .038);
       float woodland = (1. - smoothstep(35., 105., p.y)) * smoothstep(.25, .67, normalTerrain.y);
-      vec3 forest = mix(vec3(.032,.075,.038),vec3(.09,.14,.06),patches) * (.75 + grain * .5);
+      vec3 forest = mix(vec3(.19,.27,.3),vec3(.39,.48,.53),patches) * (.85 + grain * .3);
       vec3 granite = cliff * mix(vec3(1.10,1.13,1.16),vec3(.91,.91,.84),patches);
       granite *= .76 + .24 * terrainNoise(vec2(p.x * .015 + p.z * .022, p.y * .045));
-      float snowline = 113. + patches * 57. + terrainNoise(p.xz * .11) * 20.;
-      float snow = smoothstep(snowline, snowline + 21., p.y) * smoothstep(.31, .72, normalTerrain.y);
+      float snowline = 3. + patches * 17. + terrainNoise(p.xz * .11) * 8.;
+      float snow = smoothstep(snowline, snowline + 15., p.y) * smoothstep(.12, .57, normalTerrain.y);
       vec3 snowColor = mix(vec3(.59,.69,.75),vec3(.9,.94,.95),grain * .35 + .65);
       diffuseColor.rgb = mix(mix(granite, forest, woodland), snowColor, snow);
     `);
   };
-  material.customProgramCacheKey = () => 'patagonia-cliffs-slope-snow-v3'; return material;
+  material.customProgramCacheKey = () => 'patagonia-cliffs-winter-snow-v4'; return material;
 }
 
 function treePrototype(broad, seed) {
@@ -129,7 +130,7 @@ function treePrototype(broad, seed) {
 export function createPatagoniaForest(parent, sites, maps) {
   const root = new THREE.Group(); root.name = 'Siete Lagos / bosque con ramas y copas en 3D'; parent.add(root);
   const time = { value: 0 }, meshes = [], cells = [], geometries = new Set(), materials = new Set();
-  const bark = new THREE.MeshStandardMaterial({ map: maps.bark, bumpMap: maps.bark, bumpScale: .045, color: 0xaaa58f, roughness: .98 }); materials.add(bark);
+  const bark = new THREE.MeshStandardMaterial({ map: maps.bark, bumpMap: maps.bark, bumpScale: .045, color: 0xaaaeb2, roughness: .98 }); winterDust(bark, .3); materials.add(bark);
   function wind(material) {
     material.onBeforeCompile = shader => {
       shader.uniforms.forestTime = time; shader.vertexShader = 'uniform float forestTime;\n' + shader.vertexShader;
@@ -143,7 +144,8 @@ export function createPatagoniaForest(parent, sites, maps) {
     }; material.customProgramCacheKey = () => 'patagonia-forest-wind-v3'; return material;
   }
   function leafMaterial(map) {
-    const material = wind(new THREE.MeshStandardMaterial({ map, color: 0xffffff, roughness: .91, alphaTest: .36, alphaToCoverage: true, side: THREE.DoubleSide, emissive: 0x68825a, emissiveMap: map, emissiveIntensity: .18 }));
+    const material = wind(new THREE.MeshStandardMaterial({ map, color: 0xffffff, roughness: .91, alphaTest: .36, alphaToCoverage: true, side: THREE.DoubleSide, emissive: 0x8295a4, emissiveMap: map, emissiveIntensity: .08 }));
+    winterDust(material, 1.3);
     const depth = wind(new THREE.MeshDepthMaterial({ map, alphaTest: .36, side: THREE.DoubleSide, depthPacking: THREE.RGBADepthPacking })); materials.add(material); materials.add(depth); return { material, depth };
   }
   const needles = leafMaterial(maps.spray), broad = leafMaterial(maps.leaves), distantPine = leafMaterial(maps.farNeedles);

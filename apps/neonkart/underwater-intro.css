@@ -1,0 +1,110 @@
+/* The final circuit has its own cover composition; gameplay remains unchanged. */
+.neonkart.nk-underwater .nk-intro {
+  --intro-pink: #58e8ed;
+  --intro-yellow: #d5faff;
+  --intro-green: #8ff0d0;
+  background: #021421;
+}
+.nk-underwater .nk-intro-art > div { background-position: 64% center; }
+.neonkart.nk-underwater .nk-intro > .nk-overlay-scrim {
+  background: linear-gradient(90deg, #02121cc9, #03182580 31%, #03182508 59%),
+    linear-gradient(0deg, #020e1cd9, transparent 35%, transparent 86%, #020e1c40);
+}
+.neonkart.nk-underwater .nk-intro-panel {
+  border-color: #65c9df55;
+  border-top-color: #9cffff;
+  border-radius: 5px 22px 5px 22px;
+  background: linear-gradient(145deg, #062837ed, #031421f5);
+  box-shadow: 0 25px 70px #0007, inset 0 1px #c7ffff18;
+}
+.nk-underwater .nk-intro-panel::after { background: linear-gradient(90deg, #4acde1, #d2ffff, #51b6a1); }
+.nk-underwater .nk-intro-panel h1 { color: #efffff; text-shadow: 0 3px 20px #23c1e526; }
+.nk-underwater .nk-intro-checkers { background: repeating-conic-gradient(#66d9dc88 0% 25%, transparent 0% 50%) 50%/11px 11px; }
+.nk-underwater .nk-intro-features span { color: #c5e9ec; border-color: #84cbd738; background: #2d97a612; }
+.neonkart.nk-underwater .nk-intro-start {
+  background: linear-gradient(110deg, #b6ffff, #6ce0db);
+  border-color: #d9ffff;
+  color: #06212b;
+  box-shadow: 0 6px 28px #62e8ed25, inset 0 1px #fff9;
+}
+.nk-underwater .nk-intro-controls kbd { border-color: #66d9dc55; background: #66d9dc0b; color: #d1f6f8; }
+.nk-underwater .nk-intro-atmosphere { background: radial-gradient(ellipse at 85% 0, #4ad3f20c, transparent 60%); }
+.nk-underwater .nk-intro-atmosphere > i {
+  width: calc(4px + var(--particle) * .7px);
+  height: calc(4px + var(--particle) * .7px);
+  border: 1px solid #d0ffff6b;
+  border-radius: 50%;
+  color: #b6faff;
+  background: radial-gradient(circle at 28% 22%, #f0ffff90, transparent 30%);
+  box-shadow: inset -1px -1px 2px #8be9f329, 0 0 8px #8be9f314;
+  animation-name: nk-abyss-bubble;
+  animation-duration: calc(12s + var(--particle) * .55s);
+}
+.nk-underwater .nk-intro-speedlines { display: none; }
+.nk-intro .nk-circuit-select .nk-circuit-underwater { --preview-accent: #8df4ef; }
+.neonkart .nk-intro .nk-circuit-select .nk-circuit-underwater img { object-position: 58% 42%; filter: saturate(1.04) contrast(1.03); }
+
+.nk-abyss-encounter {
+  position: absolute; top: 6%; right: 4%; width: min(43vw, 710px);
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 12px 0 12px 18px; border-left: 2px solid #9af7f3;
+  color: #eaffff; text-shadow: 0 2px 12px #001524;
+  pointer-events: none;
+}
+.nk-abyss-encounter span { display: block; color: #ace7e8; font-size: 9px; font-weight: 800; letter-spacing: .23em; }
+.nk-abyss-encounter strong { display: block; margin-top: 6px; font: 800 28px/1 "Barlow Condensed", Bahnschrift, sans-serif; letter-spacing: .035em; }
+.nk-abyss-encounter small { font-size: 10px; color: #cae8ec; }
+.nk-abyss-resistance { display: flex; gap: 4px; margin-bottom: 8px; }
+.nk-abyss-resistance i { width: 17px; height: 4px; background: #ffb48e; box-shadow: 0 0 8px #faad792a; }
+.nk-abyss-mobile-art { display: none; }
+
+/* Leave the shark visible and retain every vehicle choice in the lower dock. */
+@media (min-width: 751px) and (min-height: 541px) {
+  .neonkart.nk-underwater .nk-skin-showcase { top: auto; bottom: 6%; right: 4%; width: min(43vw, 710px); }
+  .nk-underwater .nk-skin-stage { display: none; }
+  .nk-underwater .nk-skin-heading { margin-bottom: 10px; padding-left: 0; }
+  .nk-underwater .nk-skin-info { padding: 12px 16px; gap: 14px; background: linear-gradient(110deg, #031925ed, #07232de0); }
+  .nk-underwater .nk-skin-name h2 { font-size: clamp(24px, 2.1vw, 34px); }
+  .nk-underwater .nk-skin-ability p { font-size: 11px; }
+  .nk-underwater .nk-skin-ability small { font-size: 9px; }
+  .nk-underwater .nk-skin-rail { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+  .nk-underwater .nk-skin-rail button { height: clamp(48px, 8vh, 72px); }
+  .nk-underwater .nk-skin-hint { font-size: 8px; }
+}
+@media (max-width: 1100px) and (min-width: 751px) and (min-height: 541px) {
+  .neonkart.nk-underwater .nk-intro-panel { width: 48vw; padding-inline: 18px; }
+  .nk-abyss-encounter { right: 3%; gap: 10px; }
+  .nk-abyss-encounter strong { font-size: 23px; }
+  .nk-abyss-encounter small { font-size: 8px; }
+  .nk-underwater .nk-skin-info { padding: 10px 12px; }
+}
+@media (max-width: 750px), (max-height: 540px) {
+  .nk-abyss-encounter { display: none; }
+  .neonkart.nk-underwater .nk-intro { padding-top: 60px; }
+  .neonkart.nk-underwater .nk-intro-panel { max-height: calc(100dvh - 80px); }
+  .nk-abyss-mobile-art {
+    display: block; height: clamp(145px, 28vw, 230px); margin: 0 0 14px;
+    border: 1px solid #90eced40; border-radius: 3px 14px 3px 14px;
+    background: linear-gradient(0deg, #031a2a7d, transparent 35%), var(--menu-back) 80% 37%/158% auto no-repeat;
+    box-shadow: inset 0 0 24px #01203430;
+  }
+  .nk-underwater .nk-intro-art > div { background-position: 76% top; }
+  .nk-underwater .nk-intro-logo { height: 70px; }
+}
+@keyframes nk-abyss-bubble {
+  0% { transform: translate(0, 0) scale(.7); opacity: 0; }
+  12% { opacity: .45; }
+  70% { opacity: .25; }
+  100% { transform: translate(24px, -110vh) scale(1.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nk-underwater .nk-intro-atmosphere > i { animation: none; display: none; }
+}
+
+@media (max-height: 540px) and (min-width: 621px) {
+  .neonkart.nk-underwater .nk-intro-layout { align-items: start; }
+  .nk-underwater .nk-abyss-mobile-art { height: 100px; margin-bottom: 10px; }
+  .neonkart.nk-underwater .nk-intro-logo { display: none; }
+  .neonkart.nk-underwater .nk-intro-panel h1 { font-size: 25px; }
+  .nk-underwater .nk-intro-panel h1 > span { display: none; }
+}

@@ -1,9 +1,13 @@
+import { FOOT_WEAPONS } from './kartFootWeapons.js';
 export const BOOST_SECONDS = 6;
 export const CRATE_RESPAWN_SECONDS = 14;
 export const DRIVER_HEIGHT = 2.35;
 export const ITEM_TYPES = Object.freeze({
+  ...FOOT_WEAPONS,
+  pistol: { name: "PISTOLA", charges: 0, color: "#83efe4", hex: 0x83efe4, speed: 94, range: 65, radius: .16 },
   fire: { name: "LLAMARADA", charges: 1, color: "#ff995c", hex: 0xff995c, speed: 38, range: 24, radius: 1.15 },
   water: { name: "PULSO DE AGUA", charges: 3, color: "#65dfff", hex: 0x65dfff, speed: 48, range: 38, radius: .72 },
+  harpoon: { name: "ARPÓN ABISAL", charges: 0, color: "#76efff", hex: 0x76efff, speed: 84, range: 72, radius: .36 },
   shrapnel: { name: "METRALLA", charges: 3, color: "#ffdb8b", hex: 0xffdb8b, speed: 76, range: 52, radius: .22 },
   mine: { name: "MINAS ROJAS", charges: 3, color: "#ff5365", hex: 0xff5365 },
   bazooka: { name: "BAZUCA", charges: 1, color: "#ffca66", hex: 0xffca66, speed: 52, range: 58, radius: .72, blastRadius: 5.5 },
@@ -13,6 +17,23 @@ export const ITEM_TYPES = Object.freeze({
 
 export const CRATE_HALF_SIZE = .75;
 export const CRATE_HEIGHT = .82;
+
+const DEFAULT_CRATE_ROWS = [.035, .17, .33, .49, .64, .83];
+const CASA_ROSADA_CRATE_ROWS = [
+  { progress: .17, reward: "shrapnel" },
+  { progress: .335, reward: "bazooka" },
+  { progress: .51 },
+  { progress: .68 },
+  { progress: .88 },
+];
+
+export function crateStations(circuit = "city") {
+  const rows = circuit === "casaRosada"
+    ? CASA_ROSADA_CRATE_ROWS
+    : DEFAULT_CRATE_ROWS.map(progress => ({ progress }));
+  return rows.flatMap(({ progress, reward }, station) =>
+    [-3.8, 0, 3.8].map(lane => ({ station, progress, lane, reward: reward || null })));
+}
 
 // Swept kart volume against a box resting on the road. Camera choice and
 // frame rate do not affect pickup, even when a fast kart crosses in one step.
@@ -55,6 +76,22 @@ export function segmentSphereHit(from, to, target, radius) {
   return t >= 0 && t <= 1 ? t : null;
 }
 
+// Swept projectile against the LED curtain. Its width is much greater than
+// its depth, so a sphere would register hits meters before the visible wall.
+export function segmentBarrierHit(from, to, center, tangent, halfWidth, height = 2.7) {
+  const before = (from.x-center.x)*tangent.x + (from.z-center.z)*tangent.z;
+  const after = (to.x-center.x)*tangent.x + (to.z-center.z)*tangent.z;
+  const delta = after-before;
+  if (Math.abs(delta) < 1e-9) return null;
+  const t = (-4.12-before)/delta;
+  if (t < 0 || t > 1) return null;
+  const x = from.x + (to.x-from.x)*t-center.x;
+  const z = from.z + (to.z-from.z)*t-center.z;
+  const side = x*tangent.z-z*tangent.x;
+  const y = from.y+(to.y-from.y)*t-center.y;
+  return Math.abs(side) <= halfWidth && y >= 0 && y <= height ? t : null;
+}
+
 export function blastHits(center, target, radius) {
   const dx = center.x - target.x, dy = center.y - target.y, dz = center.z - target.z;
   return dx * dx + dy * dy + dz * dz <= radius * radius;
@@ -93,10 +130,10 @@ export class KartItemInventory {
     }
     return this.bag.pop();
   }
-  award(type, health) {
+  award(type, health, maxHealth = 3) {
     // Full health converts to a useful reward instead of wasting the box.
-    if (type === "health" && health >= 3) type = "boost";
-    if (type === "health") health = Math.min(3, health + 1);
+    if (type === "health" && health >= maxHealth) type = "boost";
+    if (type === "health") health = Math.min(maxHealth, health + 1);
     else if (type === "boost") this.boostRemaining = BOOST_SECONDS;
     else if (ITEM_TYPES[type]?.charges) {
       this.stock[type] = (this.stock[type] || 0) + ITEM_TYPES[type].charges;
@@ -113,7 +150,7 @@ export class KartItemInventory {
       delete this.stock[type];
       this.selectedType = this.arsenal[0]?.type ?? null;
     }
-    this.cooldown = type === "mine" ? .85 : type === "bazooka" ? .8 : type === "fire" ? .6 : .34;
+    this.cooldown = type === "mine" ? .85 : type === "bazooka" ? .8 : type === "harpoon" ? .55 : type === "fire" ? .6 : .34;
     return type;
   }
 }

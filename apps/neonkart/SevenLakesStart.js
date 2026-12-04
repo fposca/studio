@@ -1,5 +1,7 @@
 import * as THREE from 'three';
+import { paintRallyLedSign } from './RallyLedSign.js';
 import { sampleTrack, TRACK_WIDTH } from './track.js';
+import { winterDust } from './SevenLakesWinter.js';
 
 export function createSevenLakesStart(parent, maps, canvas) {
   const root = new THREE.Group(), start = sampleTrack(0), solids = [], lamps = [];
@@ -13,6 +15,7 @@ export function createSevenLakesStart(parent, maps, canvas) {
   const dark = new THREE.MeshStandardMaterial({ color: 0x102b29, roughness: .55, metalness: .25 });
   const paint = new THREE.MeshStandardMaterial({ color: 0xf5efcf, roughness: .9 });
   const led = new THREE.MeshBasicMaterial({ color: 0xffe5a3, toneMapped: false });
+  for (const material of [timber, stone, stoneDark, steel]) winterDust(material, 1.05);
   const box = new THREE.BoxGeometry(1, 1, 1), cylinder = new THREE.CylinderGeometry(1, 1, 1, 8), plane = new THREE.PlaneGeometry(1, 1);
   const boltGeo = new THREE.CylinderGeometry(.065, .065, .055, 6);
   function part(material, x, y, z, w, h, d, solid = false) {
@@ -45,7 +48,7 @@ export function createSevenLakesStart(parent, maps, canvas) {
     const plaqueMap = canvas(384, 512, (c, w, h) => {
       c.fillStyle = '#132e2a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d0b77d'; c.lineWidth = 8; c.strokeRect(14, 14, w - 28, h - 28);
       c.textAlign = 'center'; c.fillStyle = '#f2e8ca'; c.font = 'bold 34px Arial'; c.fillText('NEONKART', w / 2, 70);
-      c.font = '900 150px Arial'; c.fillText('09', w / 2, 242); c.font = 'bold 28px Arial'; c.fillText('PATAGONIA', w / 2, 300);
+      c.font = '900 150px Arial'; c.fillText('08', w / 2, 242); c.font = 'bold 28px Arial'; c.fillText('PATAGONIA', w / 2, 300);
       c.fillStyle = '#8bbfbd'; c.font = 'bold 22px Arial'; c.fillText('LARGADA / META', w / 2, 443);
     });
     const plaqueMat = new THREE.MeshBasicMaterial({ map: plaqueMap, toneMapped: false });
@@ -73,16 +76,8 @@ export function createSevenLakesStart(parent, maps, canvas) {
   }
 
   const sign = canvas(2048, 320, (c, w, h) => {
-    const bg = c.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#163d36'); bg.addColorStop(1, '#0b2427'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
-    c.strokeStyle = '#47716a40'; c.lineWidth = 1.5;
-    for (let row = 0; row < 12; row++) { c.beginPath(); for (let x = 0; x <= w; x += 8) { const y = 65 + row * 21 + Math.sin(x * .008 + row * .7) * 30; if (x) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
-    c.strokeStyle = '#d8bd7d'; c.lineWidth = 5; c.strokeRect(14, 14, w - 28, h - 28); c.strokeStyle = '#bcd2bf55'; c.lineWidth = 1; c.strokeRect(24, 24, w - 48, h - 48);
-    c.textAlign = 'center'; c.fillStyle = '#a8d1c1'; c.font = 'bold 21px Arial'; c.fillText('NEONKART  /  GRAND PRIX DE LA PATAGONIA', w / 2, 62);
-    c.fillStyle = '#fff2d2'; c.font = '900 144px Arial'; c.fillText('SIETE LAGOS', w / 2, 210);
-    c.fillStyle = '#c3dacc'; c.font = 'bold 28px Arial'; c.fillText('BARILOCHE   ·   LARGADA / META   ·   3 VUELTAS', w / 2, 269);
-    c.font = '900 108px Arial'; c.fillStyle = '#dfc286'; c.fillText('09', 146, 191); c.font = 'bold 23px Arial'; c.fillText('CIRCUITO', 146, 236);
-    c.strokeStyle = '#e2d3ab'; c.lineWidth = 4; c.beginPath(); c.moveTo(1830, 76); c.lineTo(1965, 76); c.lineTo(1965, 205); c.lineTo(1897, 252); c.lineTo(1830, 205); c.closePath(); c.stroke();
-    c.fillStyle = '#e7dfc6'; c.font = 'bold 24px Arial'; c.fillText('RUTA', 1897, 116); c.font = '900 78px Arial'; c.fillText('40', 1897, 201);
+    paintRallyLedSign(c,w,h,{title:'SIETE LAGOS',number:'08',
+      subtitle:'SALIDA / META  //  RUTA 40 / BARILOCHE',accent:'#c5f0cc'});
   });
   const display = new THREE.MeshBasicMaterial({ map: sign, toneMapped: false });
   part(steel, 0, beamY + .02, 0, span - .5, 2.64, 1.68, true);

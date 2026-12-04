@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createRivalDriver, advanceRivalDriver, deflectRivalDriver, deflectRivalFromHazard, RIVAL_WALL_LANE } from "./kartRivalAI.js";
 import { rivalContact, KartCollisionState } from "./kartCollisionRules.js";
 import { sampleTrack, canDrive, setActiveTrack, TRACK_LENGTH } from "./track.js";
+import { CIRCUIT_ORDER, CIRCUIT_PROFILES } from "./kartDifficulty.js";
 
 const context = { dt: .05, baseSpeed: 21, index: 1, gap: 9, distance: 10, playerLane: 3, playerSpeed: 23, allowed: true, stunned: false };
 test("rival telegraphs, commits to a lane, and cools down between attacks", () => {
@@ -89,4 +90,19 @@ test("a rival stunned on infernal lava slides clear and resumes racing", () => {
       assert.ok(progress > .21);
     }
   } finally { setActiveTrack("city"); }
+});
+
+test("rivals maintain a competitive pace from the first circuit without braking while aiming later", () => {
+  const first = CIRCUIT_PROFILES.city.rivalSpeed, last = CIRCUIT_PROFILES.infernal.rivalSpeed;
+  assert.ok(25.5 * first >= 23 && 22.5 * first >= 20, "the opening grid should stay near the player's cruising speed");
+  assert.ok(25.5 * last >= 30, "late circuits should have a rival near the player's 31 m/s top speed");
+  for (let i = 1; i < CIRCUIT_ORDER.length; i++)
+    assert.ok(CIRCUIT_PROFILES[CIRCUIT_ORDER[i]].rivalSpeed >= CIRCUIT_PROFILES[CIRCUIT_ORDER[i - 1]].rivalSpeed);
+  const baseSpeed = 25.5 * last, state = createRivalDriver(1, baseSpeed);
+  state.cooldown = 0;
+  advanceRivalDriver(state, { ...context, baseSpeed, playerSpeed: 31, distance: 12, gap: 8 });
+  assert.equal(state.phase, "aim");
+  for (let i = 0; i < 10; i++) advanceRivalDriver(state, { ...context, baseSpeed, playerSpeed: 31, distance: 12, gap: 8 });
+  assert.ok(state.speed >= baseSpeed, "aiming must not brake a fast rival");
+  assert.ok(state.speed <= 36, "the speed boost must remain bounded");
 });

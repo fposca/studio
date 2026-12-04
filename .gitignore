@@ -30,3 +30,12 @@ dist-halloween/
 /apps/neonkart/android/**/build/
 /apps/neonkart/android/app/src/main/assets/public/
 /apps/neonkart/android/app/src/main/assets/capacitor.config.json
+/apps/neonkart/models/android/
+
+# Standalone NeonBloom web build
+/dist-neonbloom/
+
+# Local scratch files and generated previews
+/tmp/
+/.tmp/
+/output/

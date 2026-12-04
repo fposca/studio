@@ -1,8 +1,8 @@
 # NeonKart para Android
 
-Versión local: **0.1.9**, identificador **ar.com.neonboy.neonkart**. Se instala como una app independiente. Incluye Buenos Aires e Inframundo, personajes, armas, música y efectos dentro del APK; no necesita el servidor de desarrollo.
+Versión local: **0.1.20**, identificador **ar.com.neonboy.neonkart**. Se instala como una app independiente, contiene los circuitos y recursos del juego y no necesita el servidor de desarrollo.
 
-APK release: `../../release-assets/neonkart-v0.1.9-android-release.apk`. Usa una clave de firma propia de NeonKart guardada en el perfil local de Windows. Conservá esa clave para poder publicar actualizaciones. Los APK de prueba anteriores tienen otra firma y no se actualizan directamente con esta release. Requiere Android 7/API 24 o posterior y WebView con WebGL 2.
+APK de prueba local: `../../release-assets/neonkart-v0.1.20-android-local-test.apk`. Usa la misma clave que el APK release 0.1.9, por lo que puede actualizarlo en el teléfono. Los APK debug anteriores usan otra firma. Requiere Android 7/API 24 o posterior y WebView con WebGL 2.
 
 El archivo para la ficha de Google Play es `../../release-assets/neonkart-google-play-icon-512.png`, generado desde `src/assets/neonboy-animaciones/neonkart/neonkartgoogle.png`. El mismo arte se usa en el lanzador Android con sus tamaños y recorte adaptable.
 
@@ -12,10 +12,10 @@ Desde la raíz del repositorio, con las dependencias web instaladas:
 
 ```powershell
 npm --prefix apps/neonkart ci
-powershell -ExecutionPolicy Bypass -File apps/neonkart/scripts/build-android-release.ps1
+powershell -ExecutionPolicy Bypass -File apps/neonkart/scripts/build-android-release.ps1 -LocalTest
 ```
 
-El script compila `dist-neonkart-android/`, sincroniza Capacitor, ejecuta `assembleRelease`, firma el APK con la clave de NeonKart y verifica la firma. En su primer uso crea la clave en `%USERPROFILE%\.android` y guarda la contraseña protegida con DPAPI para futuras actualizaciones.
+El script compila `dist-neonkart-android/`, sincroniza Capacitor, ejecuta `assembleRelease`, firma el APK con la clave de NeonKart y verifica la firma. Con -LocalTest genera el archivo de prueba local usando la misma firma. En su primer uso crea la clave en `%USERPROFILE%\.android` y guarda la contraseña protegida con DPAPI para futuras actualizaciones.
 
 El build web normal continúa separado: `npm run build:neonkart`, salida `dist-neonkart/`. Los scripts Android no compilan ni reemplazan archivos de NeonBoy Halloween o Universe.
 
@@ -25,7 +25,7 @@ El botón con el monitor abre **Gráficos** desde la intro o la carrera. Hay per
 
 Android inicia con calidad automática/media, objetivo 30 FPS y sombras desactivadas según ese perfil. Automática detecta caídas sostenidas por debajo del 90 % del objetivo y cuadros tardíos. Tras un margen de 3 segundos baja de perfil; si Baja sigue sin alcanzar el objetivo, reduce gradualmente la resolución interna hasta el 70 % del ajuste elegido. La recupera en pasos lentos tras 12 segundos estables. Ignora menús, pausas y segundo plano; respeta los perfiles manuales. La resolución se limita por presupuesto de píxeles, incluso en pantallas de alta densidad. Los perfiles también ajustan distancia de dibujo, mapas de sombra y resolución/frecuencia de la cámara frontal. Los controles y la interfaz conservan su resolución nativa.
 
-El joystick circular inferior izquierdo permite girar progresivamente, acelerar al mantener la flecha superior y frenar hacia abajo. A la derecha quedan FRENO, SALTO y el botón de arma; el salto se puede pulsar con otro dedo mientras se mantiene la aceleración en la ruedita. Al soltar, cancelar el toque o pausar, se libera la entrada.
+El joystick circular inferior izquierdo permite girar progresivamente, acelerar al mantener la flecha superior y frenar hacia abajo. A la derecha quedan SALTO y el botón de arma, ahora más grandes; el salto se puede pulsar con otro dedo mientras se mantiene la aceleración en la ruedita. Al soltar, cancelar el toque o pausar, se libera la entrada.
 
 El icono de pantalla permite mostrar u ocultar las barras de Android; en navegador activa o sale de pantalla completa. Desde la pausa o el resultado, MENÚ PRINCIPAL vuelve a la selección de circuitos para iniciar otro nivel.
 
@@ -75,3 +75,6 @@ El emulador AOSP de Halloween tenía GPU desactivada y resultó demasiado lento 
 - La racha vence tras ocho segundos sin golpes y se corta al chocar contra rivales o peatones, sufrir daño, o reiniciar la carrera. Los tres primeros choques mantienen el sonido y frenado normal; el cuarto conserva el mareo proporcional a la fuerza del impacto.
 - Pruebas de reglas y comprobación en navegador de cuatro impactos: 59 pruebas aprobadas, tres vidas conservadas y pajaritos sólo en el cuarto golpe. Un rival interrumpe la racha.
 - Web de producción y APK release 0.1.9 (código 10) generados; firma v2/v3 verificada con la clave existente y recursos comparados con los builds. No había emulador conectado para instalar esta versión.
+
+- En 0.1.12 el aviso de carrera se mueve al lateral derecho y el desafío opcional se compacta para liberar el joystick. Al conducir, el joystick hacia abajo frena; el botón FRENO se retira para ampliar SALTO y DISPARAR. A pie, CORRER permanece disponible.
+- En 0.1.13 el botón de cámara muestra la vista de destino: 1ª PERSONA en el kart y 3ª PERSONA al bajar. Su texto permanece visible en Android, incluso en pantallas angostas.

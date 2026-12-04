@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { neonBurguerDrive } from "./neonBurguerAccess.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { sampleTrack, TRACK_LENGTH, TRACK_WIDTH } from "./track.js";
 
@@ -67,6 +68,8 @@ export function createTrackCurbs(parent) {
     const lane = side * (TRACK_WIDTH / 2 + .25);
     const a = sampleTrack(i / count, lane).position, b = sampleTrack((i + 1) / count, lane).position;
     const position = a.clone().add(b).multiplyScalar(.5), length = a.distanceTo(b), heading = Math.atan2(a.x - b.x, a.z - b.z);
+    // Leave real openings in the raised curb for the shop entrance and exit.
+    if (neonBurguerDrive(a.x, a.z, -.9) || neonBurguerDrive(b.x, b.z, -.9)) continue;
     const tint = i % 12 === 0 ? 0xff5fb3 : i % 12 === 6 ? 0xc6f568 : 0x74e5df;
     const shade = new THREE.Color().setScalar(.88 + (i * 17 % 11) * .01);
     add(concrete, bevel, position, heading, 0, .225, .72, .45, length - .025, shade);

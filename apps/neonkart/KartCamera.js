@@ -109,7 +109,9 @@ export class KartCamera {
       this.viewYaw = THREE.MathUtils.damp(this.viewYaw, this.yaw, 12, dt);
       this.viewPitch = THREE.MathUtils.damp(this.viewPitch, this.pitch, 12, dt);
       // Eye inside the seat; no chase lag, which would sweep the driver into walls.
-      this.camera.position.set(position.x + Math.sin(heading) * .3, position.y + 1.5, position.z + Math.cos(heading) * .3);
+      const seat = motion.seat || { x: 0, y: 1.5, z: .3 };
+      this.camera.position.set(position.x + Math.cos(heading) * seat.x + Math.sin(heading) * seat.z,
+        position.y + seat.y, position.z - Math.sin(heading) * seat.x + Math.cos(heading) * seat.z);
       this.camera.rotation.set(this.viewPitch - .065, heading + this.viewYaw, 0, "YXZ");
       this.target.copy(this.camera.position);
       this.applyMotion(dt, motion); this.initialized = true;

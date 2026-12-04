@@ -1,14 +1,18 @@
 export const KART_MUSIC = Object.freeze({
   intro: { title: 'Neon Kart Racer', scene: 'INTRO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neon Kart RacerINTRO.mp3', import.meta.url).href },
+  casaRosada: { title: 'Neuro-Ruta', scene: 'CASA ROSADA / PLAZA DE MAYO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
   city: { title: 'Neuro-Ruta', scene: 'BUENOS AIRES', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
   infernal: { title: 'Turbo Inferno', scene: 'INFRAMUNDO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Turbo Inferno-segundonivel.mp3', import.meta.url).href },
+  underwater: { title: 'Nebula Dash', scene: 'ABISMO SUBMARINO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Nebula Dash-nivel3.mp3', import.meta.url).href },
   space: { title: 'Nebula Dash', scene: 'ORBITA FINAL', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Nebula Dash-nivel3.mp3', import.meta.url).href },
-  cemetery: { title: 'Nebula Dash', scene: 'CEMENTERIO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Nebula Dash-nivel3.mp3', import.meta.url).href },
-  glacier: { title: 'Nebula Dash', scene: 'GLACIAR ARGENTINO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Nebula Dash-nivel3.mp3', import.meta.url).href },
+  cemetery: { title: 'Midnight Kart Chase', scene: 'CEMENTERIO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Midnight Kart Chase.mp3', import.meta.url).href },
+  glacier: { title: 'Frozen World Dash', scene: 'GLACIAR ARGENTINO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Frozen World Dash.mp3', import.meta.url).href },
   iguazu: { title: 'Neuro-Ruta', scene: 'CATARATAS DEL IGUAZU', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
+  valleDeLaLuna: { title: 'Neuro-Ruta', scene: 'VALLE DE LA LUNA / ISCHIGUALASTO', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
+  marDelPlata: { title: 'Neuro-Ruta', scene: 'MAR DEL PLATA / RAMBLA NOCTURNA', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
   puertoMadryn: { title: 'Neuro-Ruta', scene: 'PUERTO MADRYN / COSTA PATAGÓNICA', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
   puertoMadero: { title: 'Neuro-Ruta', scene: 'PUERTO MADERO / DIQUES', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
-  sevenLakes: { title: 'Neuro-Ruta', scene: 'RUTA DE LOS SIETE LAGOS', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
+  sevenLakes: { title: 'Frozen World Dash', scene: 'RUTA DE LOS SIETE LAGOS', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Frozen World Dash.mp3', import.meta.url).href },
   floralis: { title: 'Neuro-Ruta', scene: 'FLORALIS / RECOLETA', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
   caminito: { title: 'Neuro-Ruta', scene: 'CAMINITO / LA BOCA', url: new URL('../../src/assets/neonboy-animaciones/neonkart/Neuro-Ruta-primernivel.mp3', import.meta.url).href },
 });
@@ -26,7 +30,7 @@ export class KartMusic {
     window.addEventListener('focus', this.onFocus); window.addEventListener('blur', this.onBlur);
     document.addEventListener('visibilitychange', this.onVisibility);
   }
-  get track() { return this.settings.mode === 'menu' ? 'intro' : this.settings.circuit === 'puertoMadryn' ? 'puertoMadryn' : this.settings.circuit === 'puertoMadero' ? 'puertoMadero' : this.settings.circuit === 'sevenLakes' ? 'sevenLakes' : this.settings.circuit === 'floralis' ? 'floralis' : this.settings.circuit === 'caminito' ? 'caminito' : this.settings.circuit === 'iguazu' ? 'iguazu' : this.settings.circuit === 'glacier' ? 'glacier' : this.settings.circuit === 'cemetery' ? 'cemetery' : this.settings.circuit === 'space' ? 'space' : this.settings.circuit === 'infernal' ? 'infernal' : 'city'; }
+  get track() { return this.settings.mode === 'menu' ? 'intro' : this.settings.circuit === 'valleDeLaLuna' ? 'valleDeLaLuna' : this.settings.circuit === 'marDelPlata' ? 'marDelPlata' : this.settings.circuit === 'puertoMadryn' ? 'puertoMadryn' : this.settings.circuit === 'puertoMadero' ? 'puertoMadero' : this.settings.circuit === 'sevenLakes' ? 'sevenLakes' : this.settings.circuit === 'floralis' ? 'floralis' : this.settings.circuit === 'caminito' ? 'caminito' : this.settings.circuit === 'iguazu' ? 'iguazu' : this.settings.circuit === 'glacier' ? 'glacier' : this.settings.circuit === 'cemetery' ? 'cemetery' : this.settings.circuit === 'underwater' ? 'underwater' : this.settings.circuit === 'space' ? 'space' : this.settings.circuit === 'infernal' ? 'infernal' : 'city'; }
   get audible() { return this.unlocked && !this.settings.muted && this.settings.volume > 0 && this.settings.musicVolume > 0 && this.settings.mode !== 'pause' && this.focused && !document.hidden; }
   unlock() {
     if (this.disposed || this.settings.muted) return;

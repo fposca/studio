@@ -35,3 +35,21 @@ test('blast radius has no owner immunity and uses positions at the impact instan
   }
   assert.equal(mineBlastHits(point(0), {from:point(0,1.6),to:point(0,1.6)}, .5), false);
 });
+
+test('vehicle footprints arm a planted mine when wheels pass over it', () => {
+  const planted = mine();
+  // The center of these vehicles misses the old 1.35 m point trigger.
+  assert.equal(mineTriggerTime(planted, point(-4, 0, 2.55), point(4, 0, 2.55), .05), null);
+  assert.notEqual(mineTriggerTime(planted, point(-4, 0, 2.55), point(4, 0, 2.55), .05, 1.3), null);
+  assert.notEqual(mineTriggerTime(planted, point(-4, 0, 2.8), point(4, 0, 2.8), .05, 1.5), null);
+  assert.equal(mineTriggerTime(planted, point(-4, 0, 3.1), point(4, 0, 3.1), .05, 1.5), null);
+  // A stationary player remains outside their own mine's trigger at drop distance.
+  assert.equal(mineTriggerTime(planted, point(0, 0, 2.6), point(0, 0, 2.6), .05, 1.1), null);
+});
+
+test('the blast reaches an enemy touched at its outer body edge, but not a jumping kart', () => {
+  const police = { from: point(4.2), to: point(4.2), radius: 1.5 };
+  assert.equal(mineBlastHits(point(0), police, 0), true);
+  assert.equal(mineBlastHits(point(0), { ...police, from: point(5), to: point(5) }, 0), false);
+  assert.equal(mineBlastHits(point(0), { ...police, from: point(4.2, 1.6), to: point(4.2, 1.6) }, 0), false);
+});

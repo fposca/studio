@@ -14,7 +14,7 @@
 .nk-skin-info{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:center;padding:16px 21px 17px;background:linear-gradient(105deg,#060d19df,#091426cf);border:1px solid color-mix(in srgb,var(--skin-accent) 55%,transparent);border-left:4px solid var(--skin-accent);border-radius:3px 17px 3px 17px;backdrop-filter:blur(12px)}
 .nk-skin-name span{font-size:9px;font-weight:850;letter-spacing:.2em;color:var(--skin-accent)}.nk-skin-name h2{font:900 clamp(24px,2.3vw,39px)/.95 "Barlow Condensed",Bahnschrift,sans-serif;margin:7px 0 0;letter-spacing:.02em;text-shadow:0 4px 18px #000}
 .nk-skin-ability{border-left:1px solid color-mix(in srgb,var(--skin-accent) 32%,transparent);padding-left:18px}.nk-skin-ability strong{font-size:11px;color:var(--skin-accent);letter-spacing:.16em}.nk-skin-ability p{font-size:12px;line-height:1.35;color:#eef6ff;margin:5px 0}.nk-skin-ability small{font-size:10px;line-height:1.3;color:#b8c7d5}
-.nk-skin-rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 5px}.nk-skin-rail button{height:75px;position:relative;overflow:hidden;border:1px solid #d1edff3a;border-bottom:3px solid var(--thumb-accent);border-radius:5px;background:linear-gradient(150deg,#111e2cdc,#060b15db);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.nk-skin-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:560px;margin:10px auto 5px}.nk-skin-rail button{height:75px;position:relative;overflow:hidden;border:1px solid #d1edff3a;border-bottom:3px solid var(--thumb-accent);border-radius:5px;background:linear-gradient(150deg,#111e2cdc,#060b15db);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
 .nk-skin-rail button:hover,.nk-skin-rail button:focus-visible{transform:translateY(-4px);border-color:var(--thumb-accent);outline:none}.nk-skin-rail button.is-selected{border-color:var(--thumb-accent);background:color-mix(in srgb,var(--thumb-accent) 20%,#071421);box-shadow:0 0 16px color-mix(in srgb,var(--thumb-accent) 35%,transparent)}
 .nk-skin-rail img{width:100%;height:100%;object-fit:contain;transform:scale(1.05)}.nk-skin-rail button span{position:absolute;left:4px;top:3px;font:800 9px ui-monospace,monospace;color:#e8f6ff;text-shadow:0 1px 4px #000}
 .nk-skin-hint{text-align:center;font-size:9px;letter-spacing:.11em;color:#d7d8e3;text-shadow:0 2px 7px #000}
@@ -28,3 +28,5 @@
 
 
 
+
+.nk-signature-label{display:flex;align-items:center;gap:7px}.nk-signature-label svg{width:20px;height:20px;flex-shrink:0}.nk-signature-controls{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0;color:var(--skin-accent);font-size:9px;font-weight:800;line-height:1.5}.nk-signature-controls kbd{padding:1px 4px;border:1px solid currentColor;border-radius:3px}

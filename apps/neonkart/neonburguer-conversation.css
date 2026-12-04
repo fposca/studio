@@ -1,0 +1,135 @@
+/* Conversation panels share the diner palette; text is immediate and controls stay visible. */
+.nk-talk {
+  --talk-accent:#f6ce78;
+  --talk-soft:#f6ce7822;
+  position:absolute;
+  z-index:3;
+  left:50%;
+  bottom:56px;
+  transform:translateX(-50%);
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  width:min(790px,calc(100% - 40px));
+  max-height:calc(100% - 165px);
+  overflow:hidden;
+  border:1px solid #8ea5ac66;
+  border-top:2px solid var(--talk-accent);
+  border-radius:18px 18px 8px 8px;
+  background:radial-gradient(ellipse at 0 0,var(--talk-soft),transparent 48%),linear-gradient(135deg,#172933fa,#0b1724fc 78%);
+  box-shadow:0 20px 65px #0009,inset 0 1px #ffffff0a;
+  color:#eef6f3;
+}
+.nk-talk[data-speaker="player"] {--talk-accent:#7ce5d8;--talk-soft:#7ce5d81c}
+.nk-talk.has-products {width:min(850px,calc(100% - 40px))}
+.nk-talk-head {display:flex;align-items:center;gap:18px;flex-shrink:0;padding:16px 22px;border-bottom:1px solid #8cb9bd25;background:#09172245}
+.nk-talk-speaker {display:flex;align-items:center;gap:13px;min-width:0;flex:1}
+.nk-talk-speaker>div:last-child {min-width:0}
+.nk-talk-avatar,.nk-talk-welcome-icon {flex-shrink:0;display:grid;place-items:center;width:52px;height:52px;border:1px solid #c4ae7255;border-radius:13px;background:radial-gradient(ellipse at top,#d5b66a2b,#15242b);color:var(--talk-accent);box-shadow:inset 0 1px #fff1}
+.nk-talk-avatar svg,.nk-talk-welcome-icon svg {width:37px;height:37px}
+.nk-talk-avatar img {width:100%;height:100%;object-fit:contain}
+.nk-talk-eyebrow {display:block;color:var(--talk-accent);font-size:9px;line-height:1.5;font-weight:800;letter-spacing:.15em}
+.nk-talk-speaker strong {display:block;margin:4px 0 0;font-size:19px;line-height:1.2;font-weight:900;overflow-wrap:anywhere}
+.nk-talk-pagination {flex-shrink:0;min-width:64px;text-align:right}
+.nk-talk-pagination>span {color:var(--talk-accent);font-size:16px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.nk-talk-pagination i {font-size:11px;color:#93a9af;font-style:normal}
+.nk-talk-pagination>div {display:flex;gap:4px;margin-top:8px}
+.nk-talk-pagination b {height:3px;flex:1;background:#3b5159;border-radius:2px}
+.nk-talk-pagination b.is-read {background:var(--talk-accent)}
+.nk-talk button {box-sizing:border-box;min-height:42px}
+.nk-talk .nk-talk-close {flex-shrink:0;align-self:flex-start;width:30px;min-height:30px;border:1px solid #7e9ba73b;border-radius:6px;background:#0a1923;color:#b1c9cf;font-size:22px;line-height:1;padding:0}
+.nk-talk-body {padding:18px 22px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#577880 #142530}
+.nk-talk-text {margin:0;font-size:17px;line-height:1.6;color:#e0ecec;max-width:72ch;overflow-wrap:anywhere}
+.nk-talk-actions {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;padding:12px 22px;border-top:1px solid #8cb9bd25;background:#07131f66}
+.nk-talk-actions-pair {justify-content:flex-end}
+.nk-talk button.nk-talk-primary,.nk-talk button.nk-talk-secondary {display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:7px;padding:10px 16px;font-size:11px;font-weight:900;letter-spacing:.04em}
+.nk-talk button.nk-talk-primary {border:1px solid #ffe1a0;background:linear-gradient(115deg,#ffe69b,#f5c559);color:#21272b;box-shadow:inset 0 1px #fff8,0 3px 15px #eeb65a15}
+.nk-talk button.nk-talk-secondary {border:1px solid #759ba94d;background:#162b39;color:#b8d3d9}
+.nk-talk .nk-talk-primary svg {width:19px;height:19px}
+.nk-talk kbd {display:inline-grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;padding:1px 4px;border:1px solid currentColor;border-radius:4px;font:800 10px Arial,sans-serif;opacity:.8}
+.nk-burger .nk-talk button.nk-talk-primary:hover:not(:disabled) {background:#ffe6a4;border-color:#fff4cb}
+.nk-burger .nk-talk button.nk-talk-secondary:hover:not(:disabled),.nk-burger .nk-talk button.nk-talk-close:hover:not(:disabled) {background:#24424c;border-color:#9edbd1}
+.nk-talk button:focus-visible {outline:2px solid #a5fff2;outline-offset:-4px}
+.nk-talk-recommendations {margin-top:20px}
+.nk-talk-section-label {display:flex;justify-content:space-between;gap:10px;font-size:9px;font-weight:800;letter-spacing:.12em;color:#99b4bc;margin-bottom:10px}
+.nk-talk-section-label>span:first-child {color:var(--talk-accent)}
+.nk-talk-products {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.nk-talk-products li {position:relative;display:flex;flex-direction:column;min-width:0;padding:12px;border:1px solid #77a5b140;border-radius:10px;background:radial-gradient(ellipse at 50% 30%,#3e6d7c44,transparent 70%),linear-gradient(155deg,#223c4a,#132633);box-shadow:inset 0 1px #d3f9ff0b}
+.nk-talk-category {align-self:flex-start;padding:3px 6px;border:1px solid #98cfcd22;border-radius:3px;background:#0c2430;color:#91dbcf;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;line-height:1.4}
+.nk-talk-products img {display:block;width:100%;height:100px;object-fit:contain;filter:drop-shadow(0 7px 5px #0004)}
+.nk-talk-products strong {min-height:2.5em;margin:5px 0 10px;font-size:12px;line-height:1.3;color:#e8f5f1;overflow-wrap:anywhere}
+.nk-talk-price {display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:10px;border-top:1px solid #9ac9cb26;font-size:23px;line-height:1;font-weight:900;color:#ffe3a1}
+.nk-talk-price span {font-size:8px;letter-spacing:.03em;font-weight:700;color:#a6bdbf}
+.nk-talk-topics {width:min(850px,calc(100% - 40px))}
+.nk-talk-topic-intro {margin:0 0 14px;color:#b7ced0;font-size:13px;line-height:1.4}
+.nk-talk-topic-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.nk-talk-topic-grid button {display:flex;align-items:center;gap:9px;min-width:0;padding:12px 10px;border:1px solid #779cae4d;border-radius:10px;background:linear-gradient(135deg,#243a47,#142632);color:#e4eeea;text-align:left}
+.nk-talk-topic-grid button>div:nth-child(2) {min-width:0;flex:1}
+.nk-talk-topic-art {flex-shrink:0;display:grid;place-items:center;width:60px;height:54px;border-radius:8px;background:radial-gradient(ellipse,#7bd8cc19,transparent)}
+.nk-talk-topic-art img {width:100%;height:100%;object-fit:contain}
+.nk-talk-topic-grid .nk-talk-topic-art>span {font-size:34px;color:#ffe28d}
+.nk-talk-topic-grid small {display:block;color:#85bdbb;font-size:8px;letter-spacing:.1em}
+.nk-talk-topic-grid strong {display:block;margin:3px 0;font-size:14px;line-height:1.3}
+.nk-talk-topic-grid button>div>span {display:block;color:#9fb9c0;font-size:10px;line-height:1.3;font-weight:500}
+.nk-talk-topic-grid svg {width:16px;height:16px;flex-shrink:0;color:#d6c99f}
+.nk-burger .nk-talk .nk-talk-topic-grid button:hover:not(:disabled) {border-color:#f0ce84;background:#304b55}
+.nk-talk-footer-note {color:#9fb8bc;font-size:11px}
+.nk-talk-welcome {width:min(830px,calc(100% - 40px));display:flex;flex-direction:row;align-items:center;gap:16px;padding:18px 22px}
+.nk-talk-welcome-copy {flex:1;min-width:0}
+.nk-talk-welcome-copy>strong {display:block;margin:4px 0 6px;font-size:18px;line-height:1.25}
+.nk-talk-welcome-copy p {margin:0;color:#b1c9ce;font-size:11px;line-height:1.5}
+.nk-talk-welcome-copy kbd {min-width:16px;height:17px;font-size:9px}
+.nk-talk-welcome>.nk-talk-primary {flex-shrink:0}
+@media(max-width:700px) {
+  .nk-talk,.nk-talk.has-products,.nk-talk-topics,.nk-talk-welcome {width:calc(100% - 20px);bottom:35px;max-height:calc(100% - 114px);border-radius:12px 12px 6px 6px}
+  .nk-talk-head {padding:11px 13px;gap:10px}
+  .nk-talk-speaker {gap:9px}
+  .nk-talk-avatar {width:42px;height:42px;border-radius:10px}
+  .nk-talk-avatar svg {width:31px;height:31px}
+  .nk-talk-eyebrow {font-size:8px;letter-spacing:.08em}
+  .nk-talk-speaker strong {font-size:15px}
+  .nk-talk-pagination {min-width:42px}
+  .nk-talk-pagination>span {font-size:13px}
+  .nk-talk-body {padding:13px}
+  .nk-talk-text {font-size:14px;line-height:1.55}
+  .nk-talk-actions {padding:10px 13px;gap:8px}
+  .nk-talk button.nk-talk-primary,.nk-talk button.nk-talk-secondary {padding:9px 10px;gap:7px;font-size:10px;letter-spacing:0}
+  .nk-talk-products {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .nk-talk-products li {padding:9px}
+  .nk-talk-products img {height:80px}
+  .nk-talk-products strong {font-size:11px;margin:3px 0 7px}
+  .nk-talk-price {font-size:20px}
+  .nk-talk-recommendations {margin-top:14px}
+  .nk-talk-topic-grid {gap:7px}
+  .nk-talk-topic-grid button {padding:10px 8px;gap:6px;flex-wrap:wrap}
+  .nk-talk-topic-art {width:40px;height:40px}
+  .nk-talk-topic-grid strong {font-size:12px}
+  .nk-talk-topic-grid button>svg {display:none}
+  .nk-talk-topic-grid button>div>span {font-size:9px}
+  .nk-talk-topic-grid small {font-size:7px}
+  .nk-talk-footer-note {font-size:9px;max-width:95px}
+  .nk-talk-welcome {flex-wrap:wrap;gap:11px;padding:14px;bottom:126px;max-height:calc(100% - 205px)}
+  .nk-talk-welcome-icon {width:42px;height:42px}
+  .nk-talk-welcome-copy>strong {font-size:15px}
+  .nk-talk-welcome>.nk-talk-primary {width:100%}
+}
+@media(max-height:550px) {
+  .nk-talk,.nk-talk.has-products,.nk-talk-topics,.nk-talk-welcome {bottom:28px;max-height:calc(100% - 98px)}
+  .nk-talk-head {padding:8px 14px}
+  .nk-talk-avatar {width:34px;height:34px}
+  .nk-talk-avatar svg {width:27px;height:27px}
+  .nk-talk-speaker strong {font-size:14px;margin-top:2px}
+  .nk-talk-body {padding:10px 14px}
+  .nk-talk-text {font-size:13px;line-height:1.5}
+  .nk-talk-actions {padding:7px 14px}
+  .nk-talk-recommendations {margin-top:12px}
+  .nk-talk-products img {height:70px}
+  .nk-talk-products strong {min-height:0}
+  .nk-talk-topic-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nk-talk-topic-grid button {padding:8px;gap:5px}
+  .nk-talk-topic-art {width:38px;height:38px}
+  .nk-talk-topic-grid button>svg,.nk-talk-topic-grid button>div>span {display:none}
+  .nk-talk-topic-grid strong {font-size:12px}
+  .nk-talk-welcome {padding:11px 16px;width:calc(100% - 166px);max-width:830px;left:auto;right:12px;transform:none;bottom:28px;max-height:calc(100% - 98px)}
+}
+@media(prefers-reduced-motion:reduce) {.nk-talk button {transition:none}}

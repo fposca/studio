@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://neonboy.com.ar/sitemap.xml

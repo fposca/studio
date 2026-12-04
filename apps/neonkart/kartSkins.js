@@ -1,19 +1,20 @@
-﻿export const DEFAULT_SKIN_ID = "original";
+import { signatureFor } from './kartSignatureRules.js';
+export const DEFAULT_SKIN_ID = "original";
 
 export const KART_SKINS = Object.freeze([
   {
-    id: "original", name: "KART NEGRO ORIGINAL", ability: "RECOLECTOR",
-    description: "Atrae monedas desde un 25% más de distancia.",
-    tradeoff: "Velocidad, salto y daño normales.", accent: "#70f2ee",
+    id: "original", name: "KART NEGRO ORIGINAL", ability: signatureFor("original").name,
+    description: signatureFor("original").description,
+    tradeoff: "También a pie. Imán de monedas +25%. E: bajar/subir · V: cámara.", accent: "#70f2ee",
     image: new URL("./assets/skins/portraits/original.webp", import.meta.url).href,
     model: new URL("./models/web/neonkart-neonboy.glb", import.meta.url).href,
     headingOffset: Math.PI, speed: 1, acceleration: 1, jump: 1, coinRadius: 1.25,
     damageTaken: 1, weaponPower: 1,
   },
   {
-    id: "fast", name: "DEPORTIVO AMARILLO", ability: "VELOCIDAD",
-    description: "Alcanza un 12% más de velocidad máxima.",
-    tradeoff: "Acelera un 8% más despacio.", accent: "#ffe063",
+    id: "fast", name: "DEPORTIVO AMARILLO", ability: signatureFor("fast").name,
+    description: signatureFor("fast").description,
+    tradeoff: "Solo al volante. Velocidad base +12%; aceleración base -8%. E: bajar/subir · V: cámara.", accent: "#ffe063",
     image: new URL("./assets/skins/portraits/fast.webp", import.meta.url).href,
     model: new URL("./models/web/neonboyFastCar.glb", import.meta.url).href,
     headingOffset: -Math.PI / 2, speed: 1.12, acceleration: .92, jump: 1, coinRadius: 1,
@@ -47,18 +48,18 @@ export const KART_SKINS = Object.freeze([
     damageTaken: .85, weaponPower: 1,
   },
   {
-    id: "zombie", name: "ZOMBIE", ability: "RECUPERACIÓN",
-    description: "Cada 10 monedas recupera el 5% de la vida máxima.",
-    tradeoff: "Armas un 8% menos potentes.", accent: "#b6f98c",
+    id: "zombie", name: "ZOMBIE", ability: signatureFor("zombie").name,
+    description: signatureFor("zombie").description,
+    tradeoff: "Solo al volante. Cada 10 monedas recupera un 5% de vida; armas -8%. E: bajar/subir · V: cámara.", accent: "#b6f98c",
     image: new URL("./assets/skins/portraits/zombie.webp", import.meta.url).href,
     model: new URL("./models/web/neonboyZombie.glb", import.meta.url).href,
     headingOffset: -Math.PI / 2, visualScale: 1.18, speed: 1, acceleration: 1, jump: 1, coinRadius: 1,
     damageTaken: 1, weaponPower: .92, recoverEvery: 10,
   },
   {
-    id: "icecream", name: "CAMIONCITO DE HELADOS", ability: "FRÍO", portraitScale: 1.1,
-    description: "Al embestir, enfría al rival: 15% más lento durante 1 segundo.",
-    tradeoff: "Armas un 8% menos potentes. El efecto espera 3 segundos para repetirse.", accent: "#ffabd9",
+    id: "icecream", name: "CAMIONCITO DE HELADOS", ability: signatureFor("icecream").name, portraitScale: 1.1,
+    description: signatureFor("icecream").description,
+    tradeoff: "Solo al volante. Embestir también ralentiza al rival un 15% por 1 s; armas -8%. E: bajar/subir · V: cámara.", accent: "#ffabd9",
     image: new URL("./assets/skins/portraits/icecream.webp", import.meta.url).href,
     model: new URL("./models/web/neonboyHelado.glb", import.meta.url).href,
     headingOffset: -Math.PI / 2, visualScale: 1.28, speed: 1, acceleration: 1, jump: 1, coinRadius: 1,
@@ -66,8 +67,12 @@ export const KART_SKINS = Object.freeze([
   },
 ]);
 
+// Keep all seven models available to the game, but show only the four current vehicles in the garage.
+export const KART_MENU_SKINS = Object.freeze(KART_SKINS.filter(skin =>
+  ["original", "fast", "zombie", "icecream"].includes(skin.id)));
+
 export function getKartSkin(id) {
-  return KART_SKINS.find(skin => skin.id === id) || KART_SKINS[0];
+  return KART_SKINS.find(skin => skin.id === (id === "morgue" ? "zombie" : id)) || KART_SKINS[0];
 }
 export function skinMaxSpeed(base, skin) { return base * skin.speed; }
 export function skinAcceleration(base, skin) { return base * skin.acceleration; }
@@ -75,9 +80,9 @@ export function skinJumpSpeed(base, skin) { return base * Math.sqrt(skin.jump); 
 export function skinDamage(base, skin) { return base * skin.damageTaken; }
 export function skinWeaponRadius(base, skin) { return base * skin.weaponPower; }
 export function skinCoinRadius(base, skin) { return base * skin.coinRadius; }
-export function skinRecovery(health, coinCount, skin) {
+export function skinRecovery(health, coinCount, skin, maxHealth = 3) {
   return skin.recoverEvery && coinCount > 0 && coinCount % skin.recoverEvery === 0
-    ? Math.min(3, health + .15) : health;
+    ? Math.min(maxHealth, health + maxHealth * .05) : health;
 }
 export function canChillRival(skin, now, lastChill) {
   return Boolean(skin.chillSpeed && now - lastChill >= skin.chillCooldown);

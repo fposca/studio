@@ -4,5 +4,7 @@ import NeonKartApp from "./NeonKartApp.jsx";
 import "./neonkart.css";
 import "./kart-item-hud.css";
 import "./kart-touch.css";
+import "./kart-intro-compact.css";
+import "./kart-launch-actions.css";
 
 createRoot(document.getElementById("root")).render(<NeonKartApp />);

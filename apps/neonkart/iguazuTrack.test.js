@@ -29,7 +29,7 @@ test('Iguazu is a complete wide circuit with a valid finish line and checkpoints
   } finally { setActiveTrack('city'); }
 });
 
-test('water jets warn before striking, and a jump clears their hit zone', () => {
+test('surges telegraph before impact, strike only once per wave, and catch jumping karts', () => {
   setActiveTrack('iguazu');
   const hits = [], sounds = [], scene = new THREE.Scene();
   const hazards = new IguazuHazards(scene, null, {
@@ -40,13 +40,56 @@ test('water jets warn before striking, and a jump clears their hit zone', () => 
     const actor = y => ({ id: 'player', from: new THREE.Vector3(jet.x, y, jet.z), to: new THREE.Vector3(jet.x, y, jet.z) });
     hazards.update(.4, [actor(0)]);
     assert.deepEqual(hits, []);
-    assert.ok(jet.warningRing.visible);
-    hazards.update(.6, [actor(0)]);
+    assert.equal(jet.phase, 'warning');
+    assert.ok(jet.visual.warning.value > 0);
+    assert.ok(sounds.includes('iguazuWarning'));
+    hazards.update(.95, [actor(0)]);
     assert.deepEqual(hits, ['spray']);
     assert.ok(sounds.includes('iguazuSpray'));
+    hazards.update(.5, [actor(0)]);
+    assert.equal(hits.length, 1, 'continuous contact cannot drain health/shields every frame');
     hazards.reset(); hits.length = 0;
-    hazards.update(1, [actor(2)]);
-    assert.deepEqual(hits, []);
+    hazards.update(1.4, [actor(2)]);
+    assert.deepEqual(hits, ['spray'], 'jumping into falling water must still hurt');
+  } finally { hazards.dispose(); setActiveTrack('city'); }
+});
+
+test('water has a safe escape lane, a recovery interval, and swept collisions at speed', () => {
+  setActiveTrack('iguazu');
+  const hits = [], hazards = new IguazuHazards(new THREE.Scene(), null, {
+    onPlayer: kind => (hits.push(kind), true), onRival() { return true; }, onSound() {},
+  });
+  try {
+    const jet = hazards.sprays[0];
+    const safe = sampleTrack(jet.progress, -Math.sign(jet.lane) * 9).position;
+    hazards.update(1.5, [{ id: 'player', from: safe, to: safe }]);
+    assert.deepEqual(hits, [], 'the other side of the track remains passable');
+    const cross = { id: 'player', from: new THREE.Vector3(jet.x - 9, 0, jet.z), to: new THREE.Vector3(jet.x + 9, 0, jet.z) };
+    hazards.update(.01, [cross]);
+    assert.deepEqual(hits, ['spray'], 'a fast kart cannot tunnel through a torrent');
+    hazards.reset(); hits.length = 0;
+    const center = new THREE.Vector3(jet.x, 0, jet.z);
+    hazards.update(4, [{ id: 'player', from: center, to: center }]);
+    assert.equal(jet.phase, 'off'); assert.deepEqual(hits, []);
+    hazards.update(3.7, [{ id: 'player', from: center, to: center }]);
+    assert.deepEqual(hits, ['spray'], 'the next wave is dangerous again');
+  } finally { hazards.dispose(); setActiveTrack('city'); }
+});
+
+test('surges affect rivals, respect pause and reset, and keep collisions on low graphics', () => {
+  setActiveTrack('iguazu');
+  const hits = [], hazards = new IguazuHazards(new THREE.Scene(), null, {
+    onPlayer() { return false; }, onRival: id => (hits.push(id), true), onSound() {},
+  });
+  try {
+    const jet = hazards.sprays[0], rival = { name: 'rival' }, point = new THREE.Vector3(jet.x, 0, jet.z);
+    const actors = [{ id: rival, from: point, to: point }];
+    hazards.setQuality('low'); hazards.update(1.5, actors);
+    assert.deepEqual(hits, [rival]);
+    const time = hazards.time, power = jet.visual.strength.value;
+    hazards.update(0, actors); assert.equal(hazards.time, time); assert.equal(jet.visual.strength.value, power);
+    hazards.reset(); assert.equal(jet.visual.strength.value, 0); assert.equal(jet.hitActors.size, 0);
+    hazards.update(1.5, actors); assert.deepEqual(hits, [rival, rival]);
   } finally { hazards.dispose(); setActiveTrack('city'); }
 });
 

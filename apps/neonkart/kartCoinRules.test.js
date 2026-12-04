@@ -1,7 +1,7 @@
 ﻿import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  COIN_POINTS, coinStations, coinHitTime, padHitTime, TRAMPOLINE_SPOTS,
+  COIN_POINTS, coinStations, coinJumpRows, coinJumpLane, coinHitTime, padHitTime, TRAMPOLINE_SPOTS,
   TRAMPOLINE_VERTICAL_SPEED, TRAMPOLINE_GRAVITY, TRAMPOLINE_CRUISE_SPEED,
   TRAMPOLINE_AIR_SECONDS,
 } from "./kartCoinRules.js";
@@ -16,7 +16,7 @@ test("every circuit gets long ground rows and jump-only coin trails", () => {
     assert.equal(stations.filter(coin => coin.kind === "jump").length, 12);
     assert.equal(stations.filter(coin => coin.kind === "flight").length, circuit === "infernal" ? 0 : 14);
     assert.equal(COIN_POINTS, 100);
-    assert.ok(stations.every(coin => coin.progress > 0 && coin.progress < 1 && Math.abs(coin.lane) <= 3.5));
+    assert.ok(stations.every(coin => coin.progress > 0 && coin.progress < 1 && Math.abs(coin.lane) <= 6));
   }
   setActiveTrack("city");
 });
@@ -69,3 +69,31 @@ test("trampoline pads catch a fast kart and flight coins follow a two-second arc
   }
 });
 
+
+test("each full circuit has a repeatable coin pattern and matching jump markers", () => {
+  const circuits = ['city', 'cemetery', 'glacier', 'iguazu', 'caminito', 'floralis',
+    'sevenLakes', 'puertoMadero', 'puertoMadryn', 'marDelPlata', 'valleDeLaLuna',
+    'space', 'infernal', 'underwater'];
+  const layouts = new Set();
+  for (const circuit of circuits) {
+    setActiveTrack(circuit);
+    const stations = coinStations(circuit, TRACK_LENGTH);
+    const repeat = coinStations(circuit, TRACK_LENGTH);
+    assert.deepEqual(stations, repeat, circuit + ' changes between races');
+    const signature = stations.filter(coin => coin.kind !== 'flight')
+      .map(coin => [coin.progress.toFixed(5), coin.lane.toFixed(2)]).join(';');
+    assert.equal(layouts.has(signature), false, circuit + ' repeats another circuit layout');
+    layouts.add(signature);
+    const jumps = stations.filter(coin => coin.kind === 'jump');
+    for (const [row, progress] of coinJumpRows(circuit).entries()) {
+      const lane = coinJumpLane(circuit, row);
+      assert.equal(jumps.filter(coin => Math.abs(coin.lane - lane) < 1e-9
+        && coin.progress > progress && coin.progress < progress + 30 / TRACK_LENGTH).length, 4);
+    }
+    for (const station of stations) {
+      const point = sampleTrack(station.progress, station.lane).position;
+      assert.ok(canDrive(point.x, point.z), circuit + ' coin outside road');
+    }
+  }
+  setActiveTrack('city');
+});

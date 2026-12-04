@@ -1,0 +1,100 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const base = process.env.NEONBOY_TEST_URL || 'http://127.0.0.1:4180';
+const output = fileURLToPath(new URL('../test-results/', import.meta.url));
+await mkdir(output, { recursive: true });
+const browser = await chromium.launch({ headless: true, channel: 'chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'] });
+const results = { desktop: {}, responsive: [], game: {}, errors: [], failedAssets: [] };
+function observe(page) {
+  page.on('pageerror', e => results.errors.push(e.message));
+  page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) results.failedAssets.push({ url: response.url(), status: response.status() }); });
+}
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } }); observe(page);
+  const requests = []; page.on('request', r => requests.push(r.url()));
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.locator('[data-model=neonboy][data-ready=true]').waitFor({ timeout: 60000 });
+  assert.equal(requests.filter(url => url.startsWith(base + '/halloween/')).length, 0, 'game does not load on the presentation page');
+  assert.equal(await page.locator('.album-card').count(), 11);
+  await page.locator('[data-filter=band]').click(); assert.equal(await page.locator('.album-card:visible').count(), 4);
+  await page.locator('[data-filter=instrumental]').click(); assert.equal(await page.locator('.album-card:visible').count(), 7);
+  await page.locator('[data-filter=all]').click();
+  await page.locator('[data-album=arcade]').click();
+  assert.equal(await page.locator('#album-title').textContent(), 'Arcade');
+  assert.equal(await page.locator('.track-button').count(), 4);
+  await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Media frame test</title>' }));
+  await page.locator('.track-button').first().click();
+  assert.ok((await page.locator('.player-shell iframe').getAttribute('src')).includes('m81uLPyL7bs'));
+  assert.equal(await page.locator('.youtube-link').getAttribute('href'), 'https://www.youtube.com/watch?v=m81uLPyL7bs');
+  await page.screenshot({ path: output + '/album-desktop.jpg', type: 'jpeg', quality: 85 });
+  await page.keyboard.press('Escape'); assert.equal(await page.locator('dialog[open]').count(), 0); await page.locator('.player-shell iframe').waitFor({ state: 'detached' });
+  assert.equal(await page.locator('[data-album=arcade]').evaluate(e => e === document.activeElement), true);
+  await page.locator('#inicio').scrollIntoViewIfNeeded();
+  const canvas = page.locator('[data-model=neonboy] canvas'); const box = await canvas.boundingBox();
+  const before = Number(await canvas.getAttribute('data-rotation'));
+  await page.mouse.move(box.x + box.width * .48, box.y + box.height * .5); await page.mouse.down();
+  await page.mouse.move(box.x + box.width * .74, box.y + box.height * .5, { steps: 12 }); await page.mouse.up(); await page.waitForTimeout(350);
+  assert.ok(Math.abs(Number(await canvas.getAttribute('data-rotation')) - before) > .25, 'drag rotates the model');
+  await canvas.focus(); await page.keyboard.press('Home');
+  await page.locator('.power-button').click();
+  assert.equal(await page.locator('[data-model=neonboy]').getAttribute('data-cast'), '1');
+  await page.waitForTimeout(2000);
+  await page.locator('.motion-toggle').click(); assert.equal(await page.locator('.motion-toggle').getAttribute('aria-pressed'), 'true');
+  const network = page.locator('.hero .network-canvas'); const networkBefore = await network.evaluate(c => c.toDataURL());
+  await page.mouse.move(380, 410); await page.waitForTimeout(100);
+  assert.notEqual(await network.evaluate(c => c.toDataURL()), networkBefore, 'Matrix network reacts to the pointer');
+  await page.mouse.move(0, 0); await page.screenshot({ path: output + '/desktop-hero.jpg', type: 'jpeg', quality: 90 });
+  await page.locator('#musica').scrollIntoViewIfNeeded(); await page.screenshot({ path: output + '/desktop-music.jpg', type: 'jpeg', quality: 88 });
+  await page.locator('.origin-story summary').click(); assert.equal(await page.locator('.origin-story').getAttribute('open'), '');
+  await page.locator('.origin-story summary').click();
+  await page.locator('[data-model=kart]').scrollIntoViewIfNeeded(); await page.locator('[data-model=kart][data-ready=true]').waitFor({ timeout: 60000 });
+  await page.locator('[data-project=neonkart]').click(); assert.equal(await page.locator('#project-title').textContent(), 'NEONKART'); await page.keyboard.press('Escape');
+  await page.locator('[data-project=zombie]').click(); assert.equal(await page.locator('#project-title').textContent(), 'ZOMBIE NEON'); await page.keyboard.press('Escape');
+  await page.locator('.halloween-feature').scrollIntoViewIfNeeded(); await page.screenshot({ path: output + '/desktop-universes.jpg', type: 'jpeg', quality: 88 });
+  results.desktop = { albums: 11, filters: true, musicPlayer: true, drag3D: true, powerAnimation: true, matrixPointer: true, pause: true, projects: true, gameLoadedOnDemand: true };
+  const size = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth })); assert.ok(size.content <= size.viewport + 1, JSON.stringify(size));
+  await page.close();
+  console.log('Desktop interactions passed');
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, reducedMotion: 'reduce' }); observe(mobile);
+  await mobile.goto(base, { waitUntil: 'networkidle' });
+  await mobile.locator('[data-model=neonboy][data-ready=true]').waitFor({ timeout: 60000 });
+  assert.equal(await mobile.locator('.motion-toggle').getAttribute('aria-pressed'), 'true');
+  await mobile.locator('.menu-toggle').click(); assert.equal(await mobile.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
+  await mobile.locator('#main-nav a[href="#musica"]').click(); assert.equal(await mobile.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
+  await mobile.locator('[data-album=gea-432]').click(); assert.equal(await mobile.locator('#album-title').textContent(), 'Gea 432 Hz');
+  assert.ok((await mobile.locator('.dialog-art').boundingBox()).height < 250, 'album cover stays compact on phones');
+  await mobile.screenshot({ path: output + '/mobile-album.jpg', type: 'jpeg', quality: 86 }); await mobile.locator('.album-dialog .dialog-close').click();
+  for (const [width, height] of [[390, 844], [360, 740], [768, 1024], [844, 390]]) {
+    await mobile.setViewportSize({ width, height }); await mobile.evaluate(() => scrollTo(0, 0)); await mobile.waitForTimeout(250);
+    const bounds = await mobile.evaluate(() => ({ width: innerWidth, content: document.documentElement.scrollWidth }));
+    assert.ok(bounds.content <= bounds.width + 1, JSON.stringify(bounds));
+    const headline = await mobile.locator('h1').evaluate(el => { const range = document.createRange(); range.selectNodeContents(el); return [...range.getClientRects()].every(r => r.right <= innerWidth + 1); });
+    assert.equal(headline, true, 'headline fits without clipping at ' + width);
+    results.responsive.push({ width, height, noHorizontalOverflow: true });
+    await mobile.screenshot({ path: output + `/responsive-${width}.jpg`, type: 'jpeg', quality: 86 });
+  }
+  await mobile.setViewportSize({ width: 390, height: 844 });
+  await mobile.locator('#musica').evaluate(el => el.scrollIntoView({ block: 'start' })); await mobile.screenshot({ path: output + '/mobile-music.jpg', type: 'jpeg', quality: 86 });
+  await mobile.close();
+  console.log('Mobile and tablet layouts passed');
+
+  const gamePage = await browser.newPage({ viewport: { width: 1100, height: 720 } }); observe(gamePage);
+  await gamePage.goto(base + '/jugar/', { waitUntil: 'domcontentloaded' });
+  const game = gamePage.frameLocator('iframe');
+  await game.locator('.halloween-start-actions').waitFor({ timeout: 90000 });
+  await game.getByRole('button', { name: 'NUEVA PARTIDA', exact: true }).click();
+  await game.locator('canvas.halloween-scene-canvas').waitFor({ timeout: 90000 });
+  await game.locator('.halloween-loading-card').waitFor({ state: 'hidden', timeout: 90000 });
+  await game.locator('.welcome-tour-top button').click({ timeout: 60000 });
+  await game.locator('.halloween-objective').waitFor({ timeout: 60000 });
+  await gamePage.screenshot({ path: output + '/halloween-in-site.jpg', type: 'jpeg', quality: 87 });
+  await gamePage.getByRole('link', { name: /Volver a la web/ }).click(); await gamePage.locator('#hero-title').waitFor();
+  results.game = { newWebBuild: true, startsInsideSite: true, returnToSite: true };
+  assert.deepEqual(results.errors, []); assert.deepEqual(results.failedAssets, []);
+  await writeFile(output + '/verification.json', JSON.stringify(results, null, 2));
+  console.log(JSON.stringify(results));
+} catch (error) { await writeFile(output + '/verification-failure.json', JSON.stringify({ error: error.message, ...results }, null, 2)); throw error; }
+finally { await browser.close(); }

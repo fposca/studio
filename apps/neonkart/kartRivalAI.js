@@ -67,7 +67,7 @@ export function advanceRivalDriver(state, { dt, baseSpeed, index, gap, distance,
   let targetSpeed = baseSpeed + (gap > 12 && gap < 85 ? Math.min(5, gap * .09) : 0);
   if (state.phase === "aim") {
     targetLane = clamp(playerLane, -5.1, 5.1);
-    targetSpeed = gap > 2 ? Math.min(29, baseSpeed + 5) : Math.max(12, Math.min(baseSpeed, playerSpeed));
+    targetSpeed = gap > 2 ? Math.min(36, baseSpeed + 5) : Math.max(12, Math.min(baseSpeed, playerSpeed));
   } else if (state.phase === "ram") {
     targetLane = state.targetLane; targetSpeed = state.attackSpeed;
   }

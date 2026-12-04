@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { sampleTrack, TRACK_WIDTH } from './track.js';
 import { groundHazardHit, flyingHazardHit } from './infernalHazardRules.js';
+import { createIguazuCascadeVisuals } from './IguazuCascadeVisual.js';
+import { IGUAZU_SURGE, iguazuSurgeAt } from './iguazuSurgeRules.js';
 
 const SPRAY_STATIONS = Object.freeze([
   { progress: .18, lane: -5, delay: .1 },
@@ -16,27 +18,19 @@ export class IguazuHazards {
     this.onPlayer = onPlayer; this.onRival = onRival; this.onSound = onSound;
     this.geometries = []; this.materials = [];
     const geo = g => (this.geometries.push(g), g), mat = m => (this.materials.push(m), m);
-    const water = mat(new THREE.MeshPhysicalMaterial({ color: 0xc4f8ed, transparent: true, opacity: .7,
-      roughness: .22, metalness: .05, clearcoat: .7, depthWrite: false, side: THREE.DoubleSide }));
     const spray = mat(new THREE.MeshBasicMaterial({ color: 0xedfff6, transparent: true, opacity: .4,
       depthWrite: false, side: THREE.DoubleSide }));
-    const warning = mat(new THREE.MeshBasicMaterial({ color: 0x75e8d4, transparent: true, opacity: .65,
-      depthWrite: false, side: THREE.DoubleSide }));
+    this.cascades = createIguazuCascadeVisuals(); this.ready = this.cascades.ready;
     const bark = mat(new THREE.MeshStandardMaterial({ color: 0x54432e, roughness: 1, flatShading: true }));
     const heartwood = mat(new THREE.MeshStandardMaterial({ color: 0xb49b71, roughness: 1 }));
-    const ringGeo = geo(new THREE.RingGeometry(2.5, 3.1, 32));
-    const coneGeo = geo(new THREE.CylinderGeometry(.38, 2.35, 4.6, 12, 1, true));
-    const foamGeo = geo(new THREE.IcosahedronGeometry(.55, 0));
     this.sprays = SPRAY_STATIONS.map((station, index) => {
-      const point = sampleTrack(station.progress, station.lane).position;
-      const group = new THREE.Group(); group.position.set(point.x, 0, point.z); this.root.add(group);
-      const warningRing = new THREE.Mesh(ringGeo, warning); warningRing.rotation.x = -Math.PI / 2;
-      warningRing.position.y = .08; group.add(warningRing);
-      const jet = new THREE.Mesh(coneGeo, water); jet.position.y = 2.1; group.add(jet);
-      const droplets = Array.from({ length: 7 }, (_, i) => {
-        const d = new THREE.Mesh(foamGeo, spray); group.add(d); return d;
-      });
-      return { ...station, x: point.x, z: point.z, group, warningRing, jet, droplets, index,
+      const path = sampleTrack(station.progress, station.lane), point = path.position;
+      const group = new THREE.Group(); group.position.set(point.x, 0, point.z);
+      group.rotation.y = path.heading + Math.PI; this.root.add(group);
+      const side = Math.sign(station.lane);
+      const visual = this.cascades.create(group, { side, sourceOffset: TRACK_WIDTH / 2 + 3 - Math.abs(station.lane) });
+      const impactOrigin = sampleTrack(station.progress, station.lane + side * 3).position;
+      return { ...station, x: point.x, z: point.z, group, visual, impactOrigin, index,
         phase: '', hitActors: new Set() };
     });
     const logGeo = geo(new THREE.CylinderGeometry(.7, .85, 5.2, 10));
@@ -56,7 +50,11 @@ export class IguazuHazards {
   }
   reset() {
     this.time = 0;
-    for (const jet of this.sprays) { jet.phase = ''; jet.hitActors.clear(); jet.group.visible = false; }
+    this.cascades.update(0);
+    for (const jet of this.sprays) {
+      jet.phase = ''; jet.hitActors.clear(); jet.group.visible = true;
+      jet.visual.update({ phase: 'off', strength: 0, warningProgress: 0 }, 0);
+    }
     for (const log of this.logs) { log.age = log.index * 2; log.cooldown = 0; log.group.visible = false; }
   }
   hit(actor, kind, position) {
@@ -64,25 +62,19 @@ export class IguazuHazards {
   }
   update(dt, actors) {
     if (dt <= 0) return;
-    this.time += dt;
+    this.time += dt; this.cascades.update(this.time);
     for (const jet of this.sprays) {
-      const cycle = (this.time + jet.delay) % 5.2;
-      const phase = cycle < .9 ? 'warning' : cycle < 2.1 ? 'active' : 'off';
+      const state = iguazuSurgeAt(this.time, jet.delay), { phase } = state;
       if (phase !== jet.phase) {
         if (phase === 'warning') this.onSound('iguazuWarning', jet.group.position);
         if (phase === 'active') { jet.hitActors.clear(); this.onSound('iguazuSpray', jet.group.position); }
         jet.phase = phase;
       }
-      jet.group.visible = phase !== 'off';
-      jet.warningRing.visible = phase === 'warning'; jet.jet.visible = phase === 'active';
-      jet.droplets.forEach((d, i) => {
-        d.visible = phase === 'active';
-        const a = i * 2.399963 + this.time * 3.2;
-        d.position.set(Math.cos(a) * (1.3 + i % 3 * .42), 2.7 + Math.sin(this.time * 7 + i) * .8, Math.sin(a) * (1.3 + i % 3 * .42));
-      });
-      if (phase === 'active') for (const actor of actors) {
-        if (!jet.hitActors.has(actor.id) && groundHazardHit(jet, actor, 3.1, 1.2)) {
-          jet.hitActors.add(actor.id); this.hit(actor, 'spray', new THREE.Vector3(jet.x, 0, jet.z));
+      jet.visual.update(state, this.time);
+      if (state.dangerous) for (const actor of actors) {
+        if (!jet.hitActors.has(actor.id) && groundHazardHit(jet, actor, IGUAZU_SURGE.radius, IGUAZU_SURGE.height)) {
+          // One contact per wave also prevents a single torrent consuming every shield charge.
+          jet.hitActors.add(actor.id); this.hit(actor, 'spray', jet.impactOrigin);
         }
       }
     }
@@ -107,8 +99,9 @@ export class IguazuHazards {
       }
     }
   }
+  setQuality(tier) { this.cascades.setQuality(tier); }
   dispose() {
-    this.root.removeFromParent();
+    this.root.removeFromParent(); this.cascades.dispose();
     for (const g of this.geometries) g.dispose();
     for (const m of this.materials) m.dispose();
   }

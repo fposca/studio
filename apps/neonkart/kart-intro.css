@@ -1,4 +1,4 @@
-﻿.neonkart .nk-intro{--intro-pink:#ff58ad;--intro-yellow:#ffe83e;--intro-green:#8aec42;background:#080b16;overflow:hidden;padding:clamp(24px,4vw,72px);isolation:isolate}
+.neonkart .nk-intro{--intro-pink:#ff58ad;--intro-yellow:#ffe83e;--intro-green:#8aec42;background:#080b16;overflow:hidden;padding:clamp(24px,4vw,72px);isolation:isolate}
 .nk-intro-art{position:absolute;inset:-3%;z-index:-3;transform:translate(var(--intro-x,0px),var(--intro-y,0px));transition:transform .7s ease-out;pointer-events:none}
 .nk-intro-art>div{width:100%;height:100%;background:var(--menu-back) center/cover no-repeat;animation:nk-intro-drift 28s ease-in-out infinite alternate;will-change:transform}
 .neonkart .nk-intro>.nk-overlay-scrim{z-index:-2;background:linear-gradient(90deg,#070b16ed,#080c16c9 27%,#0b10274d 60%,#080b161c),linear-gradient(0deg,#050915eb,transparent 26%,transparent 72%,#05091570);pointer-events:none}
@@ -182,4 +182,39 @@
 .nk-puerto-madryn .nk-intro{--intro-pink:#7dd6e5;--intro-yellow:#f0d49b;--intro-green:#9ce4ca}
 .nk-puerto-madryn .nk-intro-panel{border-color:#a8d9dabc;border-top-color:#d5ecdc;background:linear-gradient(125deg,#102d3dea,#0c2531e9)}
 .nk-puerto-madryn .nk-intro-circuit{border-left-color:#74d6df}.nk-puerto-madryn .nk-intro-circuit strong{color:#e8faf7}
+.nk-intro .nk-circuit-select .nk-circuit-valleDeLaLuna{--preview-accent:#f0c18a}
+.nk-intro .nk-circuit-select .nk-circuit-marDelPlata{--preview-accent:#e6ba80}
 .nk-intro .nk-circuit-select .nk-circuit-puertoMadryn{--preview-accent:#89e0d8}
+
+/* Valle de la Luna: warm sandstone accents against the daytime desert preview. */
+.nk-valle-de-la-luna .nk-intro{--intro-pink:#edb37e;--intro-yellow:#ffe2a4;--intro-green:#f3d7a7}
+.nk-valle-de-la-luna .nk-intro-panel{border-color:#e7bd8bbf;border-top-color:#f7dca8;background:linear-gradient(125deg,#34271fe8,#192832e8)}
+.nk-valle-de-la-luna .nk-intro-circuit{border-left-color:#f0bf84}.nk-valle-de-la-luna .nk-intro-circuit strong{color:#ffe7b5}
+
+.nk-intro .nk-circuit-select .nk-circuit-tutorial{--preview-accent:#8cf8d6;border-color:#9df5d8;background:#10312e}
+.nk-intro .nk-circuit-select .nk-circuit-tutorial span{color:#c0ffdd}
+
+/* Desert cover: keep geology visible between the launch panel and garage. */
+.nk-valle-de-la-luna .nk-intro>.nk-overlay-scrim{
+  background:linear-gradient(90deg,#080f18d6 0%,#0b131b82 24%,#101b2510 43%,#0c172010 70%,#08121c36),
+    linear-gradient(0deg,#080e18e6,transparent 30%,transparent 77%,#09152155);
+}
+.nk-valle-de-la-luna .nk-intro-panel{
+  background:linear-gradient(135deg,#19242aee,#0b1723f2 72%);
+  border-color:#e4be815e;border-top-color:#f4d29b;
+  box-shadow:0 24px 70px #0008,0 0 42px #e0a45e0b;
+}
+.nk-valle-de-la-luna .nk-intro-atmosphere{
+  background:radial-gradient(ellipse at 60% 100%,#f3b8730c,transparent 55%);
+}
+.nk-valle-de-la-luna .nk-intro-atmosphere>i{width:2px;height:2px;box-shadow:0 0 7px #ffd29955}
+.nk-valle-de-la-luna .nk-intro-speedlines{opacity:.25}
+.nk-valle-de-la-luna .nk-skin-stage::before{
+  background:radial-gradient(ellipse at 50% 58%,#ffdfad18,transparent 65%);
+}
+.nk-valle-de-la-luna .nk-skin-info{
+  background:linear-gradient(115deg,#122330f5,#101c2aee);
+  border-color:#efd3a365;border-left-color:#f4d29b;
+  box-shadow:0 14px 30px #040a1266;
+}
+.nk-valle-de-la-luna .nk-intro-art>div{filter:saturate(.96) contrast(1.035)}

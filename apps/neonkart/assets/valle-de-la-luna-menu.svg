@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Valle de la Luna, San Juan, bajo el sol">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#377fbd"/><stop offset=".53" stop-color="#a9dbee"/><stop offset="1" stop-color="#f1dfc1"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#b58670"/><stop offset="1" stop-color="#755447"/></linearGradient>
+  <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ead3b5"/><stop offset="1" stop-color="#bea07d"/></linearGradient>
+  <linearGradient id="road" x2="0" y2="1"><stop stop-color="#867c6c"/><stop offset="1" stop-color="#b3a18a"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="3" seed="8" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1200v675H0z"/>
+ <circle cx="986" cy="112" r="44" fill="#fff4d9" opacity=".82"/>
+ <path fill="#9d9c9c" opacity=".5" d="M0 320 48 303 99 314 166 281 214 303 279 267 350 292 415 271 471 292 548 260 607 279 668 268 746 287 836 262 902 274 980 263 1051 293 1120 274 1200 294v195H0z"/>
+ <path fill="#a47e6d" d="M0 319 111 293 180 305 271 283 336 299 405 270 473 285 553 263 626 287 703 270 778 282 839 258 929 289 1010 266 1102 279 1200 260v238H0z"/>
+ <path fill="#644943" d="M0 366 92 301 101 281 150 282 165 318 222 334 278 284 305 283 318 325 368 309 410 299 421 258 473 257 479 309 521 293 568 317 627 284 656 283 682 325 731 303 755 260 838 261 853 313 902 296 935 275 1011 276 1019 313 1087 291 1139 277 1200 306v231H0z"/>
+ <path fill="url(#hill)" d="M0 357 66 321 70 276 83 250 154 243 163 297 177 337 233 356 279 303 284 265 303 249 347 254 359 320 400 344 440 323 463 282 467 243 494 234 542 241 551 310 613 354 691 325 708 276 717 255 754 251 791 267 806 314 858 338 900 306 927 278 932 250 991 248 1006 297 1062 342 1119 321 1147 277 1200 276v258H0z"/>
+ <path fill="#ddbfa2" d="M0 412 96 393 201 411 292 378 413 412 511 371 628 415 712 378 828 407 915 368 1022 410 1115 377 1200 408v267H0z"/>
+ <path fill="url(#sand)" d="M0 481q177-88 350-42t334 2q244-62 516-9v243H0z"/>
+ <path fill="#c8aa89" opacity=".8" d="M0 570q174-67 313-42t278-39q242-62 609 10v176H0z"/>
+ <path fill="url(#road)" stroke="#796f60" stroke-width="9" d="M512 436Q650 454 668 475T572 528Q497 551 446 675H142Q239 503 403 473T512 436Z"/>
+ <path fill="none" stroke="#d7c7a6" stroke-width="4" stroke-dasharray="20 24" d="M531 449q84 25 52 59T322 661" opacity=".65"/>
+ <path fill="#a3816c" d="m16 500 14-40 21-16 23 15 9 35-21 28zm1086 55 27-78 26-25 19 30 7 67-32 22z"/>
+ <path fill="#70574e" d="m42 485 13-28 16 4 16 34-5 24-17 6zm1095 4 23-36 19 29 10 48-20 8-34-12z"/>
+ <path fill="#fff" filter="url(#grain)" opacity=".38" d="M0 0h1200v675H0z"/>
+ <path fill="#000" opacity=".16" d="M0 570q240 30 374 13t324-26q310-15 502 28v90H0z"/>
+</svg>

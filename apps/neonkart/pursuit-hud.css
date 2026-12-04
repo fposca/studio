@@ -33,7 +33,6 @@
 .nk-curse-strip>strong{margin-left:auto;font:800 18px/1 "Barlow Condensed",Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.nk-curse-strip>strong small{display:inline;font-size:10px}
 .neonkart.nk-has-threat{--threat-top:82px;--threat-height:0px;--curse-height:0px}
 .neonkart.nk-police-alert{--threat-height:122px}.neonkart.nk-curse-active{--curse-height:48px}
-.nk-has-threat .nk-flash{top:calc(var(--threat-top) + var(--threat-height) + var(--curse-height) + 5px)}
 .nk-has-threat .nk-boost{left:10px;transform:none;top:244px;width:196px;box-sizing:border-box}
 @keyframes nk-pursuit-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes nk-pursuit-message{from{opacity:.4;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
@@ -44,3 +43,14 @@
 }
 @media(max-width:620px){.nk-threat-stack{top:155px;width:262px}.neonkart.nk-has-threat{--threat-top:155px}.nk-has-threat .nk-boost{top:auto;bottom:118px;width:138px}.nk-pursuit-detail{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.nk-pursuit-panel,.nk-pursuit-detail,.nk-pursuit-orbit,.nk-pursuit-beacons i,.nk-pursuit-bars{animation:none}}
+
+.nk-pursuit-panel.is-army{--police-ink:#d0dba6;background:radial-gradient(ellipse at 0 0,#646b344d,transparent 70%),linear-gradient(120deg,#1c231cf5,#101810f5)}
+.nk-pursuit-panel.is-army .nk-pursuit-beacons i{background:#cbd675;box-shadow:0 2px 12px #d0dc6855;animation:none}
+.nk-pursuit-panel.is-incoming .nk-pursuit-content h2{font-size:20px}
+.nk-pursuit-panel.is-incoming .nk-pursuit-eyebrow b{color:#ffdf9e}
+@media(max-width:1100px){.nk-pursuit-panel.is-incoming .nk-pursuit-content h2{font-size:16px}}
+
+.nk-pursuit-panel.is-werewolf{--police-ink:#ffb09b;background:radial-gradient(ellipse at 0 0,#74313f70,transparent 70%),linear-gradient(120deg,#22161ff5,#110f19f5)}
+.nk-pursuit-panel.is-werewolf .nk-pursuit-emblem{filter:drop-shadow(0 0 10px #e9755c35)}
+.nk-pursuit-panel.is-werewolf .nk-pursuit-bars .full{background:linear-gradient(90deg,#d16b66,#ffd0a9);border-color:#ffb69e}
+.nk-mobile-pursuit.is-werewolf{color:#ffb09b;border-color:#ad6e6555;background:linear-gradient(110deg,#381c29ec,#16121dec)}

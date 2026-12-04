@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { citySurface, cityGlowTexture } from "../../src/game/buenosAiresArt.js";
 import { TRACK_EXTENSIONS, CITY_EXTENSION_ROAD_WIDTH } from "./track.js";
+import { createNeonBurguerExterior } from "./NeonBurguerExterior.js";
+import { NEONBURGUER_LOT } from "./neonBurguerAccess.js";
 
 // Extra blocks belong only to NeonKart. The original city remains untouched.
 export function createCityExtensions(parent) {
@@ -34,18 +36,27 @@ export function createCityExtensions(parent) {
     buildings.push({body, x, z, hx:width/2, hz:depth/2, height, style:styles[((seed%4)+4)%4], extended:true});
   }
 
+  // A recessed city base supports the outer blocks beyond the avenue slab.
+  ground(paving, 0, 0, 620, 620, -.085);
+
   for (const section of TRACK_EXTENSIONS) {
     const end = Math.sign(section.z);
     ground(paving, 0, section.z, 156, section.depth, -.055);
     ground(asphalt, 0, section.z, roadWidth, section.depth, -.025);
     for (const side of [-1, 1]) {
-      part(trim, side * (roadHalf + .1), .04, section.z, .2, .18, section.depth);
+      if (side === 1 && end === 1) {
+        const { entryZ, exitZ, laneHalfWidth: half } = NEONBURGUER_LOT;
+        for (const [from, to] of [[79, entryZ - half], [entryZ + half, exitZ - half], [exitZ + half, 179]])
+          if (to > from) part(trim, roadHalf + .1, .04, (from + to) / 2, .2, .18, to - from);
+      } else part(trim, side * (roadHalf + .1), .04, section.z, .2, .18, section.depth);
       for (let i = 0; i < 3; i++) {
-        building(side * 56, end * (99 + i * 29), 18, 23, 24 + (i * 11 + (side + 1) * 4) % 22, i + side + end * 9);
-        building(side * 76, end * (99 + i * 29), 14, 22, 32 + i * 7, i + 21);
+        if (side === 1 && end === 1 && i === 0) continue; // NeonBurguer occupies this parcel.
+        const shopExitClearance = side === 1 && end === 1 && i === 1 ? 7 : 0;
+        building(side * 56, end * (99 + i * 29 + shopExitClearance), 18, 23, 24 + (i * 11 + (side + 1) * 4) % 22, i + side + end * 9);
+        building(side * 76, end * (99 + i * 29 + shopExitClearance), 14, 22, 32 + i * 7, i + 21);
       }
       for (let z = 88; z <= 172; z += 28) {
-        const x = side * (roadHalf + 1.3), pz = end * z;
+        const x = side * (roadHalf + 1.3), pz = side === 1 && end === 1 && z === 116 ? 124 : end * z;
         part(dark, x, 3.8, pz, .18, 7.6, .18);
         part(dark, x - side * 1.3, 7.55, pz, 2.8, .14, .15);
         part(warm, x - side * 2.6, 7.48, pz, .7, .08, .38);
@@ -58,8 +69,9 @@ export function createCityExtensions(parent) {
     for (let x = -28; x <= 28; x += 3) ground(paint, x, end * 80, 1.4, 3.2, -.004);
     for (const x of [-36, 36]) building(x, end * 192, 26, 22, 32, 31);
   }
+  const neonBurguer = createNeonBurguerExterior(root);
   const lights = [0, 1].map(() => { const light = new THREE.PointLight(0xffc38b, 80, 24, 2); root.add(light); return light; });
-  return { root, buildings, solids: solid, update(position) {
+  return { root, buildings, solids: [...solid, ...neonBurguer.solids], neonBurguer, update(position) {
     const sorted = lampPositions.map(p => ({ p, distance: p.distanceToSquared(position) })).sort((a, b) => a.distance - b.distance);
     lights.forEach((light, i) => { light.position.copy(sorted[i].p); light.intensity = sorted[i].distance < 900 ? 80 : 0; });
   } };

@@ -99,3 +99,26 @@
 .nk-race-panel[data-circuit="iguazu"]{--race-accent:#87ebbf;--race-award:#fff2ba;--race-muted:#c3ddcb;--race-glass-top:#174b39b8;--race-glass-bottom:#0b2530d4;--race-button:#80eac0;--race-button-end:#f0df95;--race-button-ink:#12382e}
 
 .nk-race-panel[data-circuit="caminito"]{--race-accent:#f5c852;--race-award:#fff0ba;--race-muted:#d5ddeb;--race-glass-top:#173d67b8;--race-glass-bottom:#0b1d39d4;--race-button:#ffe078;--race-button-end:#85c8ee;--race-button-ink:#0b2745}
+
+.nk-race-results>div small{display:block;margin-top:5px;color:#ffe6a3;font:800 9px system-ui;letter-spacing:.08em}
+
+/* Long translated titles and lesson summaries must fit the actual panel. */
+.neonkart .nk-end{justify-content:center;overflow:hidden}
+.neonkart .nk-race-panel{box-sizing:border-box;min-width:0;flex:0 1 610px;width:100%;max-width:610px;overflow-x:hidden}
+.nk-race-panel .nk-race-copy{flex:1;min-width:0}
+.nk-race-panel .nk-race-copy h2{white-space:normal;overflow-wrap:anywhere;line-height:1.05}
+.nk-race-topline{flex-wrap:wrap;overflow-wrap:anywhere}
+.nk-race-topline b{white-space:normal}
+.nk-race-panel .nk-race-emblem{width:84px}
+.nk-race-panel[data-circuit="tutorial"] .nk-race-copy h2{font-size:clamp(28px,4vw,44px)}
+.nk-race-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nk-race-results>div{min-width:0}.nk-race-results dd{overflow-wrap:anywhere}
+.nk-race-panel .nk-race-actions button{min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto;min-height:44px;padding:10px;line-height:1.3}
+.nk-race-panel .nk-primary>span{flex-shrink:0}
+.nk-school-result{margin:16px 0;padding:15px;background:#081c2e80;border:1px solid #c59aff44;border-radius:6px;min-width:0}
+.nk-school-result>strong{font-size:10px;letter-spacing:.1em;color:var(--race-award)}
+.nk-school-result p{font-size:12px;line-height:1.5;color:#d9d6ee;margin:8px 0}
+.nk-school-result>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:10px;line-height:1.3;margin:14px 0;color:#c6eee6}
+.nk-school-result>div span{min-width:0;overflow-wrap:anywhere}
+.nk-school-result>small{display:block;font-size:10px;line-height:1.5;color:var(--race-muted)}
+@media(max-width:620px){.nk-race-panel .nk-race-emblem{width:52px}.nk-race-panel .nk-race-hero{gap:12px}.nk-race-results dd{font-size:26px}.nk-race-results>div+div{padding-left:8px}.nk-race-panel .nk-race-actions{grid-template-columns:minmax(0,1fr)}}

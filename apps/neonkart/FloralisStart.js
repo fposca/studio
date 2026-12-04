@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { paintRallyLedSign } from './RallyLedSign.js';
 import { sampleTrack, TRACK_WIDTH } from './track.js';
 
 export function buildFloralisStart({ instanceMatrix, beam, box, plane, cylinder, geo, mesh, mat, canvas, stone, marble, dark, white, gold }) {
@@ -27,7 +28,7 @@ export function buildFloralisStart({ instanceMatrix, beam, box, plane, cylinder,
   const bolts=geo(new THREE.CylinderGeometry(1,1,1,6));
   const badge=mat(new THREE.MeshBasicMaterial({toneMapped:false,map:canvas(256,512,(c,w,h)=>{
     c.fillStyle='#13262e';c.fillRect(0,0,w,h);c.textAlign='center';c.strokeStyle='#b8ccba';c.lineWidth=4;c.strokeRect(13,13,w-26,h-26);
-    c.fillStyle='#d6c289';c.font='bold 104px Arial';c.fillText('08',w/2,145);c.fillStyle='#c8e2dc';c.font='21px Arial';c.fillText('RECOLETA',w/2,192);
+    c.fillStyle='#d6c289';c.font='bold 104px Arial';c.fillText('07',w/2,145);c.fillStyle='#c8e2dc';c.font='21px Arial';c.fillText('RECOLETA',w/2,192);
     c.fillStyle='#83c6bc';c.font='bold 23px Arial';c.fillText('RACE',w/2,330);c.fillText('CONTROL',w/2,360);
     for(let i=0;i<7;i++){c.fillStyle=i<5?'#b0e7d1':'#344e51';c.fillRect(35+i*28,420,20,9);}
   })}));
@@ -76,28 +77,8 @@ export function buildFloralisStart({ instanceMatrix, beam, box, plane, cylinder,
   }
 
   const map=canvas(3072,384,(c,w,h)=>{
-    const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#263c43');bg.addColorStop(.4,'#132b33');bg.addColorStop(1,'#07171f');
-    c.fillStyle=bg;c.fillRect(0,0,w,h);
-    c.fillStyle='#99dbd110';for(let x=8;x<w;x+=9)for(let y=8;y<h;y+=9)c.fillRect(x,y,1.5,1.5);
-    c.strokeStyle='#698b8c';c.lineWidth=3;c.strokeRect(19,19,w-38,h-38);
-    c.strokeStyle='#d6c18d';c.lineWidth=5;
-    for(const x of [21,w-21]){c.beginPath();c.moveTo(x,90);c.lineTo(x,22);c.lineTo(x+(x<w/2?80:-80),22);c.stroke();}
-    c.fillStyle='#29484c';c.fillRect(295,45,3,h-90);c.fillRect(w-455,45,3,h-90);
-    c.textAlign='left';c.fillStyle='#ddca93';c.font='bold 133px Arial';c.fillText('08',65,204);
-    c.fillStyle='#a6c5c3';c.font='25px Arial';c.fillText('RECOLETA',69,255);c.font='17px Arial';c.fillText('ARG  /  CIRCUITO',69,295);
-    c.textAlign='center';c.font='bold 153px Arial';c.shadowColor='#b3d9d849';c.shadowBlur=14;
-    const ink=c.createLinearGradient(0,100,0,240);ink.addColorStop(0,'#ffffff');ink.addColorStop(.55,'#d6e8e1');ink.addColorStop(1,'#9cb9b9');
-    c.fillStyle=ink;c.fillText('FLORALIS',w/2-30,235);c.shadowBlur=0;
-    c.font='bold 23px Arial';c.fillStyle='#d7bc82';c.fillText('GRAN PREMIO  /  BUENOS AIRES',w/2-30,76);
-    c.font='26px Arial';c.fillStyle='#9ebebc';c.fillText('PLAZA DE LAS NACIONES UNIDAS',w/2-30,301);
-    for(const side of [-1,1])for(let i=0;i<5;i++){
-      c.strokeStyle=i===4?'#e1c98a':'#3e6c70';c.lineWidth=5;const x=w/2-30+side*(690+i*37);
-      c.beginPath();c.moveTo(x,143);c.lineTo(x+side*22,183);c.lineTo(x,223);c.stroke();
-    }
-    c.textAlign='right';c.fillStyle='#e6d09b';c.font='bold 48px Arial';c.fillText('NEONKART',w-62,127);
-    c.fillStyle='#d1e7e3';c.font='28px Arial';c.fillText('SALIDA / META',w-62,176);
-    c.fillStyle='#8ab7ad';c.font='19px Arial';c.fillText('TIMING SYSTEM  /  ONLINE',w-62,214);
-    for(let i=0;i<12;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#dce8df':'#344d50';c.fillRect(w-300+i*19,252+j*20,18,19);}
+    paintRallyLedSign(c,w,h,{title:'FLORALIS',number:'07',
+      subtitle:'SALIDA / META  //  PLAZA DE LAS NACIONES UNIDAS',accent:'#b5f1e6'});
   });
   const signMaterial=mat(new THREE.MeshBasicMaterial({map,toneMapped:false})), lamps=[];
   const lensMap=canvas(128,128,(c,w,h)=>{

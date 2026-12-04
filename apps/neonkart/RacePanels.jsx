@@ -1,4 +1,7 @@
 import React from "react";
+import { CoinPerkLegend } from "./CoinPerks.jsx";
+import { getCircuitProfile } from "./kartDifficulty.js";
+import { progressionHint } from "./kartProgression.js";
 
 function HoloFrame() {
   return <svg className="nk-holo-frame" viewBox="0 0 640 480" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -22,30 +25,32 @@ function RaceEmblem({ paused, won }) {
   </div>;
 }
 
-export function RaceResultPanel({ state, onRestart, onResume, onNextCircuit, onMenu }) {
-  const paused = state.mode === "pause", won = state.mode === "win", infernal = state.circuit === "infernal", space = state.circuit === "space", cemetery = state.circuit === "cemetery", glacier = state.circuit === "glacier", iguazu = state.circuit === "iguazu", caminito = state.circuit === "caminito", floralis = state.circuit === "floralis", sevenLakes = state.circuit === "sevenLakes", puertoMadero = state.circuit === "puertoMadero", puertoMadryn = state.circuit === "puertoMadryn";
+export function RaceResultPanel({ state, onRestart, onResume, onNextCircuit, nextCircuitId, onMenu }) {
+  const paused = state.mode === "pause", won = state.mode === "win";
   const summary = state.raceSummary;
+  const profile = getCircuitProfile(state.circuit);
+  const unlocked = state.progressionResult?.unlocked;
   const format = value => Number(value || 0).toLocaleString("es-AR");
 
   return <section className={`nk-race-panel ${won ? "nk-race-won" : paused ? "nk-race-paused" : "nk-race-over"}`} data-circuit={state.circuit} role="dialog" aria-modal="true" aria-labelledby="nk-race-title">
     <div className="nk-race-glass" aria-hidden="true" />
     <HoloFrame />
-    <div className="nk-race-topline"><span><i /> NEONKART / RACE CONTROL</span><b>{puertoMadryn ? "PUERTO MADRYN / 11" : puertoMadero ? "PUERTO MADERO / 10" : sevenLakes ? "SIETE LAGOS / 09" : floralis ? "FLORALIS / 08" : caminito ? "CAMINITO / 07" : iguazu ? "CATARATAS DEL IGUAZÚ / 06" : glacier ? "GLACIAR ARGENTINO / 05" : cemetery ? "RECOLETA / 04" : space ? "ÓRBITA FINAL / 03" : infernal ? "INFRAMUNDO / 02" : "BA · 2049"}</b></div>
+    <div className="nk-race-topline"><span><i /> NEONKART / RACE CONTROL</span><b>{profile.name} / {profile.special ? "ESPECIAL" : profile.number}</b></div>
     <div className="nk-race-hero">
       <RaceEmblem paused={paused} won={won} />
       <div className="nk-race-copy">
-        <div className="nk-eyebrow">{paused ? "CARRERA EN PAUSA" : won ? "BANDERA A CUADROS" : "CARRERA FINALIZADA"}</div>
-        <h2 id="nk-race-title">{paused ? "EN PAUSA" : won ? "¡VICTORIA!" : "OTRA VUELTA"}</h2>
-        <div className="nk-race-subtitle">{paused ? "Tu lugar en la pista te espera." : won ? "PRIMER PUESTO / NEONBOY" : state.finish}</div>
+        <div className="nk-eyebrow">{state.circuit === "tutorial" && won ? "ENTRENAMIENTO COMPLETADO" : paused ? "CARRERA EN PAUSA" : state.objectiveMode === "survival" ? "DESAFIO DE COMBATE" : won ? "BANDERA A CUADROS" : "CARRERA FINALIZADA"}</div>
+        <h2 id="nk-race-title">{paused ? "EN PAUSA" : state.circuit === "tutorial" && won ? "¡LISTO PARA CORRER!" : state.objectiveMode === "survival" ? "DESAFIO TERMINADO" : won ? "¡VICTORIA!" : "OTRA VUELTA"}</h2>
+        <div className="nk-race-subtitle">{paused ? "Tu lugar en la pista te espera." : state.circuit === "tutorial" && won ? `${state.tutorial?.completed || 0}/${state.tutorial?.total || 7} lecciones completadas. La 9 de Julio ya te espera.` : won ? "PRIMER PUESTO / NEONBOY" : state.finish}</div>
       </div>
     </div>
     <div className="nk-finish-stripe" aria-hidden="true" />
     <dl className="nk-race-results">
       <div><dt>TIEMPO TOTAL</dt><dd>{state.time.toFixed(1)}<span>s</span></dd></div>
-      <div><dt>MONEDAS</dt><dd>{state.coins || 0}<span>/{state.totalCoins ?? 0}</span></dd></div>
+      <div><dt>MONEDAS</dt><dd>{state.coins || 0}<span>/{state.totalCoins ?? 0}</span></dd>{state.combat?.active && <small>DESAFIO / {state.combat.kills} BAJAS</small>}</div>
       <div><dt>{won ? "TOTAL" : "PUNTOS"}</dt><dd>{format(won && summary ? summary.total : state.score)}</dd></div>
     </dl>
-    {won && summary && <div className="nk-race-score-detail" aria-label="Desglose de la puntuaci\u00f3n final">
+    {won && summary && state.circuit !== "tutorial" && <div className="nk-race-score-detail" aria-label="Desglose de la puntuaci\u00f3n final">
       <div className="nk-race-score-formula">
         <span>PISTA <b>{format(summary.trackPoints)}</b></span>
         <span>TIEMPO <b>+{format(summary.speedBonus)}</b></span>
@@ -58,16 +63,24 @@ export function RaceResultPanel({ state, onRestart, onResume, onNextCircuit, onM
         <span>{"Puesto hist\u00f3rico: " + summary.place + " / " + summary.plays}</span>
       </div>
     </div>}
+    {state.combat?.active && <div className="nk-race-progression"><strong>COLECCION {state.collectibles?.count || 0}/{state.collectibles?.total || 15}</strong><span>{state.combat.completed ? "Objetivo del circuito completado y objeto guardado." : "El objeto del circuito requiere completar todas las etapas."}</span><small>Posters disponibles: {state.collectibles?.posters || 0}/3</small></div>}
+    {state.circuit === "tutorial" ? <div className="nk-school-result">
+      <strong>{won ? "TU RECORRIDO POR LA ESCUELA" : "APRENDÉ A TU RITMO"}</strong>
+      <p>{won ? "Conducción, cámaras, objetos, combate a pie, misiones y NeonBurguer." : "Continuá la lección donde la dejaste. No hay límite de tiempo."}</p>
+      {won && <div>{state.tutorial?.steps.map(step => <span key={step.id}>{step.done ? "✓" : "○"} {step.title}</span>)}</div>}
+      <small>Practicar no gasta reservas ni altera tu racha. Las compras del local sí descuentan monedas y quedan guardadas.</small>
+    </div> : <CoinPerkLegend perks={state.coinPerks}/>} 
+    {state.circuit !== "tutorial" && <div className="nk-race-progression" role="status"><strong>{unlocked ? `¡${getCircuitProfile(unlocked).name} DESBLOQUEADO!` : !paused && !won && state.objectiveMode !== "survival" ? "RACHA INTERRUMPIDA" : "TU PROGRESO"}</strong><span>{progressionHint(state.progression)}</span><small>{paused ? "Reiniciar o volver al menú corta la racha." : unlocked === "space" ? "Conseguí otras 5 victorias seguidas para abrir el Infierno." : "Los circuitos desbloqueados quedan disponibles."}</small></div>}
     <div className="nk-race-actions">
       <button className="nk-primary" type="button" onClick={paused ? onResume : onRestart}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d={paused ? "m9 5 10 7-10 7Z" : "M4 10a8 8 0 1 1 1 7M4 4v6h6"} /></svg>
-        {paused ? "CONTINUAR" : "REINICIAR CARRERA"}<span>↗</span>
+        {paused ? "CONTINUAR" : state.circuit === "tutorial" ? "REPETIR ESCUELA" : "REINICIAR CARRERA"}<span>↗</span>
       </button>
       {paused && <button className="nk-secondary" type="button" onClick={onRestart}>REINICIAR CARRERA</button>}
-      {won && !puertoMadryn && <button className="nk-secondary nk-next-circuit" type="button" onClick={onNextCircuit}>SIGUIENTE NIVEL / {puertoMadero ? "PUERTO MADRYN" : sevenLakes ? "PUERTO MADERO" : floralis ? "SIETE LAGOS" : caminito ? "FLORALIS" : iguazu ? "CAMINITO" : glacier ? "CATARATAS DEL IGUAZÚ" : cemetery ? "GLACIAR ARGENTINO" : space ? "RECOLETA" : infernal ? "ÓRBITA FINAL" : "INFRAMUNDO"} <span>→</span></button>}
+      {won && nextCircuitId && <button className="nk-secondary nk-next-circuit" type="button" onClick={onNextCircuit}>{unlocked ? "PROBAR" : "SIGUIENTE NIVEL"} / {getCircuitProfile(nextCircuitId).name} <span>→</span></button>}
       <button className="nk-secondary nk-main-menu" type="button" onClick={onMenu} aria-label="Volver al menú principal y elegir circuito">MENÚ PRINCIPAL <span>⌂</span></button>
     </div>
-    <footer className="nk-race-footer"><span>{puertoMadryn ? "CIRCUITO 11 / PUERTO MADRYN" : puertoMadero ? "CIRCUITO 10 / PUERTO MADERO" : sevenLakes ? "CIRCUITO 09 / SIETE LAGOS" : floralis ? "CIRCUITO 08 / FLORALIS" : caminito ? "CIRCUITO 07 / CAMINITO" : iguazu ? "CIRCUITO 06 / CATARATAS DEL IGUAZÚ" : glacier ? "CIRCUITO 05 / GLACIAR ARGENTINO" : cemetery ? "CIRCUITO 04 / RECOLETA" : space ? "CIRCUITO 03 / ÓRBITA FINAL" : infernal ? "CIRCUITO 02 / INFRAMUNDO" : "CIRCUITO 01 / 9 DE JULIO"}</span><span>{paused ? "EN ESPERA" : "FIN DE TRANSMISIÓN"} <i /></span></footer>
+    <footer className="nk-race-footer"><span>{state.circuit === "tutorial" ? "TUTORIAL" : profile.special ? "ESPECIAL" : `NIVEL ${profile.number}`} / {profile.name}</span><span>{paused ? "EN ESPERA" : "FIN DE TRANSMISIÓN"} <i /></span></footer>
   </section>;
 }
 

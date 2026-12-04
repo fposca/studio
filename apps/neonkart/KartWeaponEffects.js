@@ -45,10 +45,13 @@ class ParticleLayer {
             color=mix(vec3(.07,.33,.46),vec3(.52,.84,.92),rim)+vec3(highlight)*1.3;
             alpha=(.36+rim*.46+highlight*.3)*(1.-smoothstep(.88,1.,r))*fade;
           }else if(kind<4.5){alpha=(1.-smoothstep(0.,1.,length(q)))*.13*fade;color=vec3(.67,.87,.93);
-          }else{float r=dot(q,q);if(r>1.)discard;float z=sqrt(1.-r);
+          }else if(kind<5.5){float r=dot(q,q);if(r>1.)discard;float z=sqrt(1.-r);
             float shine=pow(max(0.,dot(vec3(q,z),normalize(vec3(-.4,.6,1.)))),30.);
             color=mix(vec3(.035,.13,.003),vec3(.4,.75,.025),z)+vec3(.65,.9,.28)*shine;
-            alpha=(1.-smoothstep(.83,1.,r))*.92*fade;}
+            alpha=(1.-smoothstep(.83,1.,r))*.92*fade;
+          }else{float r=dot(q,q);if(r>1.)discard;
+            float grain=fbm(q*4.+seed);color=mix(vec3(.72,.85,.94),vec3(1.),grain);
+            alpha=(1.-smoothstep(.57,1.,r))*(.65+grain*.25)*fade;}
           if(alpha<.005)discard;gl_FragColor=vec4(color,alpha);
           #include <colorspace_fragment>
         }`,
@@ -66,7 +69,7 @@ class ParticleLayer {
       if (p.life <= 0) { this.particles.splice(i, 1); continue; }
       p.p.addScaledVector(p.v, dt);
       if (p.kind === 5 && p.p.y < .055) { p.p.y = .055; p.v.multiplyScalar(0); p.life = Math.min(p.life, .2); }
-      p.v.y += dt * (p.kind === 3 || p.kind === 5 ? -9.8 : p.kind === 1 ? -3 : p.kind === 0 ? 1.2 : .4);
+      p.v.y += dt * (p.kind === 3 || p.kind === 5 ? -9.8 : p.kind === 6 ? -5.5 : p.kind === 1 ? -3 : p.kind === 0 ? 1.2 : .4);
     }
     // Compaction can move particles into earlier slots; write the packed list once.
     for (let i = 0; i < this.particles.length; i++) {
@@ -106,23 +109,30 @@ export class KartWeaponEffects {
     });
     this.waterMaterial = new THREE.MeshPhysicalMaterial({ color: 0x6ec3dc, metalness: .28, roughness: .09,
       clearcoat: 1, clearcoatRoughness: .06, transparent: true, opacity: .7 });
+    this.waterRing = new THREE.TorusGeometry(.25, .018, 6, 32);
+    this.waterGlow = new THREE.MeshBasicMaterial({ color: 0x8af9ff, transparent: true, opacity: .68,
+      depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
     this.light = new THREE.PointLight(0xff801f, 0, 7, 2); this.root.add(this.light);
     this.position = new THREE.Vector3(); this.velocity = new THREE.Vector3(); this.trailLight = new THREE.Vector3(); this.trailLightLife = 0;
   }
   createProjectile(type, direction) {
     const group = new THREE.Group(); group.name = type === "fire" ? "Turbulent flame" : "Water jet";
     if (type === "fire") group.add(new THREE.Mesh(this.fireGeometry, this.fireMaterial));
-    else for (let i = 0; i < 3; i++) {
-      const drop = new THREE.Mesh(this.waterGeometry, this.waterMaterial);
-      drop.scale.set(.16 - i * .025, .16 - i * .025, .54 - i * .09); drop.position.z = -i * .48;
-      group.add(drop);
+    else {
+      for (let i = 0; i < 3; i++) {
+        const drop = new THREE.Mesh(this.waterGeometry, this.waterMaterial);
+        drop.scale.set(.26 - i * .055, .26 - i * .055, .56 - i * .1); drop.position.z = -i * .42; group.add(drop);
+        const ring = new THREE.Mesh(this.waterRing, this.waterGlow); ring.position.z = -.18 - i * .4;
+        ring.scale.setScalar(1 - i * .18); group.add(ring);
+      }
+      const core = new THREE.Mesh(this.waterGeometry, this.waterGlow); core.scale.set(.11, .11, .48); group.add(core);
     }
     group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), direction); return group;
   }
   trail(shot, previous, dt) {
     if (dt <= 0) return;
     const fire = shot.type === "fire", distance = previous.distanceTo(shot.mesh.position);
-    const count = Math.min(16, Math.max(1, Math.ceil(distance / (fire ? .23 : .14))));
+    const count = Math.min(shot.type === "snow" ? 8 : 16, Math.max(1, Math.ceil(distance / (fire ? .23 : shot.type === "snow" ? .26 : .14))));
     for (let i = 0; i < count; i++) {
       this.position.copy(previous).lerp(shot.mesh.position, (i + .5) / count);
       this.velocity.copy(shot.direction).multiplyScalar(-1.5);
@@ -131,6 +141,10 @@ export class KartWeaponEffects {
         this.hot.emit(this.position, this.velocity, 0, .25 + Math.random() * .18, .65 + Math.random() * .35, 1.8);
         if (i % 3 === 0) { this.velocity.y += 1.8; this.hot.emit(this.position, this.velocity, 1, .36, .13); }
         if (i % 4 === 0) this.soft.emit(this.position, this.velocity, 2, .55, .5);
+      } else if (shot.type === "snow") {
+        this.velocity.x += (Math.random() - .5) * 2; this.velocity.y += Math.random() * 1.5;
+        this.velocity.z += (Math.random() - .5) * 2;
+        this.soft.emit(this.position, this.velocity, 6, .32 + Math.random() * .22, .12 + Math.random() * .14);
       } else {
         this.velocity.x += (Math.random() - .5) * 2; this.velocity.y += Math.random(); this.velocity.z += (Math.random() - .5) * 2;
         this.soft.emit(this.position, this.velocity, 3, .22 + Math.random() * .2, .1 + Math.random() * .12, 1.9, Math.random());
@@ -139,6 +153,18 @@ export class KartWeaponEffects {
     }
     if (fire) { this.trailLight.copy(shot.mesh.position); this.trailLightLife = .1; }
   }
+  lateralJet(origin, direction, length, power = 1) {
+    if (length < .2 || power <= 0) return;
+    for (let i = 0; i < 6; i++) {
+      const distance = (i + Math.random()) / 6 * length * .87;
+      this.position.copy(origin).addScaledVector(direction, distance);
+      this.position.y += (Math.random() - .5) * .12 * distance;
+      this.velocity.copy(direction).multiplyScalar(.8); this.velocity.y = .5 + Math.random();
+      this.hot.emit(this.position, this.velocity, 0, .18 + Math.random() * .15, (.3 + distance * .12) * power, 1.5);
+      if (i % 2 === 0) this.hot.emit(this.position, this.velocity, 1, .24, .07 + Math.random() * .05);
+      if (i === 5) this.soft.emit(this.position, this.velocity, 2, .38, .5);
+    }
+  }
   impact(position, type) {
     for (let i = 0; i < 34; i++) {
       const a = Math.random() * Math.PI * 2, power = 2 + Math.random() * 5;
@@ -146,10 +172,23 @@ export class KartWeaponEffects {
       if (type === "fire") {
         this.hot.emit(position, this.velocity, i % 3 ? 1 : 0, .35 + Math.random() * .4, i % 3 ? .11 : .65, i % 3 ? 1.5 : 2);
         if (i % 5 === 0) this.soft.emit(position, this.velocity.clone().multiplyScalar(.25), 2, .75, .7);
+      } else if (type === "snow") {
+        this.soft.emit(position, this.velocity, 6, .42 + Math.random() * .36, .13 + Math.random() * .18);
+        if (i % 4 === 0) this.soft.emit(position, this.velocity.clone().multiplyScalar(.35), 6, .7, .33);
       } else {
         this.soft.emit(position, this.velocity, 3, .35 + Math.random() * .4, .08 + Math.random() * .13, 1.8, a);
         if (i % 5 === 0) this.soft.emit(position, this.velocity.clone().multiplyScalar(.3), 4, .5, .9);
       }
+    }
+  }
+  kickImpact(position, heading) {
+    // A short contact burst reads in both camera views, without an explosion.
+    for (let i = 0; i < 12; i++) {
+      const angle = i * Math.PI * 2 / 12, power = .7 + Math.random() * 1.6;
+      this.velocity.set(Math.cos(angle) * power + Math.sin(heading) * .6,
+        Math.sin(angle) * power + .4, Math.sin(angle * 2) * .6 + Math.cos(heading) * .6);
+      this.hot.emit(position, this.velocity, 1, .13 + Math.random() * .12, .045 + Math.random() * .025, 1.7, angle);
+      if (i % 3 === 0) this.soft.emit(position, this.velocity.clone().multiplyScalar(.3), 4, .28, .28);
     }
   }
   greenImpact(position, heading, strength = 1) {
@@ -186,5 +225,5 @@ export class KartWeaponEffects {
     this.hot.update(dt); this.soft.update(dt);
   }
   reset() { this.hot.reset(); this.soft.reset(); this.burning.clear(); this.time.value = 0; this.light.intensity = 0; this.trailLightLife = 0; }
-  dispose() { this.reset(); this.hot.dispose(); this.soft.dispose(); this.fireGeometry.dispose(); this.waterGeometry.dispose(); this.fireMaterial.dispose(); this.waterMaterial.dispose(); this.root.removeFromParent(); }
+  dispose() { this.reset(); this.hot.dispose(); this.soft.dispose(); this.fireGeometry.dispose(); this.waterGeometry.dispose(); this.fireMaterial.dispose(); this.waterMaterial.dispose(); this.waterRing.dispose(); this.waterGlow.dispose(); this.root.removeFromParent(); }
 }

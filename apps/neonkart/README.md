@@ -25,7 +25,7 @@ Para la web, cada circuito tiene una captura ligera de su propio escenario 3D co
 - Arrastrar sobre la pista con mouse o dedo: rotar la cÃ¡mara en 360 grados. Rueda del mouse: zoom.
 - V o el botÃ³n de cÃ¡mara: interior y seguimiento desde atrÃ¡s. En la vista interior, arrastrar permite mirar a los lados; C o Centrar vuelve a mirar al frente. En vistas exteriores, C restaura el seguimiento.
 - La cÃ¡mara mantiene las proporciones de la ventana desde el primer fotograma y se retrae ante edificios y el arco de largada.
-- En pantallas tÃ¡ctiles, la flecha superior de la ruedita acelera y el giro se hace inclinÃ¡ndola a los lados. A la derecha quedan FRENO, SALTO y el arma.
+- En pantallas tÃ¡ctiles, la flecha superior de la ruedita acelera y el giro se hace inclinÃ¡ndola a los lados. La flecha inferior frena; a la derecha quedan SALTO y el arma, con botones más grandes.
 - Circuito de aproximadamente 709 metros y 16 metros de ancho, con rectas extendidas y curvas norte y sur. Los cinco puntos de control impiden completar una vuelta usando el recorrido corto anterior.
 - Tres vueltas al circuito. El kart tiene tres puntos de energÃ­a. Una embestida entrante de un rival o una bomba de Saladino quita energÃ­a. Chocar por cuenta propia contra la pista, alcanzar a otro kart o atropellar peatones no quita vida. Solo un choque fuerte contra la pared deja mareado al conductor. Atropellar al viejo o a Saladino suma 100 puntos; el peatÃ³n veloz en silla de ruedas suma 200.
 - El peatÃ³n usa las animaciones `viejo-caminando`, `viejo-respirando` y `viejo-cae`; tras el impacto sale despedido y desaparece.
@@ -57,7 +57,7 @@ Hay 18 cajas sobre el piso, distribuidas en seis filas del circuito. PasÃ¡ por
 
 F o DISPARAR utiliza una carga; mantenerlo apretado no gasta las siguientes. Las armas se acumulan por tipo: recoger otra caja suma sus cargas y conserva las anteriores. La nueva arma se equipa automÃ¡ticamente; Q o los iconos del arsenal permiten cambiarla. Al agotar un arma, el juego equipa otra disponible. Los impactos a distancia dan 100 puntos, activan la caÃ­da/desapariciÃ³n del peatÃ³n y no daÃ±an al jugador. Los proyectiles se detienen en los bordes de la pista. La pausa congela duraciones y proyectiles; reiniciar limpia todos los premios y efectos.
 
-El HUD indica el arma equipada, las cargas acumuladas de cada tipo y el tiempo de turbo; el botÃ³n tÃ¡ctil aparece encima del freno. Incluye efectos visuales y sonidos procedurales diferenciados. Las cajas y efectos pertenecen solo a NeonKart.
+El HUD indica el arma equipada, las cargas acumuladas de cada tipo y el tiempo de turbo; el botÃ³n tÃ¡ctil aparece junto al salto. Incluye efectos visuales y sonidos procedurales diferenciados. Las cajas y efectos pertenecen solo a NeonKart.
 
 La minicÃ¡mara superior izquierda muestra a NeonBoy de frente en ambas vistas principales. Usa el modelo real animado y el entorno de la carrera, con una captura de hasta 384 px a 20 fps, sin duplicar los modelos. Los otros corredores y peatones se excluyen de esa toma para que no tapen su cara. Se restaura la visibilidad y el estado del renderizador antes del siguiente fotograma principal. El recuadro se adapta al tamaÃ±o de pantalla y se congela con la pausa.
 

@@ -1,9 +1,10 @@
 import * as THREE from 'three';
+import { paintRallyLedSign } from './RallyLedSign.js';
 import { sampleTrack, TRACK_WIDTH } from './track.js';
 import { harborAssembly } from './HarborStreetGeometry.js';
 
 export function createHarborStartGate({root,geo,mat,canvas,maps,identity={}}) {
-  const theme={number:'10',title:'PUERTO MADERO',region:'BUENOS AIRES',subtitle:'CIRCUITO DE LOS DIQUES  /  PUENTE DE LA MUJER',surfaceHeight:0,steel:0x263946,accent:0x62cad2,emissiveAccent:0x42bac4,...identity};
+  const theme={number:'09',title:'PUERTO MADERO',region:'BUENOS AIRES',subtitle:'CIRCUITO DE LOS DIQUES  /  PUENTE DE LA MUJER',surfaceHeight:0,steel:0x263946,accent:0x62cad2,emissiveAccent:0x42bac4,...identity};
   const at=sampleTrack(0),group=new THREE.Group();
   group.name=`${theme.title} / pórtico de acero con estructura y semáforo`;
   group.position.copy(at.position);group.rotation.y=at.heading;root.add(group);
@@ -15,8 +16,9 @@ export function createHarborStartGate({root,geo,mat,canvas,maps,identity={}}) {
   const blue=mat(new THREE.MeshStandardMaterial({color:theme.accent,emissive:theme.emissiveAccent,emissiveIntensity:.38,metalness:.25,roughness:.32}));
   const lampGlass=mat(new THREE.MeshStandardMaterial({color:0xffebc1,emissive:0xffe2a2,emissiveIntensity:.5,roughness:.35}));
   const a=harborAssembly(geo),half=TRACK_WIDTH/2+2.85,span=half*2;
-  function plaque(texture,w,h,x,y,z,back=false){
-    const panel=new THREE.Mesh(geo(new THREE.PlaneGeometry(w,h)),mat(new THREE.MeshStandardMaterial({map:texture,roughness:.6,metalness:.05})));
+  function plaque(texture,w,h,x,y,z,back=false,lit=false){
+    const material=lit?new THREE.MeshBasicMaterial({map:texture,toneMapped:false}):new THREE.MeshStandardMaterial({map:texture,roughness:.6,metalness:.05});
+    const panel=new THREE.Mesh(geo(new THREE.PlaneGeometry(w,h)),mat(material));
     panel.name=`Señalética del pórtico / ${theme.title}`;panel.position.set(x,y,z);if(back)panel.rotation.y=Math.PI;group.add(panel);
   }
   const hazard=canvas(256,128,(c,w,h)=>{
@@ -87,18 +89,10 @@ export function createHarborStartGate({root,geo,mat,canvas,maps,identity={}}) {
   for(let x=-half;x<half;x+=3.75)a.box(steel,x,7.65,-1.14,.055,1.55,.12);
   a.box(steel,0,8.68,0,span+1.9,.13,2.9);
   const board=canvas(2048,256,(c,w,h)=>{
-    const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#163644');bg.addColorStop(.48,'#102833');bg.addColorStop(1,'#0a1c29');c.fillStyle=bg;c.fillRect(0,0,w,h);
-    c.strokeStyle='#5e8289';c.lineWidth=2;c.strokeRect(10,10,w-20,h-20);
-    c.strokeStyle='#ffffff07';c.lineWidth=1;for(let x=20;x<w;x+=12){c.beginPath();c.moveTo(x,0);c.lineTo(x-70,h);c.stroke();}
-    c.fillStyle='#b2d8dc';c.font='bold 25px Arial';c.textAlign='left';c.fillText('NEONKART / GRAND PRIX',55,53);
-    c.font='900 110px Arial';c.fillStyle='#f1dfad';c.fillText(theme.number,55,172);c.font='bold 21px Arial';c.fillStyle='#a5c6cc';c.fillText(theme.region,55,214);
-    c.textAlign='center';c.font='900 113px Arial';c.fillStyle='#f1f4e9';c.fillText(theme.title,w/2,151);
-    c.font='bold 27px Arial';c.fillStyle='#9bced3';c.fillText(theme.subtitle,w/2,212);
-    c.textAlign='right';c.font='bold 34px Arial';c.fillStyle='#e1cf97';c.fillText('SALIDA / META',w-55,74);
-    for(let row=0;row<3;row++)for(let col=0;col<10;col++)if((row+col)%2===0){c.fillStyle='#dbe5dd';c.fillRect(w-285+col*23,110+row*23,23,23);}
-    c.font='bold 20px Arial';c.fillStyle='#abc5ca';c.fillText('03 VUELTAS',w-55,215);
+    paintRallyLedSign(c,w,h,{title:theme.title,number:theme.number,
+      subtitle:'SALIDA / META  //  '+theme.subtitle,accent:new THREE.Color(theme.accent).getStyle()});
   });
-  plaque(board,span+.95,1.51,0,7.67,1.18);plaque(board,span+.95,1.51,0,7.67,-1.18,true);
+  plaque(board,span+.95,1.51,0,7.67,1.18,false,true);plaque(board,span+.95,1.51,0,7.67,-1.18,true,true);
   // Warm floodlight banks have separate housings, lenses and brackets.
   for(const x of [-12,-6,6,12]){
     a.beam(silver,[x,6.8,0],[x,6.48,0],.055);

@@ -1,4 +1,5 @@
-﻿import * as THREE from 'three';
+import * as THREE from 'three';
+import { paintRallyLedSign } from './RallyLedSign.js';
 import { sampleTrack, TRACK_LENGTH, TRACK_WIDTH } from './track.js';
 
 // All small parts enter shared, spatially culled batches owned by the scenery.
@@ -336,27 +337,8 @@ export function buildCaminitoStart({ begin, put, block, beam, g, m, canvas, mat,
     block(m.iron,x,8.1,0,.1,.13,1.64);
   }
   const map=canvas(3072,224,(c,w,h)=>{
-    const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#11354e');bg.addColorStop(.55,'#102a41');bg.addColorStop(1,'#0c192c');
-    c.fillStyle=bg;c.fillRect(0,0,w,h);
-    c.strokeStyle='#81cbd12b';c.lineWidth=1;
-    for(let x=0;x<w;x+=24){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}
-    for(let y=0;y<h;y+=24){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
-    c.fillStyle='#e9bd3d';c.fillRect(0,0,12,h);c.fillRect(w-12,0,12,h);c.fillRect(28,12,w-56,3);
-    c.strokeStyle='#73d7df';c.lineWidth=2;c.strokeRect(23,23,w-46,h-46);
-    c.textAlign='left';c.fillStyle='#f7d165';c.font='bold 111px Arial';c.fillText('07',65,144);
-    c.font='22px Arial';c.fillStyle='#9cc1cd';c.fillText('GRAN PREMIO',67,181);
-    c.fillStyle='#6a9cae';c.fillRect(278,48,2,130);
-    c.font='bold 31px Arial';c.fillStyle='#c7dfe1';c.fillText('NEONKART',350,107);
-    c.font='20px Arial';c.fillStyle='#8fb6bf';c.fillText('CIRCUITO URBANO',350,145);
-    c.textAlign='center';c.fillStyle='#fff0c4';c.font='bold 137px Arial';c.fillText('CAMINITO',w/2,148);
-    c.fillStyle='#83d5df';c.font='bold 25px Arial';c.fillText('LA BOCA  ·  BUENOS AIRES',w/2,189);
-    c.textAlign='right';c.fillStyle='#f3cf6b';c.font='bold 35px Arial';c.fillText('SALIDA / META',w-66,101);
-    c.font='23px Arial';c.fillStyle='#9bc6d4';c.fillText('03 VUELTAS',w-66,140);
-    for(let i=0;i<12;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#d8e0dc':'#253c49';c.fillRect(w-271+i*17,159+j*16,16,15);}
-    for(const side of [-1,1])for(let i=0;i<7;i++){
-      c.fillStyle=['#d6ac39','#56c6d7','#d05b51','#629b69'][i%4];
-      c.fillRect(w/2+side*(700+i*37),79,13,64);
-    }
+    paintRallyLedSign(c,w,h,{title:'CAMINITO',number:'06',
+      subtitle:'SALIDA / META  //  LA BOCA / BUENOS AIRES',accent:'#8de7f1'});
   });
   const sign=mat(new THREE.MeshBasicMaterial({map,toneMapped:false}));
   // A separate front/back surface keeps the lettering readable from both sides.

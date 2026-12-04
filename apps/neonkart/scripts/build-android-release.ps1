@@ -1,4 +1,4 @@
-param([switch]$SkipWeb)
+param([switch]$SkipWeb, [switch]$LocalTest)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $workspaceRoot = (Resolve-Path (Join-Path $projectRoot '../..')).Path
@@ -9,7 +9,8 @@ if (-not (Test-Path -LiteralPath $keytool)) { throw 'No se encontro Java con key
 if (-not (Test-Path -LiteralPath $env:ANDROID_HOME)) { throw 'No se encontro Android SDK.' }
 
 $version = (Get-Content (Join-Path $projectRoot 'package.json') -Raw | ConvertFrom-Json).version
-$destination = Join-Path $workspaceRoot "release-assets/neonkart-v$version-android-release.apk"
+$artifactKind = if ($LocalTest) { "local-test" } else { "release" }
+$destination = Join-Path $workspaceRoot "release-assets/neonkart-v$version-android-$artifactKind.apk"
 if (Test-Path -LiteralPath $destination) { throw "El APK ya existe y no se sobrescribira: $destination" }
 
 Push-Location $projectRoot

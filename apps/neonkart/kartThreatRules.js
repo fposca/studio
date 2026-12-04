@@ -22,18 +22,18 @@ export function advanceWitchAttack(s,dt,distance){
   if(s.elapsed>=2.66){s.phase='patrol';s.cooldown=5.5;return 'recover';}
   return null;
 }
-export function newPoliceState(){return {phase:'idle',health:POLICE_HITS_TO_DEFEAT,fastTime:0,cooldown:0,age:0,recover:0,attackIn:2.5,shotIn:3.2,escapeTime:0,hits:new Set()};}
+export function newPoliceState(maxHealth=POLICE_HITS_TO_DEFEAT){return {phase:'idle',health:maxHealth,maxHealth,fastTime:0,cooldown:0,age:0,recover:0,attackIn:2.5,shotIn:3.2,escapeTime:0,hits:new Set()};}
 export function advancePoliceTrigger(s,dt,speed,ready=true){
   if(dt<=0||s.phase!=='idle'||!ready)return false;
   s.cooldown=Math.max(0,s.cooldown-dt);
   if(s.cooldown>0){s.fastTime=0;return false;}
   s.fastTime=speed>=POLICE_TRIGGER_SPEED?s.fastTime+dt:0;
   if(s.fastTime<POLICE_TRIGGER_SECONDS)return false;
-  Object.assign(s,{phase:'chase',health:POLICE_HITS_TO_DEFEAT,fastTime:0,age:0,recover:0,attackIn:2.5,shotIn:3.2,escapeTime:0});s.hits.clear();return true;
+  Object.assign(s,{phase:'chase',health:s.maxHealth??POLICE_HITS_TO_DEFEAT,fastTime:0,age:0,recover:0,attackIn:2.5,shotIn:3.2,escapeTime:0});s.hits.clear();return true;
 }
-export function damagePolice(s,token){
+export function damagePolice(s,token,damage=1){
   if(s.phase==='idle'||s.phase==='down'||s.health<=0||s.hits.has(token))return false;
-  s.hits.add(token);s.health=Math.max(0,s.health-1);s.recover=1.15;s.attackIn=2.5;
+  s.hits.add(token);s.health=Math.max(0,s.health-damage);s.recover=1.15;s.attackIn=2.5;
   s.phase=s.health===0?'down':'recover';return true;
 }
 export function forwardTrackGap(from,to,length){let gap=(to-from)%1;if(gap>.5)gap-=1;if(gap<-.5)gap+=1;return gap*length;}

@@ -5,13 +5,14 @@ import { bombFlight } from './kartCrowdRules.js';
 export class KartFireBombs {
   constructor(scene, effects, { onHit, onSound }) {
     this.effects = effects; this.onHit = onHit; this.onSound = onSound;
-    this.root = new THREE.Group(); this.root.name = 'Saladino / bombas de fuego'; scene.add(this.root);
+    this.root = new THREE.Group(); this.root.name = 'Enemigos / bombas de fuego'; scene.add(this.root);
     this.bombs = []; this.charges = new Map(); this.previous = new THREE.Vector3(); this.next = new THREE.Vector3();
     this.ringGeometry = new THREE.RingGeometry(2.4, 2.65, 48);
     this.markerMaterial = new THREE.MeshBasicMaterial({color:0xff723d,transparent:true,opacity:.7,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
     this.explosions = [];
   }
   launchPosition(actor, target) {
+    actor.holder.updateMatrixWorld(true);
     const point = actor.holder.position.clone();
     const direction = target.clone().sub(point); direction.y = 0; direction.normalize();
     if (actor.throwHand) actor.throwHand.getWorldPosition(point);

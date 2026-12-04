@@ -77,7 +77,7 @@
 @media(max-width:620px) {
   .nk-threat-stack { top:250px; }
   .neonkart.nk-has-threat { --threat-top:250px; }
-  .nk-flash { top:250px; }
+
 }
 @media(max-height:420px) and (min-width:621px) {
   .nk-item-card { gap:5px; padding:8px; }

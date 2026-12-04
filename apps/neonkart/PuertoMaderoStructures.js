@@ -108,6 +108,7 @@ export function buildHarborArchitecture({root,geo,mat,canvas,maps,rand,boxGeo,cy
     c.fillStyle='#d0c2a544';c.fillRect(25,30,68,h-40);c.fillStyle='#cce5e522';c.beginPath();c.moveTo(0,0);c.lineTo(155,0);c.lineTo(60,h);c.lineTo(0,h);c.fill();
   });
   const glass=mat(new THREE.MeshStandardMaterial({map:windowMap,color:0xa9cbd0,roughness:.24,metalness:.5,side:THREE.DoubleSide}));
+  const litGlass=mat(new THREE.MeshStandardMaterial({map:windowMap,color:0xf1d6ac,emissive:0x9f703e,emissiveIntensity:.5,roughness:.3,metalness:.24,side:THREE.DoubleSide}));
   const outer=archShape(),hole=archShape(.19);outer.holes.push(new THREE.Path(hole.getPoints(24)));
   const frameGeo=geo(new THREE.ExtrudeGeometry(outer,{depth:.32,bevelEnabled:false,curveSegments:6,steps:1}));
   const paneGeo=geo(new THREE.ShapeGeometry(archShape(.18),8));
@@ -136,7 +137,7 @@ export function buildHarborArchitecture({root,geo,mat,canvas,maps,rand,boxGeo,cy
     for(let floor=0;floor<floors;floor++)for(let col=-3;col<=3;col++){
       const y=6.1+floor*3.65,zz=z+col*4.3,angle=-side*Math.PI/2;
       inst(shadeGeo,recess,front-side*.06,y,zz,1.1,1.04,1,angle);
-      inst(paneGeo,glass,front-side*.1,y,zz,.88,.92,1,angle);
+      inst(paneGeo,(row+floor+col)%4===0?litGlass:glass,front-side*.1,y,zz,.88,.92,1,angle);
       inst(frameGeo,sandstone,front-side*.22,y,zz,1,1,1,angle);
       inst(boxGeo,dark,front-side*.13,y-.15,zz,.13,2.75,.08);
       inst(boxGeo,dark,front-side*.14,y-.25,zz,.14,.08,1.8);

@@ -1,0 +1,49 @@
+.nk-shop-discovery{position:absolute;z-index:17;right:22px;bottom:190px;width:320px;box-sizing:border-box;padding:16px 18px 18px;border:1px solid #f2ce6e99;border-top:2px solid #ffd563;border-radius:12px 4px 12px 4px;background:linear-gradient(145deg,#192731f5,#0b1421f7);box-shadow:0 12px 36px #0006;pointer-events:none;color:#edf9fa;font-family:system-ui,sans-serif;overflow:hidden;animation:nk-shop-discovery-in .25s ease-out}
+.nk-shop-discovery-heading{display:flex;align-items:center;gap:7px;color:#f5d68a;font-size:9px;font-weight:800;letter-spacing:.12em}
+.nk-shop-discovery-heading>i{width:5px;height:5px;border-radius:50%;background:#8aefcf;box-shadow:0 0 8px #8aefcf88}
+.nk-shop-discovery>img{display:block;width:174px;height:auto;margin:12px 0 9px}
+.nk-shop-discovery>strong{display:block;font-size:19px;line-height:1.2;color:#fff}
+.nk-shop-discovery>p{margin:8px 0 12px;font-size:12px;line-height:1.5;color:#c6d9e0}
+.nk-shop-discovery-route{display:flex;gap:10px;padding:10px 0;border-top:1px solid #94ced529;border-bottom:1px solid #94ced529}
+.nk-shop-discovery-route>span{font-size:27px;line-height:1;color:#8febd4}
+.nk-shop-discovery-route>div{display:grid;gap:4px}
+.nk-shop-discovery-route b{font-size:10px;letter-spacing:.04em;color:#99f2de}
+.nk-shop-discovery-route div>span{font-size:11px;line-height:1.4;color:#d8e6e9}
+.nk-shop-discovery-controls{margin:11px 0 8px;font-size:10px;line-height:1.8;color:#f5dfa4}
+.nk-shop-discovery-controls kbd{padding:1px 5px;border:1px solid #e8ce7966;border-radius:3px;background:#f5dc7d10;font:800 10px system-ui}
+.nk-shop-discovery-controls i{display:inline-block;width:8px}
+.nk-shop-discovery>small{display:block;font-size:9px;line-height:1.4;color:#a0b7c5}
+.nk-shop-discovery-time{position:absolute;bottom:0;left:0;right:0;height:2px;background:#8aefcf22}
+.nk-shop-discovery-time>i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#ed69b3,#ffdd6c);transform-origin:left;transition:transform .15s linear}
+@keyframes nk-shop-discovery-in{from{opacity:0;translate:12px 0}to{opacity:1;translate:0 0}}
+@media(max-width:1100px){.nk-shop-discovery{right:14px;width:282px;padding:13px 15px 15px}.nk-shop-discovery>img{width:150px}.nk-shop-discovery>p{font-size:11px}}
+@media(max-width:700px){.nk-shop-discovery{right:12px;bottom:190px;width:min(292px,calc(100% - 24px))}.nk-shop-discovery>img{width:140px;margin:9px 0 7px}.nk-shop-discovery>strong{font-size:17px}}
+@media(max-height:560px){.nk-shop-discovery{right:16px;bottom:112px;width:276px;padding:10px 13px 12px}.nk-shop-discovery-heading{font-size:8px}.nk-shop-discovery>img{width:115px;margin:6px 0}.nk-shop-discovery>strong{font-size:15px}.nk-shop-discovery>p{font-size:10px;line-height:1.35;margin:5px 0 7px}.nk-shop-discovery-route{padding:6px 0;gap:7px}.nk-shop-discovery-route b{font-size:9px}.nk-shop-discovery-route div>span{font-size:10px}.nk-shop-discovery-controls{margin:5px 0 4px;font-size:9px}.nk-shop-discovery>small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.nk-shop-discovery{animation:none}.nk-shop-discovery-time>i{transition:none}}
+
+@media(max-height:560px){.nk-shop-discovery>img{float:left;width:97px;margin:7px 10px 5px 0}.nk-shop-discovery>strong{padding-top:12px;font-size:13px}.nk-shop-discovery>p{clear:both}}
+
+/* A readable sign with a flashing amber rim, paired with the roadside locator. */
+.nk-shop-discovery{animation:nk-shop-discovery-in .25s ease-out,nk-shop-beacon-rim 1.4s linear infinite}
+.nk-shop-discovery-heading>i{width:7px;height:7px;background:#ffdc69;animation:nk-shop-beacon-lamp 1.4s linear infinite}
+.nk-shop-discovery-route>.nk-shop-discovery-distance{align-self:center;white-space:nowrap;font-size:18px;font-weight:900;color:#ffe18a}
+.nk-shop-beacon{position:absolute;z-index:16;display:flex;align-items:center;flex-direction:column;gap:5px;transform:translate(-50%,-50%);pointer-events:none;transition:left .12s linear,top .12s linear;color:#ffda63;filter:drop-shadow(0 4px 8px #0009)}
+.nk-shop-beacon-label{display:grid;gap:3px;text-align:center;padding:7px 10px;background:#101b27ee;border:1px solid #e8bf5980;border-radius:6px;font-family:system-ui,sans-serif;white-space:nowrap}
+.nk-shop-beacon-label b{font-size:11px;letter-spacing:.08em;color:#ffe491}.nk-shop-beacon-label span{font-size:8px;font-weight:700;color:#e1ebed}
+.nk-shop-beacon-light{display:grid;place-items:center;width:49px;height:49px;border:2px solid #ffe185;border-radius:50%;background:#29221bdb;box-shadow:0 0 17px #ffce4255;animation:nk-shop-beacon-lamp 1.4s linear infinite}
+.nk-shop-beacon-light svg{display:block;width:33px;height:33px;filter:drop-shadow(0 0 5px #ffd55888)}
+.nk-shop-beacon.is-offscreen .nk-shop-beacon-label{border-style:dashed}
+@keyframes nk-shop-beacon-rim{0%,10%,16%,26%{border-color:#ffe88f;box-shadow:0 0 0 2px #ffd45e55,0 0 30px #ffc94455,0 12px 36px #0006}11%,15%,27%,100%{border-color:#d9b75e88;box-shadow:0 0 0 0 #ffd45e00,0 0 8px #ffc94410,0 12px 36px #0006}}
+@keyframes nk-shop-beacon-lamp{0%,10%,16%,26%{opacity:1;filter:brightness(1.3);box-shadow:0 0 20px #ffce4277}11%,15%,27%,100%{opacity:.72;filter:brightness(.85);box-shadow:0 0 5px #ffce4233}}
+@media(max-width:700px){.nk-shop-beacon-label{padding:5px 7px}.nk-shop-beacon-label b{font-size:9px}.nk-shop-beacon-label span{font-size:7px}.nk-shop-beacon-light{width:39px;height:39px}.nk-shop-beacon-light svg{width:27px;height:27px}}
+@media(max-height:560px){.nk-shop-beacon{gap:3px}.nk-shop-beacon-label{padding:4px 7px}.nk-shop-beacon-label b{font-size:9px}.nk-shop-beacon-light{width:36px;height:36px}.nk-shop-beacon-light svg{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.nk-shop-discovery,.nk-shop-discovery-heading>i,.nk-shop-beacon-light{animation:none}.nk-shop-beacon{transition:none}}
+
+@media(max-width:700px) and (orientation:portrait){
+ .nk-shop-discovery{width:224px;padding:10px 12px 12px}.nk-shop-discovery-heading{font-size:7px;letter-spacing:.08em}
+ .nk-shop-discovery>img{width:112px;margin:6px 0}.nk-shop-discovery>strong{font-size:15px}
+ .nk-shop-discovery>p{font-size:10px;line-height:1.35;margin:6px 0 8px}
+ .nk-shop-discovery-route{gap:7px;padding:8px 0}.nk-shop-discovery-route b{font-size:8px}.nk-shop-discovery-route div>span{font-size:9px}
+ .nk-shop-discovery-route>.nk-shop-discovery-distance{font-size:15px}.nk-shop-discovery-controls{font-size:9px;margin:7px 0 6px}
+ .nk-shop-discovery>small{font-size:8px}
+}

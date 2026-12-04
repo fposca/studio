@@ -131,7 +131,7 @@ export class KartCockpit {
     this.readout = drivingReadout(0); this.drawDisplay(this.readout, 3, 1, false, false);
   }
 
-  drawDisplay(data, health, lap, braking, throttle, boost = 0) {
+  drawDisplay(data, health, lap, braking, throttle, boost = 0, maxHealth = 3) {
     const c = this.ctx, w = this.canvas.width, h = this.canvas.height;
     c.fillStyle = "#030606"; c.fillRect(0, 0, w, h);
     const glow = c.createLinearGradient(0, 0, w, h); glow.addColorStop(0, "#10201f"); glow.addColorStop(1, "#05090a");
@@ -157,7 +157,7 @@ export class KartCockpit {
     c.fillStyle = braking ? "#ffbd88" : throttle ? "#84f3da" : "#9cbecb";
     c.fillText(braking ? "BRAKE" : throttle ? "THROTTLE" : "READY", 36, 354);
     c.fillStyle = "#8bbbc4"; c.fillText("ENERGY", 419, 354);
-    for (let i = 0; i < 3; i++) { c.fillStyle = i < health ? "#f677b2" : "#2f414e"; c.fillRect(540 + i * 29, 335, 21, 17); }
+    for (let i = 0; i < maxHealth; i++) { c.fillStyle = i < health ? "#f677b2" : "#2f414e"; c.fillRect(540 + i * 29, 335, 21, 17); }
     c.textAlign = "right"; c.fillStyle = "#8bbbc4"; c.fillText(boost > 0 ? `TURBO ${boost.toFixed(1)}s` : "NEONBOY", 984, 354);
     // A restrained glass edge highlight, without obscuring the digital readout.
     c.strokeStyle = "rgba(232,255,249,.1)"; c.lineWidth = 2;
@@ -165,15 +165,15 @@ export class KartCockpit {
     this.screenMap.needsUpdate = true;
   }
 
-  update(dt, position, heading, { speed, steering, throttle, brake, health, lap, boost = 0 }) {
+  update(dt, position, heading, { speed, steering, throttle, brake, health, lap, boost = 0, maxHealth = 3 }) {
     this.root.position.copy(position); this.root.position.y -= .36; this.root.rotation.y = heading;
     this.wheel.rotation.z = THREE.MathUtils.damp(this.wheel.rotation.z, -steering * 1.7, 14, dt);
     this.readout = drivingReadout(speed, throttle);
     this.wheelLeds.update(dt, { ...this.readout, boost, brake });
-    const key = [this.readout.speed, this.readout.gear, Math.round(this.readout.revs * 24), health, lap, brake, throttle, Math.ceil(boost * 10)].join("/");
+    const key = [this.readout.speed, this.readout.gear, Math.round(this.readout.revs * 24), health, maxHealth, lap, brake, throttle, Math.ceil(boost * 10)].join("/");
     this.displayElapsed = (this.displayElapsed || 0) + dt;
     if (this.root.visible && key !== this.displayKey && (!this.displayKey || this.displayElapsed >= (this.displayInterval || .05))) {
-      this.displayElapsed = 0; this.displayKey = key; this.drawDisplay(this.readout, health, lap, brake, throttle, boost);
+      this.displayElapsed = 0; this.displayKey = key; this.drawDisplay(this.readout, health, lap, brake, throttle, boost, maxHealth);
     }
   }
 

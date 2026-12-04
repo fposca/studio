@@ -1,16 +1,16 @@
 import { actorGuideShot } from "./halloweenGuideCamera.js";
 
 export const WELCOME_TOUR_STEPS = [
-  { id: "welcome", label: "Bienvenida", eyebrow: "UN RECORRIDO MUSICAL INTERACTIVO", title: "Entr\u00e1 en la m\u00fasica.",
-    text: "Esta es la tienda de NeonBoy. Camin\u00e1 entre sus discos, escuch\u00e1 sus canciones y descubr\u00ed una historia escondida entre los vinilos.", action: "Escuchar. Explorar. Jugar.", icon: "music" },
-  { id: "instrumental", label: "NeonBoy", eyebrow: "PRIMERA PARADA / NEONBOY", title: "Mundos sin palabras.",
-    text: "Descubr\u00ed los discos instrumentales de NeonBoy. Acercate a una portada, toc\u00e1 E para abrir el disco y eleg\u00ed una canci\u00f3n para escucharla.", action: "Abrir disco", hint: "En el celular, toc\u00e1 E o el bot\u00f3n con el nombre del disco.", icon: "disc", group: "instrumental" },
-  { id: "band", label: "9th Revelation", eyebrow: "SEGUNDA PARADA / 9TH REVELATION", title: "Otra voz. El mismo universo.",
-    text: "Tambi\u00e9n pod\u00e9s escuchar a 9th Revelation, la banda con cantante. Acercate a sus discos y toc\u00e1 E: cada portada abre sus canciones.", action: "Abrir disco", hint: "Tambi\u00e9n encontr\u00e1s ambos proyectos en el bot\u00f3n DISCOS.", icon: "disc", group: "band" },
-  { id: "story", label: "La historia", eyebrow: "ADEM\u00c1S DE LA M\u00daSICA / UNA AVENTURA", title: "La tienda guarda un secreto.",
-    text: "Conoc\u00e9 a sus personajes, habl\u00e1 con todos y reun\u00ed las pistas. Hay objetos ocultos, desaf\u00edos y algo extra\u00f1o detr\u00e1s de esta noche.", action: "Hablar con un personaje", hint: "La GU\u00cdA te indica qu\u00e9 falta para avanzar en el juego.", icon: "people" },
-  { id: "return", label: "Tu turno", eyebrow: "AHORA VOS ELEG\u00cdS", title: "La tienda es tuya.",
-    text: "Pod\u00e9s quedarte escuchando m\u00fasica o seguir las pistas de la aventura. NeonBoy te espera: recorr\u00e9 este mundo a tu ritmo.", action: "Movete con el joystick o WASD. Arrastr\u00e1 para mirar.", icon: "compass" },
+  { id: "welcome", label: "Movimiento", eyebrow: "PRIMEROS PASOS / CONTROLES", title: "Movete a tu ritmo.",
+    text: "Caminá con WASD o las flechas. En el celular usá el joystick de la izquierda; arrastrá la pantalla para mirar y tocá CORRER si querés acelerar.", action: "Moverse, mirar y correr", hint: "Los corazones indican tu vida. Si los perdés, podés volver a tu última partida guardada.", icon: "compass" },
+  { id: "instrumental", label: "Interacción", eyebrow: "TOCAR / HABLAR / RECOGER", title: "Acercate y tocá.",
+    text: "Cuando estés cerca de un disco, personaje u objeto, aparece una indicación. Tocá E o el botón de interacción para abrirlo, hablar o recogerlo.", action: "Interactuar", hint: "El Archivo de secretos registra tus hallazgos; los objetos recogidos se conservan en tu partida.", icon: "disc", group: "instrumental" },
+  { id: "band", label: "Música", eyebrow: "DISCOS / ROCKOLA", title: "Escuchá la tienda.",
+    text: "Los discos abren canciones y la rockola reproduce videos. Explorar y escuchar también te ayuda a descubrir nuevas pistas.", action: "Abrir disco o rockola", hint: "Los controles de música y efectos están separados en Ajustes.", icon: "music", group: "band" },
+  { id: "story", label: "Objetivos", eyebrow: "GUÍA / ARCHIVO", title: "Seguí las pistas.",
+    text: "Hablá con personajes, observá el entorno y buscá secretos. La Guía muestra el objetivo actual; el Archivo indica lo que ya descubriste.", action: "Consultar GUÍA y Archivo", hint: "Podés explorar libremente: la Guía orienta sin revelar la solución.", icon: "people" },
+  { id: "return", label: "Otra realidad", eyebrow: "VISTA / VISIÓN", title: "Mirá de otra manera.",
+    text: "Cuando consigas los anteojos, el botón VISIÓN C activa una vista alternativa por un tiempo. También podés cambiar la cámara con V.", action: "VISION C y cambio de cámara", hint: "No hace falta descubrir todo de una vez. Podés volver a este tutorial desde Ajustes.", icon: "compass" },
 ];
 
 export function welcomeTourShots({ player, albums, positions, actors, obstacles, layout }) {

@@ -1,9 +1,13 @@
+import { FOOT_WEAPONS, footVolley } from './kartFootWeapons.js';
+import { createHarpoonProjectile } from './KartPremiumModels.js';
 import * as THREE from "three";
+import { ORB_CONFIG } from "./kartCoinPerks.js";
+import { KartOrbVisual } from "./KartOrbVisual.js";
 import { KartWeaponEffects } from "./KartWeaponEffects.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { sampleTrack, canDrive } from "./track.js";
-import { CRATE_RESPAWN_SECONDS, CRATE_HEIGHT, ITEM_TYPES, KartItemInventory, crateHitTime, segmentSphereHit, blastHits } from "./kartItemRules.js";
+import { CRATE_RESPAWN_SECONDS, CRATE_HEIGHT, ITEM_TYPES, KartItemInventory, crateStations, crateHitTime, segmentSphereHit, segmentBarrierHit, blastHits } from "./kartItemRules.js";
 
 function crateTexture() {
   const canvas = document.createElement("canvas"); canvas.width = canvas.height = 256;
@@ -22,7 +26,7 @@ function crateTexture() {
 }
 
 export class KartItems {
-  constructor(scene, { onReward, onTargetHit, onSound, onMineDrop, onBlast }) {
+  constructor(scene, { onReward, onTargetHit, onSound, onMineDrop, onBlast, circuit = 'city' }) {
     this.scene = scene; this.onReward = onReward; this.onTargetHit = onTargetHit; this.onSound = onSound; this.weaponPower = 1;
     this.onMineDrop = onMineDrop; this.onBlast = onBlast;
     this.inventory = new KartItemInventory(); this.clock = 0;
@@ -56,14 +60,14 @@ export class KartItems {
     const haloGeometry = geo(new THREE.TorusGeometry(1.04, .025, 6, 32));
     const floorGeometry = geo(new THREE.RingGeometry(1.14, 1.22, 32));
     this.crates = [];
-    for (const [station, progress] of [.035, .17, .33, .49, .64, .83].entries()) for (const lane of [-3.8, 0, 3.8]) {
+    for (const { station, progress, lane, reward } of crateStations(circuit)) {
       const { position } = sampleTrack(progress, lane);
       const body = new THREE.Group();
       body.add(new THREE.Mesh(hull, hullMaterial), new THREE.Mesh(faceGeometry, faceMaterial), new THREE.Mesh(railGeometry, trimMaterial));
       const halo = new THREE.Mesh(haloGeometry, haloMaterial); halo.rotation.x = Math.PI / 2; halo.position.y = -.76; body.add(halo);
       const marker = new THREE.Mesh(floorGeometry, floorMaterial); marker.rotation.x = -Math.PI / 2; marker.position.set(position.x, .055, position.z);
       this.root.add(body, marker);
-      this.crates.push({ x: position.x, y: CRATE_HEIGHT, previousY: CRATE_HEIGHT, z: position.z, phase: station + lane * .2, body, marker, cooldown: 0 });
+      this.crates.push({ x: position.x, y: CRATE_HEIGHT, previousY: CRATE_HEIGHT, z: position.z, phase: station + lane * .2, reward, body, marker, cooldown: 0 });
     }
     // One reusable guide highlights the lined-up supply in either camera.
     const guideCanvas = document.createElement("canvas"); guideCanvas.width = guideCanvas.height = 256;
@@ -119,7 +123,9 @@ export class KartItems {
     this.projectiles = [];
     this.projectileGeometry = geo(new THREE.IcosahedronGeometry(1, 1));
     this.projectileMaterials = {};
-    for (const type of ["shrapnel"]) this.projectileMaterials[type] = mat(new THREE.MeshBasicMaterial({ color: ITEM_TYPES[type].hex, toneMapped: false }));
+    this.premiumResources = [];
+    this.harpoonTemplate = createHarpoonProjectile(r => { this.premiumResources.push(r); return r; });
+    for (const type of ["shrapnel", "pistol"]) this.projectileMaterials[type] = mat(new THREE.MeshBasicMaterial({ color: ITEM_TYPES[type].hex, toneMapped: false }));
     this.whiteMaterial = mat(new THREE.MeshBasicMaterial({ color: 0xeaffff, toneMapped: false }));
     this.rocketBody = geo(new THREE.CylinderGeometry(.18, .25, 1.25, 12));
     this.rocketNose = geo(new THREE.ConeGeometry(.25, .52, 12));
@@ -146,11 +152,12 @@ export class KartItems {
       flame.rotation.x = Math.PI / 2; flame.position.set(side * .52, .5, 1.9); this.exhaust.add(flame);
     }
     this.effects = new KartWeaponEffects(this.root);
+    this.orbVisual = new KartOrbVisual(this.root);
     this.reset();
   }
 
   reset() {
-    this.inventory.reset(); this.clock = 0; this.emission = 0; this.effects.reset();
+    this.inventory.reset(); this.orbVisual.reset(); this.clock = 0; this.emission = 0; this.effects.reset();
     this.targetHint = null; this.aimMarker.visible = this.focusFrame.visible = false;
     for (const box of this.crates) {
       box.cooldown = 0; box.y = box.previousY = CRATE_HEIGHT; box.body.visible = true; box.marker.visible = true;
@@ -202,7 +209,7 @@ export class KartItems {
     this.focusFrame.scale.setScalar(1 + Math.sin(this.clock * (ready ? 9 : 3)) * .035);
   }
 
-  collect(previous, current, health, driverHeight) {
+  collect(previous, current, health, driverHeight, maxHealth = 3, trainingReward = null) {
     let target = null, firstTime = Infinity;
     for (const box of this.crates) {
       const time = crateHitTime(previous, current, box, driverHeight);
@@ -211,7 +218,7 @@ export class KartItems {
     if (!target) return null;
     target.cooldown = CRATE_RESPAWN_SECONDS; target.body.visible = false; target.marker.visible = false;
     this.aimMarker.visible = this.focusFrame.visible = false; this.targetHint = null;
-    const reward = this.inventory.award(this.inventory.draw(), health);
+    const reward = this.inventory.award(trainingReward || target.reward || this.inventory.draw(), health, maxHealth);
     this.burst(target.body.position, ITEM_TYPES[reward.type].hex, 44, 6.5);
     const sprite = new THREE.Sprite(this.rewardMaterials[reward.type].clone());
     sprite.position.copy(target.body.position); sprite.position.y += 1.45; sprite.scale.set(2, 2, 1); this.root.add(sprite);
@@ -219,19 +226,23 @@ export class KartItems {
     this.onSound("pickup"); this.onReward(reward); return reward;
   }
 
-  fire(position, heading, speed) {
-    if (this.inventory.weapon?.type === "mine") {
+  fire(position, heading, speed, aim = null) {
+    if (!aim?.pistol && !aim?.personalWeapon && this.inventory.weapon?.type === "mine") {
       if (this.inventory.cooldown > 0 || !this.onMineDrop?.(position, heading)) return false;
       this.inventory.fire(); return true;
     }
-    const type = this.inventory.fire(); if (!type) return false;
-    const config = ITEM_TYPES[type];
+    const personal = FOOT_WEAPONS[aim?.personalWeapon];
+    const type = personal ? (this.inventory.cooldown > 0 ? null : personal.projectile) : aim?.pistol ? (this.inventory.cooldown > 0 ? null : "pistol") : this.inventory.fire(); if (!type) return false;
+    if (personal || type === "pistol") this.inventory.cooldown = personal?.cooldown || .4;
+    const config = personal || ITEM_TYPES[type];
     const attackId = this.nextAttackId = (this.nextAttackId ?? 0) + 1;
-    const angles = type === "shrapnel" ? [-.1, -.05, 0, .05, .1] : [0];
-    for (const angle of angles) {
-      const direction = new THREE.Vector3(-Math.sin(heading + angle), 0, -Math.cos(heading + angle));
-      const start = position.clone().addScaledVector(direction, 1.9); start.y += .95;
-      const mesh = type === "shrapnel" || type === "bazooka" ? new THREE.Group() : this.effects.createProjectile(type, direction);
+    const volley = personal ? footVolley(aim.personalWeapon) : (type === "shrapnel" ? [-.1, -.05, 0, .05, .1] : [0]).map(yaw => ({ yaw, pitch: 0, delay: 0 }));
+    const hits = new Set();
+    for (const { yaw: angle, pitch, delay } of volley) {
+      const direction = aim ? aim.direction.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP, angle) : new THREE.Vector3(-Math.sin(heading + angle), 0, -Math.cos(heading + angle));
+      if (pitch) direction.applyAxisAngle(new THREE.Vector3().crossVectors(direction, THREE.Object3D.DEFAULT_UP).normalize(), pitch);
+      const start = aim ? aim.origin.clone() : position.clone().addScaledVector(direction, 1.9); if (!aim) start.y += .95;
+      const mesh = type === "harpoon" ? this.harpoonTemplate.clone() : type === "pistol" || type === "shrapnel" || type === "bazooka" || type === "harpoon" ? new THREE.Group() : this.effects.createProjectile(type, direction);
       mesh.position.copy(start);
       if (type === "bazooka") {
         const body = new THREE.Mesh(this.rocketBody, this.rocketMetal); body.rotation.x = -Math.PI / 2;
@@ -243,38 +254,56 @@ export class KartItems {
         }
         mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, -1), direction);
       }
-      if (type === "shrapnel") {
+      if (type === "harpoon") {
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, -1), direction);
+      }
+      if (type === "shrapnel" || type === "pistol") {
         mesh.add(new THREE.Mesh(this.projectileGeometry, this.projectileMaterials[type]));
         const hot = new THREE.Mesh(this.projectileGeometry, this.whiteMaterial); hot.scale.setScalar(.46); mesh.add(hot);
         mesh.scale.setScalar(.12);
       }
       this.root.add(mesh);
-      this.projectiles.push({ type, attackId, mesh, direction, start, travelled: 0, speed: config.speed + Math.max(0, speed) * .3, radius: config.radius * this.weaponPower });
+      mesh.visible = delay === 0;
+      this.projectiles.push({ type, weaponType: aim?.personalWeapon || type, config, hits: personal ? hits : null, delay, attackId, mesh, direction, start, onFoot: Boolean(aim), travelled: 0, speed: config.speed + Math.max(0, speed) * .3, radius: config.radius * (personal ? 1 : this.weaponPower) });
       if (type === "shrapnel") this.burst(start, config.hex, 3, 2);
     }
-    this.onSound(type); return true;
+    this.onSound(personal ? aim.personalWeapon : type === "harpoon" ? "shrapnel" : type); return true;
+  }
+
+  fireOrb(position, heading, speed, aim = null) {
+    const direction = aim ? aim.direction.clone() : new THREE.Vector3(-Math.sin(heading), 0, -Math.cos(heading));
+    const start = aim ? aim.origin.clone() : position.clone().addScaledVector(direction, 1.9); if (!aim) start.y += 1.2;
+    const mesh = this.orbVisual.create(); mesh.position.copy(start); mesh.scale.setScalar(.85); this.root.add(mesh);
+    const attackId = this.nextAttackId = (this.nextAttackId ?? 0) + 1;
+    this.projectiles.push({ type: "orb", attackId, mesh, direction, start, onFoot: Boolean(aim), travelled: 0,
+      speed: ORB_CONFIG.speed + Math.max(0, speed) * .3, radius: ORB_CONFIG.radius * this.weaponPower });
+    this.onSound("orb"); return true;
   }
 
   updateProjectiles(dt, pedestrians, rivals = []) {
     for (let i = this.projectiles.length - 1; i >= 0; i--) {
-      const shot = this.projectiles[i], config = ITEM_TYPES[shot.type];
+      const shot = this.projectiles[i], config = shot.config || (shot.type === "orb" ? ORB_CONFIG : ITEM_TYPES[shot.type]);
+      let step = dt;
+      if (shot.delay > 0) { step = Math.max(0, dt - shot.delay); shot.delay = Math.max(0, shot.delay - dt); if (!step) continue; shot.mesh.visible = true; }
+      const hitType = shot.weaponType || shot.type;
       this.previous.copy(shot.mesh.position);
-      const distance = Math.min(shot.speed * dt, config.range - shot.travelled);
+      const distance = Math.min(shot.speed * step, config.range - shot.travelled);
       this.next.copy(this.previous).addScaledVector(shot.direction, distance);
       // Sample the entire segment so even fast pellets stop at track barriers.
       let wallT = 1, blocked = false;
       for (let part = 1, parts = Math.max(1, Math.ceil(distance / .4)); part <= parts; part++) {
         const t = part / parts;
-        if (!canDrive(THREE.MathUtils.lerp(this.previous.x, this.next.x, t), THREE.MathUtils.lerp(this.previous.z, this.next.z, t), .05)) { wallT = t; blocked = true; break; }
+        if (!(shot.onFoot && this.footShotClear ? this.footShotClear(THREE.MathUtils.lerp(this.previous.x, this.next.x, t), THREE.MathUtils.lerp(this.previous.y, this.next.y, t), THREE.MathUtils.lerp(this.previous.z, this.next.z, t)) : canDrive(THREE.MathUtils.lerp(this.previous.x, this.next.x, t), THREE.MathUtils.lerp(this.previous.z, this.next.z, t), .05))) { wallT = t; blocked = true; break; }
       }
       let target = null, directRival = null, hitT = wallT;
       for (const ped of pedestrians) {
-        if (ped.gone || ped.mode === "fall") continue;
-        this.target.copy(ped.holder.position); this.target.y += 1;
-        const t = segmentSphereHit(this.previous, this.next, this.target, shot.radius + .65);
+        if (ped.gone || ped.mode === "fall" || shot.hits?.has(ped)) continue;
+        this.target.copy(ped.holder.position); this.target.y += ped.hitHeight ?? 1;
+        const t = ped.kind === "agitators" ? segmentBarrierHit(this.previous, this.next, ped.holder.position, ped.tangent, ped.halfWidth) : segmentSphereHit(this.previous, this.next, this.target, shot.radius + (ped.hitRadius ?? .65));
         if (t !== null && t <= hitT) { target = ped; directRival = null; hitT = t; }
       }
-      if (shot.type === "bazooka") for (const rival of rivals) {
+      if (config.blastRadius || shot.onFoot) for (const rival of rivals) {
+        if (shot.hits?.has(rival)) continue;
         this.target.copy(rival.root.position); this.target.y += .8;
         const t = segmentSphereHit(this.previous, this.next, this.target, shot.radius + 1.4);
         if (t !== null && t <= hitT) { target = null; directRival = rival; hitT = t; }
@@ -282,42 +311,57 @@ export class KartItems {
       shot.mesh.position.copy(this.previous).lerp(this.next, hitT);
       shot.travelled += distance;
       if (shot.type === "fire") shot.mesh.scale.setScalar(1 + shot.travelled * .025);
-      if (shot.type === "bazooka") {
+      if (shot.type === "orb") {
+        this.orbVisual.animate(shot.mesh, dt);
+        const trailCount = Math.min(6, Math.max(1, Math.ceil(distance * .8)));
+        for (let tail = 0; tail < trailCount; tail++) {
+          this.target.copy(this.previous).lerp(shot.mesh.position, (tail + .5) / trailCount);
+          this.particle(this.target, tail % 2 ? 0xa78cff : 0x8bffff, .28 + tail * .025, .055 + tail * .009, .5);
+        }
+      } else if (shot.type === "bazooka") {
         this.effects.trail({ ...shot, type: "fire" }, this.previous, dt);
-      } else if (shot.type !== "shrapnel") this.effects.trail(shot, this.previous, dt);
+      } else if (shot.type === "harpoon") {
+        const trails = Math.min(5, Math.max(1, Math.ceil(distance * 1.1)));
+        for (let t = 0; t < trails; t++) {
+          this.target.copy(this.previous).lerp(shot.mesh.position, (t + .5) / trails);
+          this.particle(this.target, t % 2 ? 0xc5fcff : config.hex, .25, .035 + t * .006, .2);
+        }
+      } else if (shot.type !== "shrapnel" && shot.type !== "pistol") this.effects.trail(shot, this.previous, dt);
       if (target || directRival || blocked || shot.travelled >= config.range) {
-        if (shot.type === "bazooka") {
-          this.effects.impact(shot.mesh.position, "fire");
-          const blastRadius = config.blastRadius * this.weaponPower;
-          this.blast(shot.mesh.position, blastRadius);
+        if (config.blastRadius) {
+          if (shot.type !== "orb") this.effects.impact(shot.mesh.position, "fire");
+          const blastRadius = config.blastRadius * (FOOT_WEAPONS[hitType] ? 1 : this.weaponPower);
+          this.blast(shot.mesh.position, blastRadius, shot.type === "orb");
           this.burst(shot.mesh.position, config.hex, 64, 9);
           for (const ped of pedestrians) {
             if (ped.gone || ped.mode === "fall") continue;
             this.target.copy(ped.holder.position); this.target.y += 1;
-            if (blastHits(this.target, shot.mesh.position, blastRadius)) this.onTargetHit(ped, "bazooka", shot.attackId);
+            if (ped === target || blastHits(this.target, shot.mesh.position, blastRadius + (ped.kind === "agitators" ? 4 : ped.kind === "vendeajo" ? 2 : 0))) this.onTargetHit(ped, hitType, shot.attackId, { direction: this.target.clone().sub(shot.mesh.position).setY(0).normalize() });
           }
-          this.onBlast?.(shot.mesh.position.clone(), blastRadius, shot.attackId);
-          this.onSound("bazookaImpact");
+          this.onBlast?.(shot.mesh.position.clone(), blastRadius, shot.attackId, hitType);
+          this.onSound(shot.type === "orb" ? "orbImpact" : "bazookaImpact");
         } else {
-          if (shot.type === "shrapnel") this.burst(shot.mesh.position, config.hex, 8, 5);
+          if (shot.type === "shrapnel" || shot.type === "pistol" || shot.type === "harpoon") this.burst(shot.mesh.position, config.hex, 8, 5);
           else this.effects.impact(shot.mesh.position, shot.type);
-          if (target) this.onTargetHit(target, shot.type, shot.attackId);
-          if (target || blocked) this.onSound(shot.type === "shrapnel" ? "weaponHit" : shot.type === "fire" ? "fireHit" : "waterHit");
+          if (target) { shot.hits?.add(target); this.onTargetHit(target, hitType, shot.attackId, { direction: shot.direction }); }
+          if (directRival) { shot.hits?.add(directRival); this.onRivalHit?.(directRival, hitType, shot.mesh.position); }
+          if (target || blocked) this.onSound((shot.type === "shrapnel" || shot.type === "pistol" || shot.type === "harpoon") ? "weaponHit" : shot.type === "fire" ? "fireHit" : "waterHit");
         }
         shot.mesh.removeFromParent(); this.projectiles.splice(i, 1);
-      } else if (shot.type === "shrapnel") {
+      } else if (shot.type === "shrapnel" || shot.type === "pistol") {
         this.particle(shot.mesh.position, config.hex, .3, .055, 0);
       }
     }
   }
 
-  blast(position, radius) {
+  blast(position, radius, orb = false) {
     const ring = new THREE.Mesh(this.blastRing, this.blastRingBase.clone());
     ring.rotation.x = -Math.PI / 2; ring.position.set(position.x, .1, position.z);
     const core = new THREE.Mesh(this.blastCore, this.blastCoreBase.clone());
     core.position.copy(position);
+    if (orb) { ring.material.color.setHex(0x95eaff); core.material.color.setHex(0xa089ff); }
     this.root.add(ring, core);
-    this.blastEffects.push({ ring, core, radius, life: .5 });
+    this.blastEffects.push({ ring, core, radius, orb, life: orb ? .8 : .5, duration: orb ? .8 : .5 });
   }
 
   particle(position, color, life, size, spread) {
@@ -326,14 +370,14 @@ export class KartItems {
   }
   burst(position, color, count, spread) { for (let i = 0; i < count; i++) this.particle(position, color, .4 + Math.random() * .4, .06 + Math.random() * .12, spread); }
 
-  updateEffects(dt, position, heading, speed, cockpit) {
+  updateEffects(dt, position, heading, speed, cockpit, onFoot = false) {
     this.effects.update(dt);
     for (let i = this.blastEffects.length - 1; i >= 0; i--) {
       const blast = this.blastEffects[i]; blast.life -= dt;
-      const progress = Math.min(1, 1 - blast.life / .5);
+      const progress = Math.min(1, 1 - blast.life / blast.duration);
       blast.ring.scale.setScalar(.65 + progress * blast.radius);
       blast.ring.material.opacity = .72 * (1 - progress);
-      blast.core.scale.setScalar(.45 + progress * 2.5);
+      blast.core.scale.setScalar(.45 + progress * (blast.orb ? 5 : 2.5));
       blast.core.material.opacity = .55 * (1 - progress) * (1 - progress);
       if (blast.life <= 0) {
         blast.ring.removeFromParent(); blast.core.removeFromParent();
@@ -346,7 +390,7 @@ export class KartItems {
       popup.sprite.position.y += dt * .9; popup.sprite.material.opacity = Math.min(1, popup.life / .3);
       if (popup.life <= 0) { popup.sprite.removeFromParent(); popup.sprite.material.dispose(); this.popups.splice(i, 1); }
     }
-    const boosted = this.inventory.boostRemaining > 0 && speed > 1;
+    const boosted = !onFoot && this.inventory.boostRemaining > 0 && speed > 1;
     this.exhaust.visible = boosted && !cockpit;
     this.exhaust.position.copy(position); this.exhaust.rotation.y = heading;
     this.exhaust.scale.z = 1 + Math.sin(this.clock * 39) * .16;
@@ -374,7 +418,7 @@ export class KartItems {
   }
 
   dispose() {
-    this.reset(); this.effects.dispose(); this.particleMesh.dispose(); this.geometries.forEach(g => g.dispose());
+    this.reset(); this.premiumResources.forEach(r => r.dispose()); this.orbVisual.dispose(); this.effects.dispose(); this.particleMesh.dispose(); this.geometries.forEach(g => g.dispose());
     this.materials.forEach(m => m.dispose()); this.textures.forEach(t => t.dispose()); this.root.removeFromParent();
   }
 }

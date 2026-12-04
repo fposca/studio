@@ -1,0 +1,47 @@
+.halloween-start .halloween-start-settings-button { min-height:44px; padding:0 14px; border-color:#75cfc6; background:#15262c; color:#e1fff7; font-size:12px; }
+.halloween-start .halloween-start-delete { min-height:44px; font-size:11px; }
+.halloween-start-settings-dialog { width:min(570px,calc(100vw - 24px)); max-height:calc(100dvh - 20px); box-sizing:border-box; padding:22px; overflow:auto; border:1px solid #8acbc4; border-radius:15px; background:linear-gradient(145deg,#241b2c,#10141c); color:#f6e9e4; box-shadow:0 20px 80px #000c; }
+.halloween-start-settings-dialog::backdrop { background:#080811cf; backdrop-filter:blur(4px); }
+.halloween-start-settings-dialog>header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.halloween-start-settings-dialog>header small { color:#9ddecf; font-size:10px; letter-spacing:.13em; }
+.halloween-start-settings-dialog>header h2 { margin:0 auto 0 0; color:#fff4e9; font-size:21px; }
+.halloween-start-settings-dialog>header button { min-height:44px; padding:0 14px; }
+.halloween-app-settings { display:grid; gap:10px; padding:4px 0 8px; color:#f5e9e0; font-family:system-ui,sans-serif; }
+.halloween-app-settings h3 { margin:14px 0 0; color:#9df0df; font-size:12px; letter-spacing:.12em; }
+.halloween-setting-range,.halloween-setting-check { display:flex; align-items:center; gap:12px; min-height:48px; box-sizing:border-box; padding:10px 13px; border:1px solid #73677b; border-radius:9px; background:#18202a; color:#f4e9eb; font-size:14px; font-weight:600; }
+.halloween-setting-range { flex-direction:column; align-items:stretch; }
+.halloween-setting-range span { display:flex; justify-content:space-between; gap:12px; }
+.halloween-setting-range strong { color:#f7cbe4; }
+.halloween-setting-range input { width:100%; height:28px; margin:0; accent-color:#ec95c7; cursor:pointer; }
+.halloween-setting-check { cursor:pointer; }
+.halloween-setting-check input { width:21px; height:21px; flex:none; accent-color:#df8cba; }
+.halloween-setting-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.halloween-setting-actions button { display:flex; align-items:center; justify-content:center; gap:7px; min-height:48px; padding:8px; border:1px solid #90cfc4; border-radius:8px; background:#18313a; color:#e9fff7; font:700 12px/1.25 system-ui,sans-serif; cursor:pointer; }
+.halloween-setting-actions button:hover { background:#27505b; }
+.halloween-app-settings p[role="status"] { margin:0; padding:10px 12px; color:#f4e6bc; background:#342a24; border-radius:6px; font-size:12px; }
+.halloween-app-settings button:focus-visible,.halloween-app-settings input:focus-visible,.halloween-start-settings-dialog button:focus-visible { outline:2px solid #a9ffed; outline-offset:2px; }
+.halloween-exit-backdrop { position:fixed; z-index:9999; inset:0; display:grid; place-items:center; padding:16px; background:#050611cf; backdrop-filter:blur(5px); }
+.halloween-exit-dialog { width:min(440px,100%); padding:25px; box-sizing:border-box; border:1px solid #e89ac4; border-radius:16px; background:linear-gradient(145deg,#302035,#131822); color:#fff0e7; box-shadow:0 15px 70px #000c; font-family:system-ui,sans-serif; }
+.halloween-exit-dialog small { color:#a9ead9; font-size:10px; letter-spacing:.16em; }
+.halloween-exit-dialog h2 { margin:14px 0 10px; font-size:clamp(23px,5vw,30px); line-height:1.15; }
+.halloween-exit-dialog p { color:#dfcddd; font-size:14px; line-height:1.5; }
+.halloween-exit-dialog>div { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
+.halloween-exit-dialog button { min-height:48px; padding:0 15px; border:1px solid #b987a3; border-radius:8px; background:#241c2a; color:#fff0e8; font:700 13px system-ui,sans-serif; cursor:pointer; }
+.halloween-exit-dialog button.is-confirm { border-color:#eeadd2; background:#975374; }
+.halloween-exit-dialog button:focus-visible { outline:2px solid #a9ffed; outline-offset:3px; }
+@media(max-width:540px) { .halloween-setting-actions { grid-template-columns:1fr; }.halloween-start .halloween-start-settings-button { font-size:0; min-width:44px; padding:0; }.halloween-start .halloween-start-settings-button svg { width:18px; height:18px; } }
+@media(orientation:landscape) and (max-height:520px) { .halloween-start-settings-dialog { padding:12px 18px; }.halloween-app-settings { gap:7px; }.halloween-app-settings h3 { margin-top:7px; }.halloween-setting-range,.halloween-setting-check { min-height:44px; padding:7px 10px; font-size:12px; } }
+
+/* Preserve readable tutorial controls on compact Android screens. */
+.halloween-welcome-tour .welcome-tour-top button,.halloween-welcome-tour .welcome-tour-card footer button { min-height:44px; }
+@media(orientation:landscape) and (max-height:600px) {
+  .halloween-welcome-tour .welcome-tour-top button,.halloween-welcome-tour .welcome-tour-card footer button { min-height:44px; }
+  .halloween-welcome-tour .welcome-tour-card p { font-size:13px; }
+  .halloween-welcome-tour .welcome-tour-hint { font-size:11px; }
+  .halloween-welcome-tour .welcome-tour-action { font-size:12px; }
+}
+
+@media(pointer:coarse) {
+  .halloween-game .halloween-touch-controls button { min-width:44px; min-height:44px; }
+  .halloween-game .halloween-phone-bottom button { min-height:44px; }
+}

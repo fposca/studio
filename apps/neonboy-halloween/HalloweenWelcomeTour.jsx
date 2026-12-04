@@ -23,7 +23,7 @@ export default function HalloweenWelcomeTour({ step, progressRef, onNext, onSkip
     <header className="welcome-tour-top"><span><i /> NEONBOY <b>/</b> LA TIENDA DE LOS DISCOS</span>
       <button type="button" onClick={onSkip}>Omitir presentaci&oacute;n <SkipForward size={14} /></button></header>
     <div className="welcome-tour-card">
-      <div className="welcome-tour-index"><span><Icon size={17} /> {content.eyebrow}</span><small>{String(step+1).padStart(2,"0")} / 05</small></div>
+      <div className="welcome-tour-index"><span><Icon size={17} /> {content.eyebrow}</span><small>{String(step+1).padStart(2,"0")} / {String(WELCOME_TOUR_STEPS.length).padStart(2,"0")}</small></div>
       <div key={content.id} className="welcome-tour-copy">
         <h2 id="welcome-tour-title" ref={headingRef} tabIndex={-1}>{content.title}</h2>
         <p>{content.text}</p>
@@ -31,8 +31,8 @@ export default function HalloweenWelcomeTour({ step, progressRef, onNext, onSkip
         <div className="welcome-tour-action">{[1,2,3].includes(step) && <kbd>E</kbd>}<span>{content.action}</span></div>
         {content.hint && <small className="welcome-tour-hint">{content.hint}</small>}
       </div>
-      <footer><div className="welcome-tour-stops" aria-label={`Parada ${step+1} de 5`}>{WELCOME_TOUR_STEPS.map((item,index)=><span key={item.id} className={index<step?'is-done':index===step?'is-current':''} title={item.label}><i ref={index===step ? progressRef : null} /></span>)}</div>
-        <button ref={nextRef} type="button" onClick={onNext}>{step===4 ? "Entrar a la tienda" : "Siguiente"}<ArrowRight size={16} /></button></footer>
+      <footer><div className="welcome-tour-stops" aria-label={`Parada ${step+1} de ${WELCOME_TOUR_STEPS.length}`}>{WELCOME_TOUR_STEPS.map((item,index)=><span key={item.id} className={index<step?'is-done':index===step?'is-current':''} title={item.label}><i ref={index===step ? progressRef : null} /></span>)}</div>
+        <button ref={nextRef} type="button" onClick={onNext}>{step===WELCOME_TOUR_STEPS.length-1 ? "Entrar a la tienda" : "Siguiente"}<ArrowRight size={16} /></button></footer>
     </div>
     <span className="welcome-tour-caption">RECORRIDO MUSICAL <b>+</b> AVENTURA INTERACTIVA</span>
   </section>;

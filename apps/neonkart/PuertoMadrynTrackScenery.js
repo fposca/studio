@@ -3,6 +3,7 @@ import { nearestTrack, TRACK_WIDTH } from './track.js';
 import { madrynSurfaceMaps, createMadrynOcean, madrynShoreX } from './PuertoMadrynSurfaces.js';
 import { buildMadrynRoad, madrynBeachHeight } from './PuertoMadrynRoad.js';
 import { createHarborStartGate } from './PuertoMaderoStartGate.js';
+import { createMadrynWildlife } from './PuertoMadrynWildlife.js';
 
 // Level 11: a coastal road between Puerto Madryn's waterfront and the pale
 // Patagonian cliffs. Wildlife is scenery and stays well outside the racing line.
@@ -58,14 +59,9 @@ export function createPuertoMadrynTrackScenery(scene, renderer) {
   const timber=mat(new THREE.MeshStandardMaterial({color:0x78614c,roughness:.86}));
   const scrub=mat(new THREE.MeshStandardMaterial({color:0x807f55,roughness:1,flatShading:true}));
   const scrubLight=mat(new THREE.MeshStandardMaterial({color:0xa3975f,roughness:1,flatShading:true}));
-  const black=mat(new THREE.MeshStandardMaterial({color:0x17252b,roughness:.72}));
-  const whaleSkin=mat(new THREE.MeshStandardMaterial({color:0x2b3b42,roughness:.5,metalness:.12}));
-  const whaleLight=mat(new THREE.MeshStandardMaterial({color:0x85989a,roughness:.65}));
-  const foam=mat(new THREE.MeshBasicMaterial({color:0xd8fbff,transparent:true,opacity:.58,depthWrite:false}));
   const sphere=geo(new THREE.SphereGeometry(1,12,8));
   const box=geo(new THREE.BoxGeometry(1,1,1));
   const cylinder=geo(new THREE.CylinderGeometry(1,1,1,10));
-  const cone=geo(new THREE.ConeGeometry(1,1,7));
   function mesh(g,m,name,parent=root) {const o=new THREE.Mesh(geo(g),m);o.name=name;o.receiveShadow=true;parent.add(o);return o;}
   function part(g,m,x,y,z,sx,sy,sz,parent=root) {
     const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=sy>2;o.receiveShadow=true;parent.add(o);return o;
@@ -154,58 +150,25 @@ export function createPuertoMadrynTrackScenery(scene, renderer) {
   part(box,concrete,-.5,.6,0,2,2,2.1,boat);part(box,glass,.6,1.1,0,.15,.9,1.5,boat);
   part(cylinder,dark,-.6,2.2,0,.08,1.2,.08,boat);
 
-  const penguinWhite=mat(new THREE.MeshStandardMaterial({color:0xf2eee1,roughness:.9}));
-  const penguins=[];
-  for(let i=0;i<12;i++){
-    const g=new THREE.Group();g.name='Pingüino de Magallanes';g.position.set(230+rand()*13,0,-57+rand()*46);g.position.x=Math.min(g.position.x,madrynShoreX(g.position.z)-5);g.position.y=madrynBeachHeight(g.position.x,g.position.z);g.rotation.y=rand()*Math.PI*2;root.add(g);
-    part(sphere,black,0,.8,0,.45,.9,.37,g);part(sphere,penguinWhite,0,.76,.27,.32,.64,.14,g);
-    part(sphere,black,0,1.64,0,.39,.4,.37,g);part(cone,mat(new THREE.MeshStandardMaterial({color:0xd5a163})),0,1.53,.42,.12,.22,.12,g).rotation.x=Math.PI/2;
-    for(const side of [-1,1]){part(sphere,black,side*.43,.91,.02,.16,.55,.26,g).rotation.z=side*.35;part(sphere,dark,side*.28,.13,.2,.22,.09,.33,g);}
-    penguins.push(g);
-  }
   for(let i=0;i<8;i++){
     const g=new THREE.Group();g.name='Lobo marino en la costa';g.position.set(233+rand()*12,-.12,-132+rand()*25);g.position.x=Math.min(g.position.x,madrynShoreX(g.position.z)-5);g.position.y=madrynBeachHeight(g.position.x,g.position.z);g.rotation.y=rand()*6.28;root.add(g);
     const fur=mat(new THREE.MeshStandardMaterial({color:i%2?0x6c5542:0x947455,roughness:.92}));
     part(sphere,fur,0,.4,0,.95,.52,1.8,g);part(sphere,fur,0,.8,-1.15,.48,.5,.55,g);
     for(const side of [-1,1])part(sphere,fur,side*.78,.15,.42,.42,.1,.65,g).rotation.y=side*.4;
   }
-  // Southern right whales breach offshore in a staggered, repeating cycle.
-  const whales=[];
-  for(const [index,x,z,scale] of [[0,263,-100,1.7],[1,315,-212,1.05],[2,279,105,1.12]]){
-    const pivot=new THREE.Group();pivot.name='Ballena franca austral / salto';pivot.position.set(x,-6.7,z);pivot.scale.setScalar(scale);root.add(pivot);
-    const body=new THREE.Group();pivot.add(body);
-    part(sphere,whaleSkin,0,0,0,3.4,3.2,10,body);
-    part(sphere,whaleSkin,0,.1,-8.4,2.4,2.3,4.4,body);
-    part(sphere,whaleLight,0,-2.3,-3.7,2.3,.55,6.1,body);
-    for(const side of [-1,1]){
-      const fin=part(sphere,whaleSkin,side*3.3,-1.8,2.4,3.1,.45,1.4,body);fin.rotation.z=side*.35;
-      const fluke=part(sphere,whaleSkin,side*2.05,.25,10.4,2.6,.34,1.35,body);fluke.rotation.y=side*.38;
-      part(sphere,black,side*2.23,.65,-9.2,.19,.14,.2,body);
-    }
-    for(let j=0;j<14;j++){const a=j*2.4;part(sphere,whaleLight,Math.sin(a)*1.8,1.6+Math.cos(a*2)*.5,-9.4+(j%3)*.8,.12+rand()*.2,.11,.14,body);}
-    const splash=new THREE.Group();splash.name='Espuma del salto';splash.position.y=3.5;pivot.add(splash);
-    for(let j=0;j<18;j++){const a=j/18*Math.PI*2,r=2+rand()*3;part(sphere,foam,Math.cos(a)*r,0,Math.sin(a)*r,.35+rand()*.65,.12,.35+rand()*.5,splash);}
-    whales.push({pivot,body,splash,index});
-  }
+  const wildlife=createMadrynWildlife({root,geo,mat,canvas,rand});
   const startGate=createHarborStartGate({root,geo,mat,canvas,maps,identity:{
-    number:'11',title:'PUERTO MADRYN',region:'CHUBUT / PATAGONIA',
+    number:'10',title:'PUERTO MADRYN',region:'CHUBUT / PATAGONIA',
     subtitle:'GOLFO NUEVO  /  COSTA PATAGONICA  /  GRAN PREMIO',
     surfaceHeight:.045,steel:0x213e49,accent:0x81d4d9,
   }});
   const sun=new THREE.DirectionalLight(0xffedcb,2.5);sun.position.set(-110,155,115);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.04;
   Object.assign(sun.shadow.camera,{left:-62,right:62,top:62,bottom:-62,near:1,far:360});sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);
   const hemi=new THREE.HemisphereLight(0xd5f2ff,0x7b725c,.55);scene.add(hemi);
-  return {root,ready:ocean.ready,cameraSolids:[],colliders:[],buildings:[],setQuality(tier){ocean.setQuality(tier);coastalRoad.setQuality(tier);for(const w of whales)w.pivot.visible=tier!=='low'||w.index===0;for(let i=0;i<penguins.length;i++)penguins[i].visible=tier!=='low'||i<5;},
+  return {root,ready:ocean.ready,cameraSolids:[],colliders:[],buildings:[],setQuality(tier){ocean.setQuality(tier);coastalRoad.setQuality(tier);wildlife.setQuality(tier);},
     update(time,racing,position,countdown=null){
       ocean.update(time);coastalRoad.update(position);startGate.update(racing,countdown);
-      for(const w of whales){
-        const phase=(time*.072+w.index*.31)%1,breach=phase<.38?Math.sin(phase/.38*Math.PI):0;
-        w.pivot.position.y=-6.7+breach*7.8;
-        w.body.rotation.x=.04+breach*.78;w.body.rotation.z=Math.sin(phase*Math.PI*2)*.08;
-        w.splash.visible=breach>.12;w.splash.position.y=(-1.0-w.pivot.position.y)/w.pivot.scale.y;
-        w.splash.scale.setScalar(.8+breach*.7);
-      }
-      for(let i=0;i<penguins.length;i++)penguins[i].rotation.z=Math.sin(time*1.5+i)*.035;
+      wildlife.update(time);
 
       if(position){sun.position.set(position.x-110,155,position.z+115);sun.target.position.copy(position);sun.target.updateMatrixWorld();}
     },

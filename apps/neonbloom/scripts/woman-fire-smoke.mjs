@@ -1,0 +1,60 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-webgl']});
+const page=await browser.newPage({viewport:{width:1280,height:720}});
+const errors=[];
+page.on('pageerror',error=>errors.push(error.message));
+page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+try {
+  await page.goto('http://127.0.0.1:5178/',{waitUntil:'domcontentloaded'});
+  await page.getByRole('button',{name:/ENTRAR A NEONBURGUER/}).click();
+  await page.waitForSelector('.bloom-hud',{timeout:90000});
+  const result=await page.evaluate(async()=>{
+    const g=window.__neonBloomGame;
+    cancelAnimationFrame(g.frameId);
+    const setup=async()=>{
+      await g.startStage(0);
+      for(const enemy of g.enemies)enemy.hp=0;
+      g.hero.root.position.set(0,0,10);
+      g.spawnEnemy('woman',0,1,{x:0,z:1},false,0,true);
+      const woman=g.enemies.at(-1);
+      g.spawnEffects.update(2.3);woman.throwCooldown=0;
+      g.frame(.1);
+      return woman;
+    };
+    let woman=await setup();
+    const charge={animation:woman.current,loaded:!!woman.actions.throw,visible:g.fireBombs.charges.size};
+    g.pause();g.frame(1);
+    const paused={charge:g.fireBombs.charges.size,windup:woman.throwWindup,bombs:g.fireBombs.bombs.length};
+    g.resume();
+    for(let i=0;i<13;i++)g.frame(.1);
+    const launched={bombs:g.fireBombs.bombs.length,windup:woman.throwWindup};
+    const before={hp:g.state.hp,flash:g.state.damageFlash};
+    for(let i=0;i<15;i++)g.frame(.1);
+    const hit={hp:g.state.hp,flash:g.state.damageFlash};
+    woman=await setup();
+    for(let i=0;i<13;i++)g.frame(.1);
+    g.hero.root.position.x=3.6;
+    const dodgeHp=g.state.hp;
+    for(let i=0;i<15;i++)g.frame(.1);
+    const dodged={hp:g.state.hp,before:dodgeHp};
+    await g.startStage(0);
+    const reset={bombs:g.fireBombs.bombs.length,charges:g.fireBombs.charges.size};
+    return {charge,paused,launched,before,hit,dodged,reset};
+  });
+  await page.evaluate(()=>{const g=window.__neonBloomGame;g.invincible=0;g.hurtPlayer(1);});
+  await page.locator('.bloom-damage-flash').waitFor({state:'attached'});
+  assert.deepEqual(result.charge,{animation:'throw',loaded:true,visible:1});
+  assert.equal(result.paused.charge,1);
+  assert.equal(result.paused.bombs,0);
+  assert.ok(result.paused.windup>0);
+  assert.equal(result.launched.windup,0);
+  assert.ok(result.launched.bombs>0);
+  assert.ok(result.before.hp-result.hit.hp>=18);
+  assert.equal(result.hit.flash,result.before.flash+1);
+  assert.equal(result.dodged.hp,result.dodged.before);
+  assert.deepEqual(result.reset,{bombs:0,charges:0});
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify(result,null,2));
+} finally {await browser.close();}

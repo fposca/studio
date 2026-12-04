@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08090b" />
+  <meta name="description" content="El universo de NeonBoy: artista independiente argentino, guitarrista, compositor y creador de mundos. Explorá su discografía, conocé su historia y jugá a Halloween." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="NeonBoy — Music. Madness. Technology." />
+  <meta property="og:description" content="Música, arte digital y mundos que no deberían existir. Bienvenido al universo NeonBoy." />
+  <meta property="og:image" content="https://neonboy.com.ar/media/social-cover.jpg" />
+  <meta property="og:url" content="https://neonboy.com.ar/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://neonboy.com.ar/" />
+  <link rel="icon" href="/media/neonboy-mark.webp" type="image/webp" />
+  <link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/body.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/src/style.css" />
+  <title>NeonBoy — Music. Madness. Technology.</title>
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="NeonBoy, inicio"><img src="/media/neonboy-logo.webp" alt="NeonBoy" width="200" height="61" /></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    <nav id="main-nav" aria-label="Navegación principal">
+      <a href="#musica">La música</a><a href="#artista">El artista</a><a href="#universos">Los universos</a>
+      <a href="/jugar/" class="nav-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>Jugar a Halloween</a>
+    </nav>
+  </header>
+  <main id="contenido">
+    <section class="hero network-zone" id="inicio" aria-labelledby="hero-title">
+      <canvas class="network-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="short-line"></span>ARTISTA INDEPENDIENTE · ARGENTINA</p>
+        <h1 id="hero-title">MUSIC.<br /><span>MADNESS.</span><br />TECHNOLOGY.</h1>
+        <p class="hero-description">Guitarras, código y mundos imposibles.<br />Bienvenido al universo <strong>NeonBoy.</strong></p>
+        <div class="hero-actions"><a class="button button-lime" href="#musica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>Explorá la música</a><a class="button button-quiet" href="#artista">Detrás de la máscara</a></div>
+      </div>
+      <div class="hero-visual">
+        <span class="visual-label">EL PERSONAJE ESTÁ VIVO</span>
+        <div class="character-stage" data-model="neonboy">
+          <div class="character-halo" aria-hidden="true"></div>
+          <img class="character-poster" src="/media/neonboy.webp" alt="NeonBoy, con capucha negra y máscara de neón rosa" width="600" height="800" fetchpriority="high" />
+          <canvas class="character-canvas" role="img" tabindex="0" aria-label="NeonBoy en 3D. Arrastrá para girar; también podés usar las flechas izquierda y derecha." aria-describedby="character-help"></canvas>
+          <span class="model-status" role="status">Preparando el universo…</span>
+        </div>
+        <div class="character-toolbar"><p id="character-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h-4v4M4 4l5 5M16 20h4v-4m0 4-5-5M4 16v4h4m-4 0 5-5M20 8V4h-4m4 0-5 5"/></svg>Arrastrá para girar</p><button class="small-button power-button" disabled>Invocar energía</button></div>
+      </div>
+      <div class="hero-bottom"><span>SONIDO ORIGINAL. IMAGINACIÓN SIN LÍMITES.</span><button class="motion-toggle" aria-pressed="false"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Pausar movimiento</span></button></div>
+    </section>
+    <div class="discipline-strip" aria-label="Disciplinas creativas"><span>ROCK & METAL</span><i>✳</i><span>ARTE DIGITAL</span><i>✳</i><span>VIDEOJUEGOS</span><i>✳</i><span>EXPERIMENTACIÓN</span><i>✳</i><span>NEONBOY UNIVERSE</span></div>
+    <section class="music-section section-shell" id="musica" aria-labelledby="music-title">
+      <div class="section-heading"><div><p class="eyebrow">LA DISCOGRAFÍA</p><h2 id="music-title">CADA DISCO,<br /><span>OTRO MUNDO.</span></h2></div><p>Guitarras distorsionadas. Melodías atmosféricas.<br />Electrónica y paisajes cinematográficos.<br /><strong>Elegí una portada. Entrá en su universo.</strong></p></div>
+      <div class="music-tools"><div class="album-filters" role="group" aria-label="Filtrar discografía"><button class="is-active" data-filter="all" aria-pressed="true">Todos los discos</button><button data-filter="instrumental" aria-pressed="false">Instrumentales</button><button data-filter="band" aria-pressed="false">9th Revelation</button></div><span class="album-count" aria-live="polite">11 producciones</span></div>
+      <div class="album-grid" id="album-grid"></div>
+      <noscript><p>Activá JavaScript para explorar las canciones de los discos. También podés <a href="/jugar/">entrar a La Tienda de los Discos</a>.</p></noscript>
+      <div class="music-footnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13H2v7h5v-7zm16 0h2v7h-5v-7z"/></svg><p>Cada producción tiene su propia identidad sonora y visual.<br /><span>Escuchá una selección de temas de cada disco.</span></p><a href="/jugar/">O descubrilos dentro del juego</a></div>
+    </section>
+    <section class="artist-section section-shell network-zone" id="artista" aria-labelledby="artist-title">
+      <canvas class="network-canvas" aria-hidden="true"></canvas>
+      <div class="artist-portrait tilt-surface"><div class="portrait-grid" aria-hidden="true"></div><img src="/media/neonboy.webp" alt="Retrato tridimensional de NeonBoy" loading="lazy" width="600" height="800" /><span class="portrait-caption">LA IDENTIDAD ES PARTE DEL MISTERIO.</span><span class="portrait-word" aria-hidden="true">NEON<br />BOY</span></div>
+      <div class="artist-copy"><p class="eyebrow">DETRÁS DE LA MÁSCARA</p><h2 id="artist-title">UN ARTISTA.<br /><span>NINGUNA ETIQUETA.</span></h2><p class="artist-lead">Guitarrista, compositor, programador, diseñador y creador de universos.</p><p>NeonBoy es un artista independiente argentino que fusiona la música, la tecnología y el arte digital para construir un universo propio.</p><p>Con raíces en el rock y el heavy metal, compone y produce su propia música. Su inquietud creativa lo llevó a la programación, el diseño digital, la producción audiovisual y el desarrollo de videojuegos.</p><p>Canciones, videoclips, personajes, aplicaciones y mundos virtuales. Diferentes disciplinas, un mismo proyecto artístico independiente.</p>
+        <details class="origin-story"><summary>Los orígenes del personaje<span aria-hidden="true">+</span></summary><div><p>Sus orígenes están rodeados de misterio. Según cuenta la leyenda, nació en un instituto psiquiátrico y poco se sabe de su infancia. Su pasado permanece envuelto en interrogantes, y resulta difícil distinguir cuánto hay de realidad y cuánto de ficción en su historia.</p><p>Oscuro, extravagante, irreverente y experimental. Un universo donde conviven demonios, criaturas grotescas, escenarios imposibles, guitarras eléctricas y tecnología.</p><p>NeonBoy no responde a una única disciplina artística ni busca encajar dentro de una categoría. Su filosofía consiste en experimentar, reinventarse y convertir cada idea en una nueva creación.</p></div></details>
+      </div>
+    </section>
+    <section class="universe-section section-shell" id="universos" aria-labelledby="universe-title">
+      <div class="section-heading"><div><p class="eyebrow">MÁS ALLÁ DE LA MÚSICA</p><h2 id="universe-title">NO SOLO SE ESCUCHA.<br /><span>TAMBIÉN SE HABITA.</span></h2></div><p>Entretenimiento, fantasía, tecnología<br />y una buena dosis de humor absurdo.<br /><strong>Los mundos de NeonBoy.</strong></p></div>
+      <article class="halloween-feature">
+        <img class="halloween-scene" src="/media/halloween.webp" alt="La tienda de discos de NeonBoy Universe, con vinilos, personajes y luces de Halloween" loading="lazy" width="1280" height="720" />
+        <div class="halloween-shade" aria-hidden="true"></div>
+        <div class="halloween-copy"><span class="project-tag">JUGÁ EN TU NAVEGADOR</span><p class="eyebrow">NEONBOY UNIVERSE · HALLOWEEN</p><h3>LA TIENDA<br />DE LOS DISCOS.</h3><p>La música te trajo hasta acá.<br />Lo que esconde esta tienda te hará quedarte.</p><a class="button button-lime" href="/jugar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>Entrar al juego</a><span class="game-note">Sin instalar · Guardado en tu dispositivo</span></div>
+      </article>
+      <div class="project-grid">
+        <article class="project-card kart-project"><div class="project-visual character-stage" data-model="kart"><img class="character-poster" src="/media/neonkart-driver.webp" alt="NeonBoy conduciendo su kart" loading="lazy" width="640" height="640" /><canvas class="character-canvas" tabindex="0" role="img" aria-label="Kart de NeonBoy en 3D. Arrastrá o usá las flechas para girarlo."></canvas><span class="model-status" role="status">Cargando kart…</span><span class="project-interaction">ARRASTRÁ Y EXPLORÁ EL KART</span></div><div class="project-copy"><p class="eyebrow">VELOCIDAD + CAOS</p><h3>NEONKART</h3><p>El universo sale a la pista. Carreras, personajes y caos con la identidad de NeonBoy.</p><button class="text-button" data-project="neonkart">Ver el proyecto<span class="plus-icon" aria-hidden="true">+</span></button></div></article>
+        <article class="project-card zombie-project"><div class="project-visual tilt-surface"><div class="zombie-grid" aria-hidden="true"></div><img src="/media/neonboy-zombie.webp" alt="La versión zombie de NeonBoy" loading="lazy" width="600" height="800" /><span class="project-interaction">EL OTRO LADO DE LA NOCHE</span></div><div class="project-copy"><p class="eyebrow">ACCIÓN + SUPERVIVENCIA</p><h3>ZOMBIE NEON</h3><p>La noche se llena de zombies. Armas, oleadas y escenarios del universo NeonBoy.</p><button class="text-button" data-project="zombie">Ver el proyecto<span class="plus-icon" aria-hidden="true">+</span></button></div></article>
+        <article class="project-card raga-project"><div class="project-visual raga-visual" aria-hidden="true"><div class="record-sculpture"><i></i><i></i><i></i><span>N</span></div><span class="project-interaction">OTRA FRECUENCIA</span></div><div class="project-copy"><p class="eyebrow">ESTUDIO + PEDALERA DIGITAL</p><h3>NEON RAGA</h3><p>Un DAW para grabar guitarras y órganos, editar música y crear canciones. Su pedalera digital reúne amplificadores y efectos para encontrar tu sonido.</p><a class="text-button" href="https://neonboy.com.ar/neonraga/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Neon Raga en una pestaña nueva">Abrir Neon Raga<span class="plus-icon" aria-hidden="true">↗</span></a></div></article>
+      </div>
+    </section>
+    <section class="manifesto section-shell"><p class="eyebrow">LA FRONTERA ES DELIBERADAMENTE DIFUSA.</p><h2>¿EL ARTISTA<br />O EL <span>PERSONAJE?</span></h2><div class="manifesto-bottom"><p>Tal vez NeonBoy sea un músico detrás de una máscara.<br />Tal vez sea un personaje que escapó de su propio videojuego.<br /><em>O quizás nunca haya salido de aquel instituto.</em></p><a class="button button-outline" href="#musica">Volvé a la música</a></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#inicio" aria-label="Volver al inicio"><img src="/media/neonboy-logo.webp" alt="NeonBoy" width="200" height="61" loading="lazy" /></a><p>MUSIC. MADNESS. TECHNOLOGY.</p><div><span>HECHO DE MÚSICA Y CÓDIGO. ARGENTINA.</span><small>© <span id="year">2026</span> NeonBoy</small></div></footer>
+  <dialog class="album-dialog" aria-labelledby="album-title"><button class="dialog-close" aria-label="Cerrar disco">×</button><div class="album-dialog-body"></div></dialog>
+  <dialog class="project-dialog" aria-labelledby="project-title"><button class="dialog-close" aria-label="Cerrar proyecto">×</button><div class="project-dialog-body"></div></dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

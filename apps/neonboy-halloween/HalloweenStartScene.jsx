@@ -48,12 +48,13 @@ function floatingRecord(radius, labelColor) {
   return record;
 }
 
-export default function HalloweenStartScene() {
+export default function HalloweenStartScene({ reduceMotion = false }) {
   const canvasRef = useRef(null);
   const controls = useRef({ paused: false, cast: false });
   const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [status, setStatus] = useState("loading");
   controls.current.paused = paused;
+  useEffect(() => { if (reduceMotion) setPaused(true); }, [reduceMotion]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

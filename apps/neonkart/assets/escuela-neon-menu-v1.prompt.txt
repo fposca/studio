@@ -1,0 +1,11 @@
+﻿Mode: built-in image_gen
+Asset: escuela-neon-menu-v1.jpg
+
+Use case: stylized-concept
+Asset type: widescreen 16:9 background illustration for the Escuela Neon beginner driving tutorial in the NeonKart racing game.
+Primary request: A unique, welcoming driving school practice course that immediately communicates learning, practice and discovery. Premium polished cinematic 3D game artwork with realistic material detail.
+Scene: A bright open-air kart driving academy in Buenos Aires, with the Obelisk small and far away in the skyline. An orderly slalom course of orange-and-white cones occupies the central foreground, curved cyan painted driving-guide lines and white directional arrows on textured asphalt lead toward a small practice ramp and a start arch in the right middle distance. Yellow coin pickups and a dark cyan-edged question-mark item cube stand beside a designated practice lane. Guardrails, low tire barriers and training-course signs with simple arrow and steering-wheel pictograms. A clean modern academy pavilion at the far right. No people, no cars, no traffic, no enemies.
+Composition: Wide 16:9 landscape, low cinematic three-quarter view of the practice grounds with great depth. Leave the leftmost 29 percent as quiet shaded asphalt and uncluttered scenery for the existing menu overlay. Place the distinctive cones, training signs, ramp and practice course across the center and right half. Leave upper right blue sky fairly clear for short HTML heading. Foreground cones should be visually recognizable even in a small thumbnail.
+Lighting: Warm morning daylight with soft long shadows, pale blue sky and fine white clouds, friendly inviting mood. Clear legibility, attractive cyan and fresh lime accents with orange cones.
+Materials: tactile fine asphalt grain, slightly worn painted arrows, rubber, brushed aluminum, physically plausible soft reflections, high quality game key art, carefully art-directed.
+Constraints: Background artwork only, no user interface, no menu panels, no large typography, no title, no logos, no watermark, no chalkboard, no giant keyboard, no photomontage, no exaggerated speed effects. Only isolated simple question marks and instructional pictograms are allowed as in-world signs.

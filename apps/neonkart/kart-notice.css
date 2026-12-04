@@ -1,0 +1,101 @@
+.nk-notices {
+  position: absolute; z-index: 4; top: max(105px, 15vh); left: 50%;
+  transform: translateX(-50%); width: min(412px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.nk-has-threat .nk-notices { top: calc(var(--threat-top) + var(--threat-height) + var(--curse-height) + 12px); }
+.nk-notice-card {
+  position: relative; isolation: isolate; overflow: hidden; padding: 12px 16px 11px;
+  border: 1px solid #a6cad23d; border-left: 3px solid var(--notice-accent);
+  border-radius: 4px 16px 4px 12px;
+  color: #f0f7fa; background: linear-gradient(115deg, #162431f5, #09111bed 72%);
+  box-shadow: 0 12px 30px #0006, inset 0 1px #ffffff10;
+  backdrop-filter: blur(10px);
+  animation: nk-notice-arrive .26s cubic-bezier(.2,.75,.25,1) backwards;
+  transition: opacity .16s ease-out;
+}
+.nk-notice-card::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(ellipse at 0% 50%, var(--notice-accent), transparent 65%); opacity: .09;
+}
+.nk-notice-card::after {
+  content: ''; position: absolute; top: 8px; right: 9px; width: 24px; height: 6px;
+  border-top: 1px solid var(--notice-accent); border-right: 1px solid var(--notice-accent); opacity: .45;
+}
+.nk-notice-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.nk-notice-heading span { display: flex; align-items: center; gap: 6px; color: var(--notice-accent); font: 800 9px/1.2 Rajdhani, sans-serif; letter-spacing: .14em; }
+.nk-notice-heading i { width: 4px; height: 4px; background: currentColor; box-shadow: 0 0 6px currentColor; transform: rotate(45deg); }
+.nk-notice-heading b { padding-right: 7px; color: #89a0af; font: 700 7px/1 Rajdhani, sans-serif; letter-spacing: .12em; }
+.nk-notice-heading em { margin-left: 5px; font-style: normal; color: var(--notice-accent); }
+.nk-notice-body { display: flex; align-items: center; gap: 12px; }
+.nk-notice-icon { position: relative; flex: 0 0 47px; width: 47px; height: 47px; display: grid; place-items: center; color: var(--notice-accent); background: #030b133d; border: 1px solid #afcdd529; border-radius: 10px 3px 10px 3px; }
+.nk-notice-icon svg { width: 28px; height: 28px; filter: drop-shadow(0 0 5px #ffffff12); }
+.nk-notice-icon i { position: absolute; bottom: -1px; left: 10px; right: 10px; height: 2px; background: currentColor; opacity: .7; }
+.nk-notice-copy { min-width: 0; flex: 1; }
+.nk-notice-copy h2 { margin: 0; font: 800 25px/.98 'Barlow Condensed', Bahnschrift, sans-serif; letter-spacing: .025em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.nk-notice-copy p { margin: 5px 0 0; font: 600 12px/1.15 Rajdhani, sans-serif; color: #b6c9d5; }
+.nk-notice-metric { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 59px; padding-left: 12px; border-left: 1px solid #b6d3df26; }
+.nk-notice-metric strong { font: 700 38px/.9 'Barlow Condensed', Bahnschrift, sans-serif; color: var(--notice-accent); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.nk-notice-metric small { margin-top: 5px; font: 800 7px/1.1 Rajdhani, sans-serif; color: #bacbd2; letter-spacing: .12em; }
+.nk-notice-action { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 7px; border-top: 1px solid #cadfea15; }
+.nk-notice-action>span { color: #819ca9; font: 700 7px/1.2 Rajdhani, sans-serif; letter-spacing: .13em; }
+.nk-notice-action b { display: flex; align-items: center; gap: 6px; font: 700 10px/1.2 Rajdhani, sans-serif; color: #deebf0; }
+.nk-notice-action kbd { display: grid; place-items: center; min-width: 19px; height: 17px; padding: 0 4px; border: 1px solid #b4cdd466; border-bottom-width: 2px; border-radius: 3px; font: 800 10px Rajdhani, sans-serif; color: var(--notice-accent); }
+.nk-notice-lifetime { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #a8bac914; }
+.nk-notice-lifetime i { display: block; width: 100%; height: 100%; background: var(--notice-accent); transform: scaleX(var(--notice-progress)); transform-origin: left; transition: transform .12s linear; opacity: .8; }
+.nk-notice-card.is-leaving { opacity: .05; }
+.nk-notice-announcement { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes nk-notice-arrive { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media(max-width: 1100px) {
+  .nk-notices { top: 80px; width: min(360px, 48vw); }
+  .nk-notice-card { padding: 10px 12px; }
+  .nk-notice-copy h2 { font-size: 22px; }
+  .nk-notice-copy p { font-size: 11px; }
+  .nk-notice-body { gap: 9px; }
+  .nk-notice-icon { flex-basis: 39px; width: 39px; height: 39px; }
+  .nk-notice-icon svg { width: 25px; height: 25px; }
+  .nk-notice-metric { min-width: 48px; padding-left: 9px; }
+  .nk-notice-metric strong { font-size: 32px; }
+}
+@media(max-width: 620px) {
+  .nk-notices { top: 158px; width: min(350px, calc(100vw - 28px)); }
+}
+/* Touch notices sit below the instruments and above the kart/controls, without covering the racing line. */
+.nk-mobile-ui .nk-notices, .nk-mobile-ui.nk-has-threat .nk-notices { top: 64px; bottom: auto; left: auto; right: max(10px, env(safe-area-inset-right)); transform: none; width: min(285px, 39vw); }
+.nk-mobile-ui .nk-notice-card { padding: 8px 10px; backdrop-filter: none; background: linear-gradient(115deg, #162431f2, #09111bf2); }
+.nk-mobile-ui .nk-notice-heading { margin-bottom: 6px; }
+.nk-mobile-ui .nk-notice-heading span { font-size: 7px; letter-spacing: .1em; }
+.nk-mobile-ui .nk-notice-heading b { display: none; }
+.nk-mobile-ui .nk-notice-copy h2 { font-size: 21px; }
+.nk-mobile-ui .nk-notice-copy p { font-size: 10px; }
+.nk-mobile-ui .nk-notice-icon { flex-basis: 34px; width: 34px; height: 34px; }
+.nk-mobile-ui .nk-notice-icon svg { width: 23px; height: 23px; }
+.nk-mobile-ui .nk-notice-metric strong { font-size: 30px; }
+.nk-mobile-ui .nk-notice-action { margin-top: 7px; padding-top: 5px; }
+.nk-mobile-ui .nk-notice-action>span { font-size: 6px; }
+@media(max-width: 620px) and (min-height: 451px) {
+  .nk-mobile-ui .nk-notices, .nk-mobile-ui.nk-has-threat .nk-notices { top: 64px; width: min(285px, 39vw); }
+}
+@media(max-height: 450px) {
+  .nk-notices { top: 64px; }
+  .nk-notice-card { padding: 7px 10px; }
+  .nk-notice-heading { margin-bottom: 5px; }
+  .nk-notice-copy h2, .nk-mobile-ui .nk-notice-copy h2 { font-size: 20px; }
+  .nk-notice-copy p, .nk-mobile-ui .nk-notice-copy p { font-size: 10px; }
+  .nk-notice-icon { flex-basis: 34px; width: 34px; height: 34px; }
+  .nk-notice-metric strong { font-size: 28px; }
+  .nk-notice-action { margin-top: 6px; padding-top: 5px; }
+}
+@media(max-height: 300px) {
+  .nk-mobile-ui .nk-notices, .nk-mobile-ui.nk-has-threat .nk-notices { top: 54px; }
+  .nk-mobile-ui .nk-notice-action, .nk-mobile-ui .nk-notice-copy p { display: none; }
+  .nk-mobile-ui .nk-notice-card { padding: 5px 8px; }
+  .nk-mobile-ui .nk-notice-heading { display: none; }
+  .nk-mobile-ui .nk-notice-icon { flex-basis: 30px; width: 30px; height: 30px; }
+  .nk-mobile-ui .nk-notice-metric strong { font-size: 26px; }
+  .nk-mobile-ui .nk-notice-copy h2 { font-size: 18px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .nk-notice-card { animation: none; transition: none; }
+  .nk-notice-lifetime i { transition: none; }
+}

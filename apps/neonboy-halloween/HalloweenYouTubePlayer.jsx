@@ -22,10 +22,14 @@ function loadYouTubeApi() {
   return apiPromise;
 }
 
-export default function HalloweenYouTubePlayer({ videoId, title, onPlaybackChange }) {
+export default function HalloweenYouTubePlayer({ videoId, title, onPlaybackChange, volume = 1 }) {
   const iframeRef = useRef(null);
   const callbackRef = useRef(onPlaybackChange);
   callbackRef.current = onPlaybackChange;
+  const playerRef = useRef(null);
+  const volumeRef = useRef(volume);
+  volumeRef.current = volume;
+  useEffect(() => { try { playerRef.current?.setVolume(Math.round(volume * 100)); } catch { /* The player may not be ready. */ } }, [volume]);
 
   const resumeAt = Math.floor(resumePositions.get(videoId) || 0);
   useEffect(() => {
@@ -43,11 +47,12 @@ export default function HalloweenYouTubePlayer({ videoId, title, onPlaybackChang
       };
       player = new YT.Player(iframeRef.current, {
         events: {
-          onReady: (event) => report(event.target.getPlayerState()),
+          onReady: (event) => { event.target.setVolume(Math.round(volumeRef.current * 100)); report(event.target.getPlayerState()); },
           onStateChange: (event) => report(event.data),
           onError: () => { if (active) callbackRef.current(false); }
         }
       });
+      playerRef.current = player;
     }).catch(() => {
       // If YouTube is blocked, keep the background paused while the iframe is open.
     });
@@ -55,6 +60,7 @@ export default function HalloweenYouTubePlayer({ videoId, title, onPlaybackChang
       active = false;
       document.removeEventListener("visibilitychange", pauseWhenHidden);
       if (player) {
+        playerRef.current = null;
         try {
           const currentTime = player.getCurrentTime();
           if (Number.isFinite(currentTime) && currentTime > 0) resumePositions.set(videoId, currentTime);

@@ -84,10 +84,10 @@ function inPlaceClip(source, name) {
   return clip;
 }
 
-export default function HalloweenStoreScene({ initialSave, onPlayerPosition, albums, vision, damageActive, locked, credits, onSelectAlbum, onInteract, onNearby, onReady, onProgress, onViewChange, lightingEvent, reduceFlashing, onAmbientOpportunity, touchRun, touchMoveRef, onOrbStatus, glassesCollected, chestOpen, realityKeyOwned, visionActivation, hideDefeatedDemon, onDemonApproach, onDemonHit, onDemonTaunt, onDemonShieldHit, onPlayerDamage, judgePhase, onJudgeHit, onJudgeEvent, onJudgeDeathComplete, vhsCollected, anniversaryUnlocked, secretVinylUnlocked, phoneRinging, onSecretDiscovered, onMirrorWhisper, onContextChange, graphicsMode = "auto", onPerformance, overlayOpen = false, guideReveal, onGuideRevealDone, onGuideRevealStep, tourProgressRef, guideReady, guideTarget, guideMarkerRef }) {
+export default function HalloweenStoreScene({ initialSave, onPlayerPosition, albums, vision, damageActive, locked, credits, onSelectAlbum, onInteract, onNearby, onReady, onProgress, onViewChange, lightingEvent, reduceFlashing, onAmbientOpportunity, touchRun, touchMoveRef, onOrbStatus, effectsVolume, glassesCollected, chestOpen, realityKeyOwned, visionActivation, hideDefeatedDemon, onDemonApproach, onDemonHit, onDemonTaunt, onDemonShieldHit, onPlayerDamage, judgePhase, onJudgeHit, onJudgeEvent, onJudgeDeathComplete, vhsCollected, anniversaryUnlocked, secretVinylUnlocked, phoneRinging, onSecretDiscovered, onMirrorWhisper, onContextChange, graphicsMode = "auto", onPerformance, overlayOpen = false, guideReveal, onGuideRevealDone, onGuideRevealStep, tourProgressRef, guideReady, guideTarget, guideMarkerRef }) {
   const canvasRef = useRef(null);
   const propsRef = useRef(null);
-  propsRef.current = { initialSave, onPlayerPosition, vision, locked, credits, onSelectAlbum, onInteract, onNearby, onReady, onProgress, onViewChange, lightingEvent, reduceFlashing, onAmbientOpportunity, touchRun, touchMoveRef, onOrbStatus, glassesCollected, chestOpen, realityKeyOwned, visionActivation, hideDefeatedDemon, onDemonApproach, onDemonHit, onDemonTaunt, onDemonShieldHit, onPlayerDamage, judgePhase, onJudgeHit, onJudgeEvent, onJudgeDeathComplete, vhsCollected, anniversaryUnlocked, secretVinylUnlocked, phoneRinging, onSecretDiscovered, onMirrorWhisper, onContextChange, graphicsMode, onPerformance, overlayOpen, guideReveal, onGuideRevealDone, onGuideRevealStep, tourProgressRef, guideReady, guideTarget, guideMarkerRef };
+  propsRef.current = { initialSave, onPlayerPosition, vision, locked, credits, onSelectAlbum, onInteract, onNearby, onReady, onProgress, onViewChange, lightingEvent, reduceFlashing, onAmbientOpportunity, touchRun, touchMoveRef, onOrbStatus, effectsVolume, glassesCollected, chestOpen, realityKeyOwned, visionActivation, hideDefeatedDemon, onDemonApproach, onDemonHit, onDemonTaunt, onDemonShieldHit, onPlayerDamage, judgePhase, onJudgeHit, onJudgeEvent, onJudgeDeathComplete, vhsCollected, anniversaryUnlocked, secretVinylUnlocked, phoneRinging, onSecretDiscovered, onMirrorWhisper, onContextChange, graphicsMode, onPerformance, overlayOpen, guideReveal, onGuideRevealDone, onGuideRevealStep, tourProgressRef, guideReady, guideTarget, guideMarkerRef };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -177,7 +177,7 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
     const textureCache = createHalloweenTextureCache();
     textureCache.prepare(scene);
     const codeVision = createHalloweenCodeVision(scene);
-    const footsteps = createHalloweenFootsteps(STEP_URLS);
+    const footsteps = createHalloweenFootsteps(STEP_URLS, () => propsRef.current.effectsVolume);
     canvas.dataset.frequencyVision = "inactive";
     let contextLost = false;
     const onContextLost = (event) => { event.preventDefault(); contextLost = true; propsRef.current.onContextChange?.(true); };
@@ -711,7 +711,7 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
           judgeCameraStartTarget.copy(lookAt);
         }
         judgeEntranceCameraPose(judgeCameraStart, judgeCameraStartTarget, judge.position,
-          reducedMotion ? JUDGE_ENTRANCE_SECONDS : (performance.now() - judgeCameraStartTime) / 1000, camera.position, lookAt);
+          (reducedMotion || propsRef.current.reduceFlashing) ? JUDGE_ENTRANCE_SECONDS : (performance.now() - judgeCameraStartTime) / 1000, camera.position, lookAt);
       } else if (cameraJudgePhase === "intro" && (judgeCameraMode === "spawning" || judgeCameraMode === "return")) {
         if (judgeCameraMode === "spawning") { judgeCameraMode = "return"; judgeCameraStartTime = performance.now(); }
         if (view.firstPerson) judgePlayerLook.set(
@@ -720,7 +720,7 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
           desiredCamera.z - Math.cos(view.yaw) * Math.cos(view.firstPitch));
         else judgePlayerLook.set(player.x, player.y + 1.2, player.z);
         if (judgeReturnCameraPose(judge.position, judgeCameraReturnStart, judgeCameraReturnLook, desiredCamera, judgePlayerLook,
-          reducedMotion ? JUDGE_RETURN_SECONDS : Math.max(0, (performance.now() - judgeCameraStartTime) / 1000 - JUDGE_INTRO_HOLD_SECONDS), camera.position, lookAt)) judgeCameraMode = "done";
+          (reducedMotion || propsRef.current.reduceFlashing) ? JUDGE_RETURN_SECONDS : Math.max(0, (performance.now() - judgeCameraStartTime) / 1000 - JUDGE_INTRO_HOLD_SECONDS), camera.position, lookAt)) judgeCameraMode = "done";
       } else if (cameraJudgePhase !== "intro") judgeCameraMode = "inactive";
       if (guideCamera.active) {
         if ((reveal?.next || 0) !== seenRevealNext) { seenRevealNext = reveal.next; guideCamera.next(); }
@@ -883,7 +883,7 @@ export default function HalloweenStoreScene({ initialSave, onPlayerPosition, alb
         spinner.rotation.y += dt * (2.8 + index % 3 * .25);
         spinner.position.y = spinner.userData.baseY + Math.sin(elapsed * 3.2 + index * .58) * .025;
       });
-      shop.atmosphere?.update(elapsed, reducedMotion, false, false);
+      shop.atmosphere?.update(elapsed, reducedMotion || propsRef.current.reduceFlashing, false, false);
       const event = propsRef.current.lightingEvent;
       const age = event ? (performance.now() - event.startedAt) / 1000 : 0;
       const target = propsRef.current.judgePhase === "spawning" ? .42

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { paintRallyLedSign } from './RallyLedSign.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sampleTrack, nearestTrack, TRACK_LENGTH, TRACK_WIDTH } from './track.js';
 
@@ -19,6 +20,7 @@ export function createRecoletaArchitecture(parent, stoneMap) {
   const slate = mat(new THREE.MeshStandardMaterial({ map: stoneMap, bumpMap: stoneMap, bumpScale: .1, color: 0x686b65, roughness: .9 }));
   const iron = mat(new THREE.MeshStandardMaterial({ color: 0x232826, metalness: .65, roughness: .5 }));
   const bronze = mat(new THREE.MeshStandardMaterial({ color: 0x79633d, metalness: .62, roughness: .55 }));
+  const cyan = mat(new THREE.MeshBasicMaterial({ color: 0x82ffc0, toneMapped: false }));
   const glass = mat(new THREE.MeshStandardMaterial({ color: 0x131c1f, roughness: .31, metalness: .25 }));
   const lampGlass = mat(new THREE.MeshBasicMaterial({ color: 0xffdc9b }));
   const gateMap = canvasMap(256, 512, (c, w, h) => {
@@ -145,9 +147,11 @@ export function createRecoletaArchitecture(parent, stoneMap) {
     if (nearestTrack(x, z).distance < TRACK_WIDTH / 2 + 16) continue;
     mausoleum(x, z, row % 2 ? Math.PI : 0, row * 9 + col, true);
   }
+  const lanterns = [];
   // Slender traditional street lamps between the mausoleums.
   for (let i = 0; i < count; i += 3) for (const side of [-1, 1]) {
     const p = sampleTrack((i + .5) / count, side * (TRACK_WIDTH / 2 + 2.65)); begin(p.position.x, p.position.z, p.heading);
+    lanterns.push(new THREE.Vector3(p.position.x, 4, p.position.z));
     part(drum, iron, 0, .22, 0, .28, .44, .28); part(column, iron, 0, 1.95, 0, .075, 3.5, .075);
     block(iron, 0, 3.65, 0, .65, .12, .65); block(lampGlass, 0, 4, 0, .42, .64, .42);
     for (const x of [-.26, .26]) for (const z of [-.26, .26]) block(iron, x, 4, z, .045, .72, .045);
@@ -200,10 +204,15 @@ export function createRecoletaArchitecture(parent, stoneMap) {
   const lettering = mat(new THREE.MeshStandardMaterial({map:inscription,roughness:.9}));
   part(plane, lettering, 0, 12.18, 1.52, 25, 1.05, 1);
   const raceSign = canvasMap(1024, 128, (c,w,h) => {
-    c.fillStyle='#182025';c.fillRect(0,0,w,h);c.strokeStyle='#c5ac7b';c.lineWidth=5;c.strokeRect(7,7,w-14,h-14);
-    c.textAlign='center';c.textBaseline='middle';c.font='bold 44px sans-serif';c.fillStyle='#f5e8cd';c.fillText('NEONKART / RECOLETA / 04',w/2,h/2);
+    paintRallyLedSign(c,w,h,{title:'RECOLETA',number:'03',
+      subtitle:'SALIDA / META  //  CEMENTERIO',accent:'#b2ead1'});
   }); textures.add(raceSign);
   const sign = mat(new THREE.MeshBasicMaterial({map:raceSign,toneMapped:false}));
+  block(iron,0,9.48,0,12.5,1.46,4.08);
+  for(const face of [-1,1]) {
+    block(bronze,0,10.17,face*2.1,12.3,.08,.09);
+    block(cyan,0,8.8,face*2.1,11.7,.035,.06);
+  }
   for (const face of [-1,1]) part(plane, sign, 0, 9.48, face*2.12, 12, 1.2, 1, 0, face<0?Math.PI:0);
   block(iron,0,8.48,0,3.9,.6,1);
   const lamps = [];
@@ -243,7 +252,7 @@ export function createRecoletaArchitecture(parent, stoneMap) {
   }
   indexed.forEach(g=>g.dispose());
   indexed.clear(); cells.clear(); batches.clear();
-  return { root, solids: [], update(time, racing, countdown=null) {
+  return { root, solids: [], lanterns, update(time, racing, countdown=null) {
     for(const lamp of lamps){const waiting=countdown!==null,lit=waiting?lamp.userData.index<4-countdown:racing;
       lamp.material.color.setHex(lit?(waiting?0xff6354:0x82ffc0):0x27302c);}
   }, dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});

@@ -1,9 +1,9 @@
-﻿import * as THREE from "three";
+import * as THREE from "three";
 import { sampleTrack, TRACK_LENGTH } from "./track.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { coinHitTime, coinStations, JUMP_ROWS, JUMP_ROW_LANES } from "./kartCoinRules.js";
+import { coinHitTime, coinStations, coinJumpRows, coinJumpLane } from "./kartCoinRules.js";
 
-function coinFaceTexture() {
+export function coinFaceTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 128;
   const ctx = canvas.getContext("2d");
@@ -68,11 +68,12 @@ export class KartCoins {
     this.markerGeometry = new THREE.PlaneGeometry(4.2, 2.1);
     this.markerGeometry.rotateX(-Math.PI / 2);
     this.markerMaterial = new THREE.MeshBasicMaterial({ map: this.markerTexture, transparent: true, depthWrite: false, toneMapped: false });
-    this.markers = new THREE.InstancedMesh(this.markerGeometry, this.markerMaterial, JUMP_ROWS.length);
+    const jumpRows = circuit === 'casaRosada' ? [] : coinJumpRows(circuit);
+    this.markers = new THREE.InstancedMesh(this.markerGeometry, this.markerMaterial, jumpRows.length);
     this.markers.frustumCulled = false; this.root.add(this.markers);
     this.transform = new THREE.Object3D();
-    JUMP_ROWS.forEach((progress, index) => {
-      const path = sampleTrack(progress - 1 / TRACK_LENGTH, JUMP_ROW_LANES[index]);
+    jumpRows.forEach((progress, index) => {
+      const path = sampleTrack(progress - 1 / TRACK_LENGTH, coinJumpLane(circuit, index));
       this.transform.position.set(path.position.x, .055, path.position.z);
       this.transform.rotation.set(0, path.heading, 0);
       this.transform.scale.setScalar(1); this.transform.updateMatrix();

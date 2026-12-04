@@ -1,13 +1,16 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { coinHitTime } from "./kartCoinRules.js";
-import { KART_SKINS, getKartSkin, skinAcceleration, skinCoinRadius, skinDamage,
+import { KART_SKINS, KART_MENU_SKINS, getKartSkin, skinAcceleration, skinCoinRadius, skinDamage,
   skinJumpSpeed, skinMaxSpeed, skinRecovery, skinWeaponRadius, canChillRival } from "./kartSkins.js";
 
-test("seven selectable karts have distinct models and the original remains the fallback", () => {
+test("seven kart models remain available while only four appear in the garage", () => {
   assert.equal(KART_SKINS.length, 7);
+  assert.deepEqual(KART_MENU_SKINS.map(skin => skin.id), ["original", "fast", "zombie", "icecream"]);
   assert.equal(new Set(KART_SKINS.map(skin => skin.model)).size, 7);
   assert.equal(getKartSkin("missing").id, "original");
+  assert.equal(getKartSkin("morgue").id, "zombie");
+  assert.equal(KART_SKINS.filter(skin => skin.id === "zombie").length, 1);
   assert.equal(getKartSkin("original").headingOffset, Math.PI);
   assert.equal(getKartSkin("toilet").headingOffset, Math.PI);
   for (const skin of KART_SKINS.filter(skin => !["original", "toilet"].includes(skin.id))) {

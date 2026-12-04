@@ -1,0 +1,124 @@
+.nk-burger{position:absolute;inset:0;z-index:45;overflow:hidden;color:#fff5df;background:#0b1524;font-family:Arial,Helvetica,sans-serif}
+.nk-burger-scene,.nk-burger-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nk-burger-scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07101f54,transparent 45%,#07101fa0 100%),linear-gradient(0deg,#070d1ca6,transparent 27%)}
+.nk-burger-head{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:flex-start;gap:24px;padding:16px 24px;background:linear-gradient(#081221e8,#081221a8 80%,transparent)}
+.nk-burger-head-logo{display:block;width:clamp(165px,14vw,205px);height:auto;max-height:69px;margin:3px 0;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 13px #ffb83a36)}
+.nk-burger-head small,.nk-burger-balance small,.nk-burger-catalog small{font-size:10px;font-weight:900;letter-spacing:.16em;color:#7ae8d5}
+.nk-burger-head p{font-size:11px;letter-spacing:.14em;margin:0;color:#c9d5d1;text-transform:uppercase}
+.nk-burger-balance{margin-left:auto;padding:9px 20px;border:1px solid #e8b8397a;border-radius:8px;background:#101724d9;text-align:right;box-shadow:0 0 22px #ffb4231c}
+.nk-burger-balance strong{display:block;font-size:29px;line-height:1;color:#ffe16e}.nk-burger-balance em{font-size:14px;font-style:normal}
+.nk-burger-balance span{display:block;color:#c5c8c8;font-size:10px;margin-top:3px}
+.nk-burger button{font-family:inherit;font-weight:900;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.nk-burger button:hover:not(:disabled){transform:translateY(-1px);border-color:#ffe37f;background:#75432b}
+.nk-burger button:disabled{opacity:.45;cursor:default}
+.nk-burger-head>button{color:#ffe1ae;background:#201925e5;border:1px solid #c18758;padding:11px 15px;border-radius:6px}
+.nk-burger-catalog{position:absolute;z-index:3;right:12px;top:108px;bottom:48px;width:min(430px,calc(100vw - 24px));display:flex;flex-direction:column;border:1px solid #f4c853;border-radius:10px;background:#0a1524f2;box-shadow:0 20px 60px #000c,0 0 28px #e5ae3822;overflow:hidden}
+.nk-burger-catalog-head{padding:17px 18px 9px}.nk-burger-catalog-head h3{margin:7px 0 4px;color:#ffe16e;font-size:20px}.nk-burger-catalog-head p{font-size:12px;color:#d0c8b7;line-height:1.35;margin:4px 0 10px}.nk-burger-catalog-head button{background:#1b3240;border:1px solid #4ea8a4;color:#9bead9;border-radius:5px;padding:7px 10px;font-size:10px}
+.nk-burger-catalog nav{display:flex;gap:5px;padding:5px 12px 10px;overflow-x:auto}.nk-burger-catalog nav button{flex:1;white-space:nowrap;border:1px solid #476174;border-radius:5px;padding:9px 6px;background:#1a2736;color:#c9d5dd;font-size:10px}.nk-burger-catalog nav button.selected{background:#654126;color:#ffeb9c;border-color:#ffc256}
+.nk-burger-products{overflow:auto;padding:0 12px 12px}.nk-burger-products article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:12px;margin:0 0 8px;border:1px solid #344457;background:#111f30;border-radius:7px}.nk-burger-products article strong{display:block;font-size:13px}.nk-burger-products article small{display:block;font-weight:500;letter-spacing:0;font-size:11px;line-height:1.35;color:#bbcad0;margin-top:4px}.nk-burger-products article>span{font-size:15px;font-weight:900;color:#ffdc70}.nk-burger-products article button{grid-column:1/-1;border:1px solid #ffc75c;border-radius:5px;padding:8px;background:#4e3322;color:#ffe3a8;font-size:11px}
+.nk-burger-note{font-size:10px;line-height:1.35;color:#a9c3c2;margin:auto 16px 12px}
+.nk-burger-notice{pointer-events:none;position:absolute;z-index:5;left:50%;bottom:50px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;max-width:min(500px,90vw);padding:12px 16px;border-radius:6px;background:#1b2434;border:1px solid #ffce5d;box-shadow:0 10px 25px #000a;font-size:12px}.nk-burger-notice strong{color:#ffdc70}
+.nk-burger-foot{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:12px 18px;background:#070e1ad9;font-size:11px;letter-spacing:.05em;color:#b3ced0;text-align:center}
+@media(max-width:700px){.nk-burger-head{padding:9px;gap:6px}.nk-burger-head-logo{width:125px;max-height:44px;margin:2px 0}.nk-burger-head p,.nk-burger-balance span{display:none}.nk-burger-balance{padding:5px 8px}.nk-burger-balance strong{font-size:19px}.nk-burger-head>button{padding:7px;font-size:10px}.nk-burger-catalog{top:68px;bottom:35px;width:min(345px,calc(100vw - 12px));right:6px}.nk-burger-catalog-head{padding:10px}.nk-burger-catalog-head h3{font-size:15px}.nk-burger-catalog nav{padding:4px}.nk-burger-catalog nav button{font-size:9px;padding:6px 3px}.nk-burger-foot{padding:5px;font-size:9px}}
+
+.nk-intro-burger{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:7px;padding:11px 14px;border:1px solid #f5c64d;border-radius:6px;background:#35211fdb;color:#ffe28a;font:900 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px #fdc44630}.nk-intro-burger:hover{background:#543128}.nk-intro-burger span{color:#90f5b3;white-space:nowrap}
+.nk-burger-entry{position:absolute;z-index:18;left:50%;bottom:132px;transform:translateX(-50%);padding:12px 18px;border:1px solid #ffd35b;border-radius:7px;background:#151f2aef;color:#ffe06c;font:900 13px Arial,sans-serif;letter-spacing:.07em;cursor:pointer;box-shadow:0 0 24px #ffc34355}.nk-burger-entry:hover{background:#63432b}
+
+
+/* Product cards mirror the illustrated menu screens behind the counter. */
+.nk-burger-catalog{width:min(470px,calc(100vw - 24px));border-color:#91c1bb75;background:linear-gradient(145deg,#172834f5,#0b1725fa);box-shadow:0 24px 70px #000a,0 0 36px #69dac016}
+.nk-burger-products article{grid-template-columns:100px minmax(0,1fr) auto;align-items:center;gap:8px 10px;padding:12px;border-color:#54727b66;background:linear-gradient(120deg,#213542,#142532);border-radius:11px}
+.nk-burger-products .nk-burger-product-art{grid-row:1/3;display:block;width:100px;height:86px;object-fit:contain;background:radial-gradient(ellipse at center,#4da59e25,transparent 75%);border:1px solid #71b6b222;border-radius:8px}
+.nk-burger-products article>span{font-size:18px;white-space:nowrap}
+.nk-burger-products article button{grid-column:2/-1;border-color:#9dccbd6b;background:#28443f;color:#bdf3d9;border-radius:6px}
+.nk-burger-products article strong{font-size:13px;line-height:1.25}
+.nk-burger-products article small{line-height:1.4}
+.nk-burger-catalog nav button.selected{background:#31574e;border-color:#89d8bf;color:#d2ffe8}
+@media(max-width:700px){.nk-burger-catalog{width:min(365px,calc(100vw - 12px))}.nk-burger-products article{grid-template-columns:72px minmax(0,1fr) auto;gap:7px;padding:9px}.nk-burger-products .nk-burger-product-art{width:72px;height:76px}.nk-burger-products article>span{font-size:15px}.nk-burger-products article strong{font-size:12px}}
+
+.nk-burger-arrival{position:absolute;z-index:18;right:clamp(12px,2vw,28px);top:clamp(110px,29vh,230px);width:clamp(230px,26vw,340px);max-width:calc(100vw - 24px);box-sizing:border-box;display:flex;align-items:stretch;flex-direction:column;gap:6px;padding:11px 14px;border:1px solid #e7c65b99;border-radius:10px;background:linear-gradient(140deg,#162b31ed,#121d2aed);box-shadow:0 10px 30px #0007;text-align:left;pointer-events:none}
+.nk-burger-arrival>small{color:#8ce7ce;font:800 10px Arial,sans-serif;letter-spacing:.14em}
+.nk-burger-arrival>strong{color:#ffe69d;font:800 13px Arial,sans-serif}
+.nk-burger-arrival>span{font:11px Arial,sans-serif;color:#b8cbcc}
+.nk-burger-arrival .nk-burger-entry{position:static;transform:none;padding:8px 9px;white-space:normal;pointer-events:auto;font-size:10px;letter-spacing:.02em}
+.nk-burger-arrival kbd{border:1px solid #f8d77d77;border-radius:3px;padding:2px 5px;margin-left:9px}
+@media(max-width:700px){.nk-burger-arrival{top:96px;right:9px;width:min(210px,48vw);padding:9px 10px}.nk-burger-arrival>strong{font-size:11px}}
+
+.nk-burger-arrival-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.nk-burger-arrival .nk-burger-express{border-color:#85e6c4;background:#1a4039;color:#bbffe4}
+.nk-burger-arrival.is-exiting{border-color:#6bdfb5;background:linear-gradient(140deg,#16352bf5,#121d2af5)}
+.nk-burger-arrival.is-exiting>strong{color:#aaf5d6}
+.nk-burger-head>button kbd{display:inline-block;margin-left:5px;padding:2px 4px;border:1px solid #bf97765e;border-radius:3px;font:700 10px monospace}
+@media(max-width:700px){.nk-burger-arrival-actions{grid-template-columns:1fr;gap:5px}.nk-burger-arrival-actions .nk-burger-entry{font-size:10px;padding:7px}.nk-burger-head>button{max-width:112px}.nk-burger-arrival>span{font-size:10px}}
+
+.nk-burger-fitout{flex-shrink:0;margin:0 12px 8px;border:1px solid #5a998359;border-radius:8px;background:#142b2b}
+.nk-burger-fitout summary{cursor:pointer;padding:9px 11px;font-size:10px;color:#9ee5cc}
+.nk-burger-fitout summary>span{font-weight:800;letter-spacing:.08em}.nk-burger-fitout summary>b{display:block;margin:4px 0 0 13px;font-size:11px;color:#e3f5e7}
+.nk-burger-fitout-body{max-height:220px;overflow:auto;padding:0 10px 10px}
+.nk-burger-fitout-parts{display:grid;grid-template-columns:1fr 1fr;gap:7px;border-top:1px solid #73b29333;padding-top:7px}
+.nk-burger-fitout-parts>div{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700}
+.nk-burger-fitout img{object-fit:contain;flex-shrink:0}.nk-burger-fitout .is-stock{filter:grayscale(1);opacity:.45}
+.nk-burger-fitout-body>button{width:100%;margin-top:6px;padding:7px;border:1px solid #59897e;background:#1f3939;color:#bce9dc;border-radius:5px;font-size:9px}
+.nk-burger-fitout-weapons{display:grid;gap:4px;margin-top:8px}.nk-burger-fitout-weapons>div{display:flex;align-items:center;gap:7px;background:#0b1c264f;border-radius:5px;font-size:11px;padding:4px}
+.nk-burger-fitout-weapons b{margin-left:auto;text-align:right;font-size:18px;color:#ffe19b}.nk-burger-fitout-weapons small{display:block;margin-top:2px;font-size:9px;font-weight:500;letter-spacing:0;color:#aec8c5}
+.nk-burger-fitout-body p{font-size:10px;color:#b8cdca;line-height:1.45;margin:9px 0 0}
+.nk-burger-products article.is-installed{border-color:#77c5a275;background:linear-gradient(120deg,#213c3d,#162c31)}
+.nk-burger-products article.is-installed button:disabled{opacity:1;background:#204938;color:#aaf3bd;border-color:#6aaf7e80}
+.nk-burger-ammo-count{display:block;margin-top:7px;color:#f0d38d;font-size:9px;font-style:normal;font-weight:800;letter-spacing:.02em}
+.nk-burger-products article .nk-burger-after-balance{grid-column:2/-1;text-align:right;font-size:10px;color:#9abcb7;margin:0}
+.nk-burger-installation{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-bottom:10px;padding:12px;background:linear-gradient(135deg,#25463d,#18312e);border:1px solid #86d6a8;border-radius:10px}
+.nk-burger-installation img{object-fit:contain}.nk-burger-installation small{font-size:8px;letter-spacing:.07em;color:#acf2c4}.nk-burger-installation strong{display:block;margin-top:4px;font-size:13px}.nk-burger-installation p{margin:5px 0;font-size:11px;line-height:1.4;color:#d1e6db}.nk-burger-installation span{font-size:11px;color:#ffe18e}
+.nk-burger-installation button{grid-column:1/-1;padding:8px;background:#365441;border:1px solid #a6d294;border-radius:5px;color:#ddf9cc;font-size:10px}
+.nk-burger-products{min-height:0;flex:1}.nk-burger-catalog nav{flex-shrink:0}.nk-burger-note{flex-shrink:0;margin-top:6px}
+@media(max-height:550px){.nk-burger-head{padding:7px 12px;gap:10px}.nk-burger-head-logo{width:138px;max-height:46px}.nk-burger-head p,.nk-burger-balance span{display:none}.nk-burger-balance{padding:4px 9px}.nk-burger-balance strong{font-size:20px}.nk-burger-head>button{padding:8px;font-size:10px}.nk-burger-catalog{top:65px;bottom:28px}.nk-burger-foot{padding:5px 10px;font-size:9px}.nk-burger-catalog-head{padding:7px 10px 3px}.nk-burger-catalog-head h3{font-size:14px;margin:3px 0}.nk-burger-catalog-head p{display:none}.nk-burger-catalog-head>small{display:none}.nk-burger-fitout{margin-bottom:4px}.nk-burger-fitout summary{padding:5px 9px}.nk-burger-fitout summary>b{display:none}.nk-burger-fitout-body{max-height:60px}.nk-burger-note{font-size:9px;margin:3px 10px 5px}}
+
+/* Large product portraits for the premium collection. */
+.nk-burger-products article[data-premium]{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;background:linear-gradient(145deg,#192e40,#0d1c2c);border-color:#6baeb455;position:relative;overflow:hidden}
+.nk-burger-products article[data-premium] .nk-burger-product-art{grid-column:1/-1;grid-row:auto;width:100%;height:166px;box-sizing:border-box;border:0;border-bottom:1px solid #88dae622;border-radius:7px 7px 0 0;background:radial-gradient(ellipse at 50% 50%,#193a4a99,#09152244 80%);object-fit:contain}
+.nk-burger-products article[data-premium]>div{min-width:0}
+.nk-burger-products article[data-premium]>span{align-self:start;padding-top:2px;color:#ffe7a0;font-size:18px;white-space:nowrap}
+.nk-burger-products article[data-premium] strong{color:#e1f5fa;font-size:14px}
+.nk-burger-products article[data-premium].is-installed{border-color:#8de3bc88}
+@media(max-width:700px){.nk-burger-products article[data-premium] .nk-burger-product-art{height:138px}.nk-burger-products article[data-premium]>span{font-size:16px}}
+
+.nk-burger-products article[data-premium]>button,.nk-burger-products article[data-premium]>.nk-burger-after-balance{grid-column:1/-1}
+.nk-burger-products article[data-premium]>span{justify-self:end}
+
+.nk-burger-products article.is-required{border-color:#b8eeff;background:linear-gradient(125deg,#234454,#102436);box-shadow:inset 3px 0 #92e7ff,0 0 18px #7edfff26}
+.nk-burger-products article.is-required strong{color:#dff9ff}
+/* NeonBurguer uses the same analog wheel as the race on touch devices. */
+.nk-burger-scene .nk-joystick-dock{left:max(14px,env(safe-area-inset-left));bottom:max(47px,calc(env(safe-area-inset-bottom) + 36px));width:108px;height:108px}
+.nk-burger-scene .nk-joystick{border-color:#a8ecdfb0;background:radial-gradient(circle,#21484c9c 0,#07131b92 64%,#67e8d82e 100%);box-shadow:inset 0 0 22px #79eee22c,0 5px 17px #0008}
+.nk-mobile-ui .nk-burger-head{align-items:center;gap:9px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:linear-gradient(#081221ed,#081221c6 80%,transparent)}
+.nk-mobile-ui .nk-burger-head>div:first-child{min-width:0}.nk-mobile-ui .nk-burger-head small{font-size:7px;letter-spacing:.1em}
+.nk-mobile-ui .nk-burger-head-logo{width:clamp(100px,11vw,140px);max-height:43px;margin:0}.nk-mobile-ui .nk-burger-head p,.nk-mobile-ui .nk-burger-balance span{display:none}
+.nk-mobile-ui .nk-burger-balance{padding:5px 9px;border-radius:6px}.nk-mobile-ui .nk-burger-balance strong{font-size:21px}.nk-mobile-ui .nk-burger-balance em{font-size:10px}
+.nk-mobile-ui .nk-burger-head>button{padding:7px 9px;border-radius:6px;font-size:9px;line-height:1.1;white-space:nowrap}.nk-mobile-ui .nk-burger-head>button kbd{display:none}
+.nk-windowed .nk-burger-head{top:max(26px,env(safe-area-inset-top))}
+.nk-mobile-ui .nk-burger-foot{padding:6px 10px;font-size:8px;line-height:1.2;letter-spacing:.02em}
+.nk-mobile-ui .nk-talk:not(.nk-talk-welcome){width:min(680px,calc(100% - 20px))}
+.nk-mobile-ui .nk-talk.has-products{width:min(760px,calc(100% - 20px))}
+.nk-mobile-ui .nk-talk-head{padding:9px 13px}.nk-mobile-ui .nk-talk-avatar{width:38px;height:38px}.nk-mobile-ui .nk-talk-avatar svg{width:27px;height:27px}
+.nk-mobile-ui .nk-talk-speaker strong{font-size:14px}.nk-mobile-ui .nk-talk-text{font-size:13px;line-height:1.4}.nk-mobile-ui .nk-talk-body{padding:10px 13px}.nk-mobile-ui .nk-talk-actions{padding:8px 13px}
+.nk-mobile-ui .nk-talk-actions kbd{display:none}.nk-mobile-ui .nk-talk-welcome{left:auto;right:12px;bottom:33px;transform:none;width:min(620px,calc(100% - 150px));max-height:calc(100% - 100px);gap:10px;padding:10px 12px;border-radius:10px}
+.nk-mobile-ui .nk-talk-welcome-icon{width:40px;height:40px;border-radius:9px}.nk-mobile-ui .nk-talk-welcome-icon svg{width:29px;height:29px}
+.nk-mobile-ui .nk-talk-welcome-copy>strong{font-size:14px;line-height:1.15;margin:2px 0 3px}.nk-mobile-ui .nk-talk-welcome-copy p{font-size:9px;line-height:1.3}.nk-mobile-ui .nk-talk-welcome .nk-talk-eyebrow{font-size:7px;letter-spacing:.08em}
+.nk-mobile-ui .nk-talk-welcome>.nk-talk-primary,.nk-mobile-ui .nk-talk-welcome>.nk-talk-quick{flex:none;width:auto;min-height:42px;padding:6px 10px;font-size:10px;letter-spacing:0}
+.nk-mobile-ui .nk-talk-welcome>.nk-talk-quick{border-color:#81d6c5;background:#193b40;color:#b9f4e3}.nk-mobile-ui .nk-talk-welcome>.nk-talk-quick:hover{background:#2b5556}
+.nk-mobile-ui .nk-burger-catalog{top:73px;bottom:28px;width:min(410px,calc(100vw - 16px));right:8px}
+.nk-mobile-ui .nk-burger-catalog-head{padding:10px 12px 5px}.nk-mobile-ui .nk-burger-catalog-head h3{font-size:16px;margin:3px 0}.nk-mobile-ui .nk-burger-catalog-head p{font-size:10px;margin:2px 0 6px}.nk-mobile-ui .nk-burger-catalog nav{padding:3px 8px 6px}.nk-mobile-ui .nk-burger-catalog nav button{font-size:9px;padding:7px 4px}
+.nk-mobile-ui .nk-burger-products{padding:0 8px 8px}.nk-mobile-ui .nk-burger-products article{padding:8px;gap:6px}.nk-mobile-ui .nk-burger-products article strong{font-size:11px}.nk-mobile-ui .nk-burger-products article small{font-size:9px;line-height:1.3}.nk-mobile-ui .nk-burger-products article>span{font-size:15px}.nk-mobile-ui .nk-burger-note{font-size:9px;margin:5px 11px 8px}
+@media(max-width:600px){
+ .nk-burger-scene .nk-joystick-dock{left:max(8px,env(safe-area-inset-left));bottom:max(38px,calc(env(safe-area-inset-bottom) + 28px));width:92px;height:92px}
+ .nk-mobile-ui .nk-burger-head-logo{width:104px;max-height:38px}.nk-mobile-ui .nk-burger-head>button{font-size:8px;max-width:100px;white-space:normal}.nk-mobile-ui .nk-burger-balance strong{font-size:17px}
+ .nk-mobile-ui .nk-talk-welcome{width:calc(100% - 16px);right:8px;bottom:33px;gap:6px;padding:8px}.nk-mobile-ui .nk-talk-welcome-icon{width:34px;height:34px}.nk-mobile-ui .nk-talk-welcome-copy{flex:1 1 calc(100% - 46px)}
+ .nk-mobile-ui .nk-talk-welcome>.nk-talk-primary,.nk-mobile-ui .nk-talk-welcome>.nk-talk-quick{flex:1 1 0;min-height:38px}
+ .nk-mobile-ui .nk-burger-catalog{top:63px;bottom:25px}
+}
+@media(max-height:450px) and (orientation:landscape){
+ .nk-burger-scene .nk-joystick-dock{width:88px;height:88px;bottom:35px}
+ .nk-mobile-ui .nk-talk-welcome{padding:6px 9px;bottom:26px}.nk-mobile-ui .nk-talk-welcome-copy>strong{font-size:12px}.nk-mobile-ui .nk-talk-welcome-copy p{display:none}
+ .nk-mobile-ui .nk-burger-head{padding-top:5px;padding-bottom:5px}.nk-mobile-ui .nk-burger-catalog{top:59px;bottom:24px}.nk-mobile-ui .nk-burger-foot{padding:4px}
+}
+@media(max-width:600px) and (orientation:portrait){.nk-mobile-ui .nk-talk-welcome{bottom:155px}}
+.nk-windowed .nk-burger-catalog{top:max(86px,calc(env(safe-area-inset-top) + 73px))}

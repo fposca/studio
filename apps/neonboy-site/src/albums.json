@@ -1,0 +1,270 @@
+[
+  {
+    "id": "holy-fire",
+    "name": "Holy Fire",
+    "group": "band",
+    "cover": "/media/holy-fire.webp",
+    "tracks": [
+      {
+        "name": "Jesus is King",
+        "videoId": "IsjwuOLXcFQ",
+        "url": "https://www.youtube.com/watch?v=IsjwuOLXcFQ"
+      },
+      {
+        "name": "Breathless",
+        "videoId": "0VMa_8Z1N_Q",
+        "url": "https://www.youtube.com/watch?v=0VMa_8Z1N_Q"
+      },
+      {
+        "name": "Burn Lies",
+        "videoId": "-F3IXyy5IEE",
+        "url": "https://www.youtube.com/watch?v=-F3IXyy5IEE"
+      },
+      {
+        "name": "New Born",
+        "videoId": "XI4lYW59ueY",
+        "url": "https://www.youtube.com/watch?v=XI4lYW59ueY"
+      }
+    ]
+  },
+  {
+    "id": "arcade",
+    "name": "Arcade",
+    "group": "instrumental",
+    "cover": "/media/arcade.webp",
+    "tracks": [
+      {
+        "name": "Addams Freezer",
+        "videoId": "m81uLPyL7bs",
+        "url": "https://www.youtube.com/watch?v=m81uLPyL7bs"
+      },
+      {
+        "name": "Wonder Boy",
+        "videoId": "RtRmC_xlhTk",
+        "url": "https://www.youtube.com/watch?v=RtRmC_xlhTk"
+      },
+      {
+        "name": "Guille´s Theme",
+        "videoId": "ca23VDJQZtw",
+        "url": "https://www.youtube.com/watch?v=ca23VDJQZtw"
+      },
+      {
+        "name": "Mortal Kombat",
+        "videoId": "n9ALyEvClf8",
+        "url": "https://www.youtube.com/watch?v=n9ALyEvClf8"
+      }
+    ]
+  },
+  {
+    "id": "gea",
+    "name": "Gea",
+    "group": "instrumental",
+    "cover": "/media/gea.webp",
+    "tracks": [
+      {
+        "name": "Heaven",
+        "videoId": "crwdMDBrKOY",
+        "url": "https://www.youtube.com/watch?v=crwdMDBrKOY"
+      },
+      {
+        "name": "Jungle Nigthmares",
+        "videoId": "RHk1iTLg_cE",
+        "url": "https://www.youtube.com/watch?v=RHk1iTLg_cE"
+      },
+      {
+        "name": "Birdy",
+        "videoId": "_bNDstFGBqM",
+        "url": "https://www.youtube.com/watch?v=_bNDstFGBqM"
+      },
+      {
+        "name": "Gea",
+        "videoId": "aOXgsXb9FFs",
+        "url": "https://www.youtube.com/watch?v=aOXgsXb9FFs"
+      }
+    ]
+  },
+  {
+    "id": "gloom",
+    "name": "Gloom",
+    "group": "instrumental",
+    "cover": "/media/gloom.webp",
+    "tracks": [
+      {
+        "name": "Deimos",
+        "videoId": "gLToLcxY3G0",
+        "url": "https://www.youtube.com/watch?v=gLToLcxY3G0"
+      },
+      {
+        "name": "Shadows",
+        "videoId": "Jw6PJq_0soU",
+        "url": "https://www.youtube.com/watch?v=Jw6PJq_0soU"
+      },
+      {
+        "name": "Speas Ultima Dea",
+        "videoId": "I1-M7y3Ph5k",
+        "url": "https://www.youtube.com/watch?v=I1-M7y3Ph5k"
+      },
+      {
+        "name": "Djin",
+        "videoId": "w1XDa3CE0gc",
+        "url": "https://www.youtube.com/watch?v=w1XDa3CE0gc"
+      }
+    ]
+  },
+  {
+    "id": "glowshine",
+    "name": "Glowshine",
+    "group": "instrumental",
+    "cover": "/media/glowshine.webp",
+    "tracks": [
+      {
+        "name": "Anubis Servant",
+        "videoId": "bjlfrB-15P4",
+        "url": "https://www.youtube.com/watch?v=bjlfrB-15P4"
+      },
+      {
+        "name": "Udjat",
+        "videoId": "gkcQWmWGUSY",
+        "url": "https://www.youtube.com/watch?v=gkcQWmWGUSY"
+      },
+      {
+        "name": "Prometheus in chains",
+        "videoId": "ILXM_AY3eF8",
+        "url": "https://www.youtube.com/watch?v=ILXM_AY3eF8"
+      },
+      {
+        "name": "Atlantis downfall",
+        "videoId": "nYhn2nfDezU",
+        "url": "https://www.youtube.com/watch?v=nYhn2nfDezU"
+      }
+    ]
+  },
+  {
+    "id": "secrets",
+    "name": "Secrets",
+    "group": "band",
+    "cover": "/media/secrets.webp",
+    "tracks": [
+      {
+        "name": "Secrets",
+        "videoId": "GPUjBo67lc0",
+        "url": "https://www.youtube.com/watch?v=GPUjBo67lc0"
+      },
+      {
+        "name": "Streets of sleep",
+        "videoId": "dphYhou55WI",
+        "url": "https://www.youtube.com/watch?v=dphYhou55WI"
+      },
+      {
+        "name": "Faster",
+        "videoId": "tVgu4IgDrx4",
+        "url": "https://www.youtube.com/watch?v=tVgu4IgDrx4"
+      }
+    ]
+  },
+  {
+    "id": "silent-moon",
+    "name": "Silent Moon",
+    "group": "band",
+    "cover": "/media/silent-moon.webp",
+    "tracks": [
+      {
+        "name": "Lost Ones",
+        "videoId": "qbKiFNXbpvM",
+        "url": "https://www.youtube.com/watch?v=qbKiFNXbpvM"
+      },
+      {
+        "name": "Silent Moon",
+        "videoId": "pzRrbgYDYwc",
+        "url": "https://www.youtube.com/watch?v=pzRrbgYDYwc"
+      },
+      {
+        "name": "Going Under",
+        "videoId": "b7f1LLzo2zA",
+        "url": "https://www.youtube.com/watch?v=b7f1LLzo2zA"
+      }
+    ]
+  },
+  {
+    "id": "apocalipsis",
+    "name": "Apocalipsis",
+    "group": "band",
+    "cover": "/media/apocalipsis.webp",
+    "tracks": [
+      {
+        "name": "Oh Evil",
+        "videoId": "pDJ-_UvYx-0",
+        "url": "https://www.youtube.com/watch?v=pDJ-_UvYx-0"
+      },
+      {
+        "name": "Time",
+        "videoId": "Z9wf2ZjcaJg",
+        "url": "https://www.youtube.com/watch?v=Z9wf2ZjcaJg"
+      },
+      {
+        "name": "Rainbow",
+        "videoId": "I1rqaGTO7cA",
+        "url": "https://www.youtube.com/watch?v=I1rqaGTO7cA"
+      }
+    ]
+  },
+  {
+    "id": "nostalgia",
+    "name": "Nostalgia",
+    "group": "instrumental",
+    "cover": "/media/nostalgia.webp",
+    "tracks": [
+      {
+        "name": "Nostalgia",
+        "videoId": "DJ9CIEK_6xg",
+        "url": "https://www.youtube.com/watch?v=DJ9CIEK_6xg"
+      }
+    ]
+  },
+  {
+    "id": "gea-432",
+    "name": "Gea 432 Hz",
+    "group": "instrumental",
+    "cover": "/media/gea-432.webp",
+    "tracks": [
+      {
+        "name": "Pied piper of Hammelin",
+        "videoId": "hjYeS1dcIrs",
+        "url": "https://www.youtube.com/watch?v=hjYeS1dcIrs"
+      },
+      {
+        "name": "Doomsday",
+        "videoId": "2hwi-EFLyi0",
+        "url": "https://www.youtube.com/watch?v=2hwi-EFLyi0"
+      },
+      {
+        "name": "Trauma",
+        "videoId": "NB9_BmO9FSE",
+        "url": "https://www.youtube.com/watch?v=NB9_BmO9FSE"
+      }
+    ]
+  },
+  {
+    "id": "glowshine-blue",
+    "name": "Glowshine · Blue Side",
+    "group": "instrumental",
+    "cover": "/media/glowshine-blue.webp",
+    "tracks": [
+      {
+        "name": "Blue pegassus",
+        "videoId": "6Z2VuctF6eA",
+        "url": "https://www.youtube.com/watch?v=6Z2VuctF6eA"
+      },
+      {
+        "name": "Bellopheron",
+        "videoId": "1WKN7rDtgRk",
+        "url": "https://www.youtube.com/watch?v=1WKN7rDtgRk"
+      },
+      {
+        "name": "Chimera´s fire",
+        "videoId": "QXlhQasl2BU",
+        "url": "https://www.youtube.com/watch?v=QXlhQasl2BU"
+      }
+    ]
+  }
+]

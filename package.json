@@ -29,7 +29,10 @@
     "preview:halloween": "vite preview --config apps/neonboy-halloween/vite.config.js --host 127.0.0.1 --port 4175 --strictPort",
     "dev:neonkart": "vite --config apps/neonkart/vite.config.js --host 127.0.0.1 --port 5177 --strictPort",
     "build:neonkart": "vite build --config apps/neonkart/vite.config.js --configLoader runner",
-    "preview:neonkart": "vite preview --config apps/neonkart/vite.config.js --host 127.0.0.1 --port 4177 --strictPort"
+    "preview:neonkart": "vite preview --config apps/neonkart/vite.config.js --host 127.0.0.1 --port 4177 --strictPort",
+    "dev:neonbloom": "vite --config apps/neonbloom/vite.config.js --host 127.0.0.1 --port 5178 --strictPort",
+    "build:neonbloom": "vite build --config apps/neonbloom/vite.config.js --configLoader runner",
+    "preview:neonbloom": "vite preview --config apps/neonbloom/vite.config.js --host 127.0.0.1 --port 4178 --strictPort"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",

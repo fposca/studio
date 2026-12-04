@@ -1,0 +1,8 @@
+{
+  "asset": "mar-del-plata-night-v2.webp",
+  "generator": "image_gen built-in tool",
+  "width": 1774,
+  "height": 887,
+  "conversion": "Original PNG converted to WebP at quality 95, without resizing.",
+  "prompt": "Create a production texture asset for a realistic 3D racing game, NOT a game screenshot. A photorealistic 360-degree equirectangular sky panorama in a 2:1 aspect ratio, 4096x2048 if possible. Night over the Atlantic coast of Mar del Plata, Argentina. The geometric horizon is at exactly 50 percent of image height. Upper hemisphere: richly detailed layered stratocumulus and wispy high cirrus clouds, illuminated by cool moonlight, midnight navy zenith and subtle desaturated steel blue horizon atmospheric haze, convincing fine cloud structure with large clear patches, a few tiny sharp dim stars only in clear patches. Natural exposure of a clear coastal night, moderately bright cloud silver lining but dark cloud shadows. A SMALL realistic almost-full moon near 29 percent from left and 37 percent from top, only 1.2 percent of total image width, detailed natural lunar maria, restrained soft halo; not a huge fantasy moon. Lower half only smooth dark blue-gray atmospheric color fading toward nearly black at the bottom, no landscape and no reflection. Full spherical equirectangular projection suitable as a Three.js environment map, horizontally seamless left-right edge, realistic long-exposure photographic sky quality with no distortion seams. No buildings, no trees, no sea, no land, no boats, no humans, no road, no typography, no watermark, no Milky Way, no aurora, no stylized illustration. The only subject is the spherical night sky."
+}

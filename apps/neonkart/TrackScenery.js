@@ -7,7 +7,7 @@ import { createTrackCurbs } from "./TrackCurbs.js";
 import { createKartBALandmark } from "./KartBALandmark.js";
 import { createJacarandas } from "./Jacarandas.js";
 
-export function createTrackScenery(scene) {
+export function createTrackScenery(scene, { tutorial = false } = {}) {
   const root = new THREE.Group(); root.name = "NeonKart / circuito 9 de Julio"; scene.add(root);
   const cyan = new THREE.MeshStandardMaterial({ color: 0x5fe8ef, emissive: 0x0bc0d9, emissiveIntensity: 1.1, metalness: .55, roughness: .25 });
   const pink = new THREE.MeshStandardMaterial({ color: 0xfa6ac5, emissive: 0xb6207e, emissiveIntensity: .9, metalness: .55, roughness: .25 });
@@ -38,7 +38,7 @@ export function createTrackScenery(scene) {
       bit.scale.set(.11, .018, 1.0); bit.rotation.y = side * .55; arrow.add(bit);
     }
   }
-  const gantry = createStartGantry(root);
+  const gantry = createStartGantry(root, { tutorial });
 
   const curbs = createTrackCurbs(root);
   const landmark = createKartBALandmark(root);
